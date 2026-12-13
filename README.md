@@ -20,7 +20,7 @@
 
 ## Arkkitehtuuri
 
-React- ja OpenLayers-sovellus rakennetaan Webpackilla staattisiksi tiedostoiksi. Cloudflare Worker palvelee ne Workers Static Assetsista ja tarjoaa samalla selaimen käyttämän `/api/museovirasto/*`-rajapinnan.
+React- ja OpenLayers-sovellus rakennetaan Viten avulla staattisiksi tiedostoiksi. Cloudflare Worker palvelee ne Workers Static Assetsista ja tarjoaa samalla selaimen käyttämän `/api/museovirasto/*`-rajapinnan.
 
 Museoviraston aineistoa ei normaalissa käytössä haeta suoraan WMS/WFS-palvelusta. Päivittäinen aineistoputki muuntaa ladattavan GeoPackage-aineiston karttarenderöintiä varten PMTiles-arkistoksi ja kohdetietoja, hakua sekä karttaklikkausta varten D1-tietokannaksi. PMTiles ja julkaisumetadata sijaitsevat Cloudflare R2:ssa. Muut kartta-aineistot selain hakee niiden tarjoajien WMTS-, WMS-, ArcGIS REST-, GeoTIFF- tai GeoJSON-rajapinnoista.
 
@@ -103,7 +103,7 @@ docs/                             Kuvat ja muu dokumentaatio
 ## Teknologiat
 
 - käyttöliittymä: TypeScript, React, Redux Toolkit, OpenLayers, Bootstrap ja i18next
-- rakentaminen: Node.js ja Webpack
+- rakentaminen: Node.js ja Vite
 - selain- ja regressiotestit: Playwright
 - infrastruktuuri: Cloudflare Workers, Static Assets, Workflows, Containers, R2 ja D1
 - paikkatietojen prosessointi: Docker-pohjainen aineistoputki
@@ -112,7 +112,7 @@ docs/                             Kuvat ja muu dokumentaatio
 
 ### Vaatimukset
 
-- Node.js 22 tai uudempi; tarkka vaatimus on [`package.json`](./package.json)-tiedoston `engines`-kentässä.
+- Node.js 22.12 tai uudempi; tarkka vaatimus on [`package.json`](./package.json)-tiedoston `engines`-kentässä.
 - macOS on ensisijaisesti testattu kehitysympäristö. Linuxin pitäisi toimia. Osa `package.json`-komennoista käyttää Unix-tyylistä `NAME=value`-ympäristömuuttujasyntaksia.
 - Paikallinen karttadatan prosessointi vaatii lisäksi Dockerin; tarkemmat vaatimukset ovat [updaterin README-tiedostossa](./infra/museovirasto-map-data/updater/README.md).
 
@@ -126,17 +126,20 @@ npm install
 
 ### Tavallisimmat komennot
 
+Käynnistä kartta komennolla `npm run dev:preview-api`, jos käytössäsi ei ole paikallista Worker-rajapintaa. Vite palvelee vain käyttöliittymää.
+
 | Komento | Tarkoitus |
 | --- | --- |
 | `npm run dev` | Käynnistää käyttöliittymän paikallisesti osoitteessa `https://localhost:8091` |
 | `npm run dev:preview-api` | Käynnistää paikallisen käyttöliittymän Cloudflare-preview-APIa vasten |
 | `npm run dev:prod-api` | Käynnistää paikallisen käyttöliittymän production-APIa vasten |
+| `npm run prod` | Rakentaa ja käynnistää tuotantoversion paikallisesti. Kartan Museovirasto-pyynnöt välitetään Cloudflaren preview-rajapintaan. |
 | `npm run build:dev` | Rakentaa development-version `dist/`-hakemistoon |
 | `npm run build:prod` | Rakentaa minifioidun production-version `dist/`-hakemistoon |
 | `npm run build:preview` | Rakentaa production-optimoidun preview-version hakukone-estoin |
-| `npm run lint` | Suorittaa ESLint-tarkistuksen |
+| `npm run lint` | Suorittaa Oxlint-tarkistuksen |
 | `npm run typecheck` | Tyyppitarkistaa `src/`-sovelluksen |
-| `npm run check` | Suorittaa ESLintin, sovelluksen ja testien tyyppitarkistukset sekä yksikkötestit |
+| `npm run check` | Suorittaa Oxlintin, sovelluksen ja testien tyyppitarkistukset sekä yksikkötestit |
 | `npm test` | Suorittaa URL-asetusten yksikkötestit ilman selainta tai verkkopalveluita |
 | `npm run typecheck:unit` | Tyyppitarkistaa yksikkötestit ja niiden konfiguraation |
 | `npm run test:e2e` | Suorittaa julkaisemisen estävät PMTiles/D1-E2E-testit |
@@ -146,11 +149,11 @@ npm install
 | `npm run worker:dev` | Käynnistää Cloudflare Workerin paikallisesti |
 | `npm run worker:test` | Suorittaa Workerin testit |
 | `npm run worker:typecheck` | Tyyppitarkistaa Workerin |
-| `npm run profile-size` | Avaa Webpack Bundle Analyzerin |
+| `npm run profile-size` | Näyttää tiedostokoot ja tuottaa Viten manifestin |
 
 PMTiles/D1-E2E-testit käyttävät oletuksena julkaistua preview-ympäristöä. Kohteen voi vaihtaa `E2E_BASE_URL`-ympäristömuuttujalla. Tarkemmat ohjeet ovat [E2E-testien dokumentaatiossa](./e2e/README.md).
 
-URL-asetukset validoidaan [Zod Mini -skeemalla](./src/url/schema.ts), josta myös `URLSettings`-tyyppi johdetaan. Selainkoodi käyttää `zod/mini`-tuontia, jotta Webpack voi poistaa käyttämättömät osat kirjastosta. Virheellinen parametri palautuu kyseisen asetuksen oletusarvoon; muut kelvolliset asetukset säilyvät. Hash-parametrit ohittavat query-parametrit. [URL-testit](./tests/url.spec.ts) suoritetaan nykyisellä Playwright-testiajurilla ilman selainta.
+URL-asetukset validoidaan [Zod Mini -skeemalla](./src/url/schema.ts), josta myös `URLSettings`-tyyppi johdetaan. Selainkoodi käyttää `zod/mini`-tuontia, jotta Vite voi poistaa käyttämättömät osat kirjastosta. Virheellinen parametri palautuu kyseisen asetuksen oletusarvoon; muut kelvolliset asetukset säilyvät. Hash-parametrit ohittavat query-parametrit. [URL-testit](./tests/url.spec.ts) suoritetaan nykyisellä Playwright-testiajurilla ilman selainta.
 
 ## Ympäristöt ja julkaiseminen
 

@@ -1,6 +1,6 @@
 # Muinaismuistot.info Cloudflare Worker
 
-Cloudflare Worker, joka palvelee [muinaismuistot.info](https://muinaismuistot.info)-sivuston Webpack-buildin Cloudflare Workers Static Assetsista.
+Cloudflare Worker, joka palvelee [muinaismuistot.info](https://muinaismuistot.info)-sivuston Vite-buildin Cloudflare Workers Static Assetsista.
 
 ## Arkkitehtuuri
 
@@ -10,7 +10,7 @@ muinaismuistot.info ─────┐
 www.muinaismuistot.info ─┘
 ```
 
-Webpack rakentaa sivuston repositorion juuren `dist/`-hakemistoon. Wrangler julkaisee samalla deploylla sekä Workerin että `dist/`-hakemiston muuttuneet tiedostot Workers Static Assetsiksi. Erillistä origin-palvelinta, GitHub Pagesia tai R2-bucketia ei käytetä.
+Vite rakentaa sivuston repositorion juuren `dist/`-hakemistoon. Wrangler julkaisee samalla deploylla sekä Workerin että `dist/`-hakemiston muuttuneet tiedostot Workers Static Assetsiksi. Erillistä origin-palvelinta, GitHub Pagesia tai R2-bucketia ei käytetä.
 
 Cloudflare yrittää palvella pyynnön ensin Static Assets -aineistosta. Worker suoritetaan vain, jos polkua vastaavaa assettia ei löydy.
 
@@ -67,7 +67,7 @@ Cloudflare huolehtii staattisten resurssien:
 
 Wrangler-konfiguraation keskeiset Static Assets -asetukset ovat:
 
-- `directory: "../../dist"`: Webpack-buildin sijainti Worker-hakemistosta katsottuna.
+- `directory: "../../dist"`: Vite-buildin sijainti Worker-hakemistosta katsottuna.
 - `binding: "ASSETS"`: Workerissa käytettävä Static Assets -binding.
 - Static Assets ajetaan oletusarvoisesti ennen Workeria, koska `run_worker_first`-asetusta ei ole määritetty.
 - `html_handling: "auto-trailing-slash"`: hakemistojen `index.html` toimii kauttaviivalla ja ilman sitä.
@@ -208,7 +208,7 @@ npx --prefix infra/muinaismuistot-worker wrangler login
 
 Testit käyttävät Vitestiä ja Cloudflaren virallista `@cloudflare/vitest-plugin`-integraatiota. Testit suoritetaan Workersin `workerd`-runtimessa oikeaa paikallista Static Assets -bindingia vasten.
 
-Testikomento tekee ensin Webpack-tuotantobuildin ja testaa sen jälkeen muun muassa pääsivun, hakemistojen index-sivut, MIME-tyypit, ETagin, HEAD-pyynnön ja 404-vastauksen. Lisäksi testit varmistavat asset-first-reitityksen, `/api/museovirasto/*`-reitityksen, PMTiles Range -vastauksen, metatiedon, health-tarkistuksen, D1-massahaun ja tuntemattomien API-reittien `404`-vastauksen.
+Testikomento tekee ensin Vite-tuotantobuildin ja testaa sen jälkeen muun muassa pääsivun, hakemistojen index-sivut, MIME-tyypit, ETagin, HEAD-pyynnön ja 404-vastauksen. Lisäksi testit varmistavat asset-first-reitityksen, `/api/museovirasto/*`-reitityksen, PMTiles Range -vastauksen, metatiedon, health-tarkistuksen, D1-massahaun ja tuntemattomien API-reittien `404`-vastauksen.
 
 Generoi Cloudflare-tyypit uudelleen aina, kun `wrangler.jsonc`-bindingit muuttuvat:
 
@@ -223,7 +223,7 @@ Komennot voidaan ajaa joko Worker-hakemistossa tai alla mainitulla juuritason va
 | Worker-hakemistossa | Repositorion juuressa | Kuvaus |
 | --- | --- | --- |
 | `npm run dev` | `npm run worker:dev` | Käynnistää paikallisen Workerin ja Static Assets -palvelun. `dist/` pitää rakentaa ensin. |
-| `npm test` | `npm run worker:test` | Tekee Webpack-tuotantobuildin ja ajaa Vitestit kerran. |
+| `npm test` | `npm run worker:test` | Tekee Vite-tuotantobuildin ja ajaa Vitestit kerran. |
 | `npm run test:watch` | – | Ajaa Vitestin watch-tilassa. `dist/` pitää rakentaa ensin. |
 | `npm run typecheck` | `npm run worker:typecheck` | Tarkistaa Worker- ja testikoodin TypeScript-tyypit. |
 | `npm run types` | – | Generoi Cloudflare-runtime- ja binding-tyypit. |

@@ -2,9 +2,6 @@
 <html lang="fi">
   <head>
     <meta charset="utf-8" />
-    <% if (htmlWebpackPlugin.options.noIndex) { %>
-    <meta name="robots" content="noindex, nofollow, noarchive" />
-    <% } %>
     <meta
       name="viewport"
       content="initial-scale=1.0, user-scalable=no, width=device-width"
@@ -64,5 +61,6 @@
     <div id="ui">
       <img src="images/loading.gif" />
     </div>
+    <script type="module" src="./index.ts"></script>
   </body>
 </html>

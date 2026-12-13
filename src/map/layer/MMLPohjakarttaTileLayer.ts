@@ -4,8 +4,8 @@ import TileLayer from "ol/layer/Tile"
 import WMTSSource, { optionsFromCapabilities } from "ol/source/WMTS"
 import { MMLPohjakarttaLayer } from "../../common/layers.types"
 import { Settings } from "../../store/storeTypes"
-import mmlWMTSCapabilitiesResult from "./wmts-get-capabilities/mml.xml"
-import paituliWMTSCapabilitiesResult from "./wmts-get-capabilities/paituli.xml"
+import mmlWMTSCapabilitiesResult from "./wmts-get-capabilities/mml.xml?raw"
+import paituliWMTSCapabilitiesResult from "./wmts-get-capabilities/paituli.xml?raw"
 
 type ShowLoadingAnimationFn = (show: boolean) => void
 
