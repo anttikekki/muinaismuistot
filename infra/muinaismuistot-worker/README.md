@@ -191,7 +191,7 @@ infra/muinaismuistot-worker/
 
 ## Asennus
 
-Vaatimuksena on Node.js 22 tai uudempi. Asenna sekä sivuston että Workerin riippuvuudet repositorion juuresta:
+Vaatimuksena on Node.js 22.19+ (22.x), 24.x tai 26 tai uudempi. Asenna sekä sivuston että Workerin riippuvuudet repositorion juuresta:
 
 ```bash
 npm install
@@ -227,9 +227,9 @@ Komennot voidaan ajaa joko Worker-hakemistossa tai alla mainitulla juuritason va
 | `npm run test:watch` | – | Ajaa Vitestin watch-tilassa. `dist/` pitää rakentaa ensin. |
 | `npm run typecheck` | `npm run worker:typecheck` | Tarkistaa Worker- ja testikoodin TypeScript-tyypit. |
 | `npm run types` | – | Generoi Cloudflare-runtime- ja binding-tyypit. |
-| `npm run deploy:dry-run` | `npm run worker:deploy:dry-run` | Tarkistaa production-bundlen ja assetit julkaisematta niitä. |
+| `npm run deploy:dry-run` | `npm run worker:deploy:dry-run` | Rakentaa tuotantoversion ja tarkistaa julkaisupaketin julkaisematta sitä. |
 | `npm run deploy` | `npm run worker:deploy` | Rakentaa ja testaa sivuston sekä julkaisee Workerin ja assetit production-ympäristöön. |
-| `npm run deploy:preview:dry-run` | `npm run worker:deploy:preview:dry-run` | Tarkistaa preview-bundlen ja assetit julkaisematta niitä. |
+| `npm run deploy:preview:dry-run` | `npm run worker:deploy:preview:dry-run` | Rakentaa preview-version ja tarkistaa julkaisupaketin julkaisematta sitä. |
 | `npm run deploy:preview` | `npm run worker:deploy:preview` | Rakentaa ja testaa sivuston sekä julkaisee Workerin ja assetit preview-ympäristöön. |
 
 Production- ja preview-deployt suorittavat ennen Wrangler-julkaisua tuotantobuildin, Vitestit ja TypeScript-tarkistuksen. Julkaisu keskeytyy, jos jokin tarkistuksista epäonnistuu.

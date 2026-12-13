@@ -1,12 +1,12 @@
-import rangeParser from "range-parser"
+import { parse as parseRange } from "range-parser"
 import { corsHeaders, errorResponse, methodNotAllowed, preflightResponse } from "./responses"
 
 const ARCHIVE_KEY = "current.pmtiles"
 type ByteRange = { offset: number; length: number }
 
 export function parseSingleRange(value: string, size: number): ByteRange | null {
-  const ranges = rangeParser(size, value)
-  if (ranges === -1 || ranges === -2 || ranges.type !== "bytes" || ranges.length !== 1) return null
+  const { code, type, ranges } = parseRange(size, value)
+  if (code !== 0 || type !== "bytes" || ranges.length !== 1) return null
   const [{ start, end }] = ranges
   return { offset: start, length: end - start + 1 }
 }
