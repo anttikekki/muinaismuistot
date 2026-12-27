@@ -91,3 +91,22 @@ test("search and map click identify an archaeological point", async ({ page }) =
     await expect(pointDetails).toBeVisible({ timeout: 2_000 })
   }).toPass({ timeout: 30_000 })
 })
+
+test("Viabundus fairs show their own Finnish descriptions", async ({ page }) => {
+  // The data is a static asset. Other searchable sources are not needed here.
+  await page.goto("/#lang=fi&viabundusEnabled=true&museovirastoEnabled=false&ahvenanmaaEnabled=false")
+  await page.locator("#map-button-search button").click()
+  await page.locator("form input[type=text]").fill("Rauma")
+  const rauma = page.locator(".accordion-item").filter({
+    has: page.getByRole("heading", { name: "Rauma", exact: true })
+  })
+  await expect(async () => {
+    await page.locator("form button[type=submit]").click()
+    await expect(rauma).toBeVisible({ timeout: 2_000 })
+  }).toPass({ timeout: 30_000 })
+  await rauma.locator(".accordion-button").click()
+
+  const fair = (name: string) => rauma.getByRole("listitem").filter({ hasText: name })
+  await expect(fair("Rauma winter fair:")).toContainText("Rauman kynttilänpäivän markkinat mainitaan 1585 ja 1598")
+  await expect(fair("Rauma summer fair:")).toContainText("Rauman vuotuiseksi markkinapäiväksi kesällä vahvistettiin 1607 juhannus")
+})
