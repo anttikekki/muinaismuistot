@@ -30,7 +30,7 @@
   "dependencies": {
     "csv-parse": "7.0.3",
     "he": "2.0.0",
-    "string-strip-html": "13.7.7",
+    "string-strip-html": "14.0.0",
     "wellknown": "0.5.0"
   },
   "devDependencies": {
