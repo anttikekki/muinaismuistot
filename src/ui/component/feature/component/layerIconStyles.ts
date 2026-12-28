@@ -1,0 +1,84 @@
+import {
+  AhvenanmaaLayer,
+  FeatureLayer,
+  HelsinkiLayer,
+  MaisemanMuistiLayer,
+  ModelLayer,
+  MuseovirastoLayer,
+  ViabundusLayer
+} from "../../../../common/layers.types"
+
+export interface IconStyle {
+  type: "square" | "circle" | "star" | "line" | "pentagon"
+  fillColor?: string
+  fillPattern?: "crosshatch"
+  strokeColor: string
+  dashed?: boolean
+}
+
+function circle(fillColor: string): IconStyle {
+  return { type: "circle", fillColor, strokeColor: "#000000" }
+}
+
+function square(fillColor: string, strokeColor = "#000000"): IconStyle {
+  return { type: "square", fillColor, strokeColor }
+}
+
+function area(fillColor: string, strokeColor = fillColor): IconStyle {
+  return { ...square(fillColor, strokeColor), fillPattern: "crosshatch" }
+}
+
+// Mallit koostuvat useasta kuvakkeesta ja Viabundus käyttää kuvaa.
+type SvgLayer = Exclude<FeatureLayer, ModelLayer | ViabundusLayer>
+
+export const layerIconStyles: Record<SvgLayer, IconStyle | null> = {
+  [MuseovirastoLayer.Muinaisjaannokset_piste]: circle("#ff0000"),
+  [MuseovirastoLayer.Muinaisjaannokset_alue]: area("#ff0000"),
+  [MuseovirastoLayer.Muu_kulttuuriperintokohde_piste]: circle("#b67f4a"),
+  [MuseovirastoLayer.Muu_kulttuuriperintokohde_alue]: area("#b67f4a"),
+  [MuseovirastoLayer.RKY_alue]: area("#006fff"),
+  [MuseovirastoLayer.RKY_viiva]: { type: "line", strokeColor: "#006fff" },
+  [MuseovirastoLayer.RKY_piste]: square("#006fff"),
+  [MuseovirastoLayer.Maailmanperinto_alue]: area("#ffa901"),
+  [MuseovirastoLayer.Maailmanperinto_piste]: {
+    type: "pentagon",
+    fillColor: "#ffa901",
+    strokeColor: "#ffa901"
+  },
+  [MuseovirastoLayer.Suojellut_rakennukset_alue]: area("#37a800"),
+  [MuseovirastoLayer.Suojellut_rakennukset_piste]: square("#37a800"),
+  [MuseovirastoLayer.VARK_pisteet]: circle("#8401a8"),
+  [MuseovirastoLayer.VARK_alueet]: area("#8401a8"),
+  [MuseovirastoLayer.Löytöpaikka_piste]: circle("#ff7f02"),
+  [MuseovirastoLayer.Löytöpaikka_alue]: area("#ff7f02"),
+  [MuseovirastoLayer.Havaintokohde_piste]: square("#ff0000", "#ff0000"),
+  [MuseovirastoLayer.Havaintokohde_alue]: square("#aaaaaa"),
+  [MuseovirastoLayer.Luonnonmuodostuma_piste]: circle("#00c6ff"),
+  [MuseovirastoLayer.Luonnonmuodostuma_alue]: area("#00c6ff"),
+  [MuseovirastoLayer.Mahdollinen_muinaisjäännös_piste]: circle("#cb00ff"),
+  [MuseovirastoLayer.Mahdollinen_muinaisjäännös_alue]: area("#cb00ff"),
+  [MuseovirastoLayer.Muu_kohde_piste]: circle("#ffffff"),
+  [MuseovirastoLayer.Muu_kohde_alue]: area("#c0c0c0", "#000000"),
+  [MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösPiste]: circle("#908e8e"),
+  [MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösAlue]: area("#908e8e"),
+  [MuseovirastoLayer.Alakohde_piste]: {
+    type: "star",
+    fillColor: "#ff0000",
+    fillPattern: "crosshatch",
+    strokeColor: "#000000"
+  },
+  [AhvenanmaaLayer.Fornminnen]: square("#5b8846", "#010101"),
+  [AhvenanmaaLayer.MaritimaFornminnen]: square("#5b8846", "#010101"),
+  [MaisemanMuistiLayer.MaisemanMuisti]: {
+    type: "star",
+    fillColor: "#f1615b",
+    strokeColor: "#f1615b"
+  },
+  [HelsinkiLayer.Maalinnoitus_yksikot]: circle("#000000"),
+  [HelsinkiLayer.Maalinnoitus_kohteet]: {
+    type: "line",
+    strokeColor: "#934539"
+  },
+  [HelsinkiLayer.Maalinnoitus_rajaukset]: square("#eeecea"),
+  [HelsinkiLayer.Maalinnoitus_karttatekstit]: null
+}

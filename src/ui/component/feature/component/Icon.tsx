@@ -11,7 +11,6 @@ import {
   MaalinnoitusRajaustyyppi
 } from "../../../../common/maalinnoitusHelsinki.types"
 import {
-  AhvenanmaaLayer,
   FeatureLayer,
   HelsinkiLayer,
   MaisemanMuistiLayer,
@@ -29,169 +28,8 @@ import {
 } from "../../../../common/viabundus.types"
 import { getFeatureLayer } from "../../../../common/util/featureParser"
 
-interface IconParams {
-  uniqueId: string
-  type: "square" | "circle" | "star" | "line" | "pentagon"
-  fillColor?: string
-  fillPattern?: "crosshatch"
-  strokeColor: string
-  dashed?: boolean
-  has3dModels?: boolean
-}
-
-const Icon: React.FC<IconParams> = ({
-  uniqueId,
-  type,
-  fillColor,
-  fillPattern,
-  strokeColor,
-  dashed,
-  has3dModels
-}) => {
-  const size = 25
-
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      style={{
-        display: "inline-block",
-        verticalAlign: "middle",
-        marginRight: "5px"
-      }}
-    >
-      {fillPattern === "crosshatch" && (
-        <defs>
-          <pattern
-            id={`icon-crosshatch-${uniqueId}`}
-            patternUnits="userSpaceOnUse"
-            width="8"
-            height="8"
-          >
-            <path d="M 0 8 L 8 0" stroke={fillColor} strokeWidth="1" />
-            <path d="M 0 0 L 8 8" stroke={fillColor} strokeWidth="1" />
-          </pattern>
-        </defs>
-      )}
-
-      {type === "square" &&
-        (has3dModels ? (
-          <>
-            <rect
-              x="2"
-              y="2"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="#000000"
-              strokeWidth="4"
-            />
-            <rect
-              x="5"
-              y="5"
-              width="14"
-              height="14"
-              fill={
-                fillPattern === "crosshatch"
-                  ? `url(#icon-crosshatch-${uniqueId})`
-                  : fillColor
-              }
-              stroke={strokeColor}
-              strokeWidth="2"
-            />
-          </>
-        ) : (
-          <rect
-            x="2"
-            y="2"
-            width="20"
-            height="20"
-            fill={
-              fillPattern === "crosshatch"
-                ? `url(#icon-crosshatch-${uniqueId})`
-                : fillColor
-            }
-            stroke={strokeColor}
-            strokeWidth="2"
-          />
-        ))}
-
-      {type === "circle" &&
-        (has3dModels ? (
-          <>
-            <circle
-              cx="12"
-              cy="12"
-              r="6"
-              fill="none"
-              stroke="#000000"
-              strokeWidth="9"
-            />
-            <circle
-              cx="12"
-              cy="12"
-              r="6"
-              fill={fillColor}
-              stroke={strokeColor}
-              strokeWidth="2"
-            />
-          </>
-        ) : (
-          <circle
-            cx="12"
-            cy="12"
-            r="9"
-            fill={fillColor}
-            stroke={strokeColor}
-            strokeWidth="2"
-          />
-        ))}
-
-      {type === "line" && (
-        <line
-          x1="4"
-          y1="20"
-          x2="20"
-          y2="4"
-          stroke={strokeColor}
-          strokeWidth="3"
-          strokeDasharray={dashed ? "4" : undefined}
-          strokeLinecap="round"
-        />
-      )}
-
-      {type === "star" &&
-        (has3dModels ? (
-          <path
-            d="M12 4L14.63 9.32L20.5 10.18L16.25 14.32L17.25 20.17L12 17.4L6.75 20.17L7.75 14.32L3.5 10.18L9.37 9.32L12 4Z"
-            fill={fillColor}
-            stroke="#000000"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-        ) : (
-          <path
-            d="M12 4L14.63 9.32L20.5 10.18L16.25 14.32L17.25 20.17L12 17.4L6.75 20.17L7.75 14.32L3.5 10.18L9.37 9.32L12 4Z"
-            fill={fillColor}
-            stroke={strokeColor}
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-        ))}
-
-      {type === "pentagon" && (
-        <path
-          d="M12 2.5L21.5 9.4L17.9 20.5H6.1L2.5 9.4L12 2.5Z"
-          fill={fillColor}
-          stroke={strokeColor}
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-      )}
-    </svg>
-  )
-}
+import { SvgIcon } from "./SvgIcon"
+import { layerIconStyles } from "./layerIconStyles"
 
 interface LayerIconParams {
   layer: FeatureLayer
@@ -205,281 +43,6 @@ export const LayerIcon: React.FC<LayerIconParams> = ({
   has3dModels
 }) => {
   switch (layer) {
-    case MuseovirastoLayer.Muinaisjaannokset_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#ff0000"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Muinaisjaannokset_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#ff0000"
-          fillPattern="crosshatch"
-          strokeColor="#ff0000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Muu_kulttuuriperintokohde_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#b67f4a"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Muu_kulttuuriperintokohde_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#b67f4a"
-          fillPattern="crosshatch"
-          strokeColor="#b67f4a"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.RKY_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#006fff"
-          fillPattern="crosshatch"
-          strokeColor="#006fff"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.RKY_viiva:
-      return <Icon uniqueId={uniqueId} type="line" strokeColor="#006fff" />
-    case MuseovirastoLayer.RKY_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#006fff"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Maailmanperinto_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#ffa901"
-          fillPattern="crosshatch"
-          strokeColor="#ffa901"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Maailmanperinto_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="pentagon"
-          fillColor="#ffa901"
-          strokeColor="#ffa901"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Suojellut_rakennukset_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#37a800"
-          fillPattern="crosshatch"
-          strokeColor="#37a800"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Suojellut_rakennukset_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#37a800"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.VARK_pisteet:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#8401a8"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.VARK_alueet:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#8401a8"
-          fillPattern="crosshatch"
-          strokeColor="#8401a8"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Löytöpaikka_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#ff7f02"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Löytöpaikka_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#ff7f02"
-          fillPattern="crosshatch"
-          strokeColor="#ff7f02"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Havaintokohde_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#ff0000"
-          strokeColor="#ff0000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Havaintokohde_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#aaaaaa"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Luonnonmuodostuma_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#00c6ff"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Luonnonmuodostuma_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#00c6ff"
-          fillPattern="crosshatch"
-          strokeColor="#00c6ff"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Mahdollinen_muinaisjäännös_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#cb00ff"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Mahdollinen_muinaisjäännös_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#cb00ff"
-          fillPattern="crosshatch"
-          strokeColor="#cb00ff"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Muu_kohde_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#ffffff"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Muu_kohde_alue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#c0c0c0"
-          fillPattern="crosshatch"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösPiste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#908e8e"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösAlue:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#908e8e"
-          fillPattern="crosshatch"
-          strokeColor="#908e8e"
-          has3dModels={has3dModels}
-        />
-      )
-    case MuseovirastoLayer.Alakohde_piste:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="star"
-          fillColor="#ff0000"
-          fillPattern="crosshatch"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case AhvenanmaaLayer.Fornminnen:
-    case AhvenanmaaLayer.MaritimaFornminnen:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#5b8846"
-          strokeColor="#010101"
-          has3dModels={has3dModels}
-        />
-      )
     case ModelLayer.ModelLayer:
       return (
         <>
@@ -505,44 +68,15 @@ export const LayerIcon: React.FC<LayerIconParams> = ({
           />
         </>
       )
-    case MaisemanMuistiLayer.MaisemanMuisti:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="star"
-          fillColor="#f1615b"
-          strokeColor="#f1615b"
-          has3dModels={has3dModels}
-        />
-      )
-    case HelsinkiLayer.Maalinnoitus_yksikot:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="circle"
-          fillColor="#000000"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
-    case HelsinkiLayer.Maalinnoitus_kohteet:
-      return <Icon uniqueId={uniqueId} type="line" strokeColor="#934539" />
-    case HelsinkiLayer.Maalinnoitus_rajaukset:
-      return (
-        <Icon
-          uniqueId={uniqueId}
-          type="square"
-          fillColor="#eeecea"
-          strokeColor="#000000"
-          has3dModels={has3dModels}
-        />
-      )
     case ViabundusLayer.Viabundus:
-      return (
-        <img className="feature-icon" src="images/viabundus-kaupunki.png" />
-      )
+      return <ViabundusFeatureIcon type={ViabundusFeatureType.place} Is_Town />
+    default: {
+      const style = layerIconStyles[layer]
+      return style ? (
+        <SvgIcon {...style} uniqueId={uniqueId} has3dModels={has3dModels} />
+      ) : null
+    }
   }
-  return null
 }
 
 interface FeatureIconParams {
@@ -661,40 +195,32 @@ export const MaalinnoitusFeatureIcon: React.FC<
     case HelsinkiLayer.Maalinnoitus_kohteet:
       switch (type) {
         case MaalinnoitusKohdetyyppi.Asema:
-          return <Icon uniqueId={uniqueId} type="line" strokeColor="#934539" />
+          return (
+            <SvgIcon uniqueId={uniqueId} type="line" strokeColor="#934539" />
+          )
         case MaalinnoitusKohdetyyppi.Luola:
-          return <Icon uniqueId={uniqueId} type="line" strokeColor="#0006ff" />
+          return (
+            <SvgIcon uniqueId={uniqueId} type="line" strokeColor="#0006ff" />
+          )
         case MaalinnoitusKohdetyyppi.Tykkipatteri:
-          return <Icon uniqueId={uniqueId} type="line" strokeColor="#ff0204" />
+          return (
+            <SvgIcon uniqueId={uniqueId} type="line" strokeColor="#ff0204" />
+          )
         case MaalinnoitusKohdetyyppi.Tykkitie:
-          return <Icon uniqueId={uniqueId} type="line" strokeColor="#680401" />
+          return (
+            <SvgIcon uniqueId={uniqueId} type="line" strokeColor="#680401" />
+          )
         default:
           return null
       }
     case HelsinkiLayer.Maalinnoitus_rajaukset:
-      switch (type) {
-        case MaalinnoitusRajaustyyppi.Tukikohta:
-          return (
-            <Icon
-              uniqueId={uniqueId}
-              type="square"
-              fillColor="#eeecea"
-              strokeColor="#000000"
-            />
-          )
-        case MaalinnoitusRajaustyyppi.Puolustusasema:
-          return (
-            <Icon
-              uniqueId={uniqueId}
-              type="square"
-              fillColor="#eeecea"
-              strokeColor="#000000"
-            />
-          )
-        default:
-          return null
+      if (
+        type === MaalinnoitusRajaustyyppi.Tukikohta ||
+        type === MaalinnoitusRajaustyyppi.Puolustusasema
+      ) {
+        return <LayerIcon layer={layer} uniqueId={uniqueId} />
       }
-
+      return null
     default:
       return null
   }
@@ -723,47 +249,26 @@ type ViabundusFeatureIconParams =
       uniqueId?: string
     }
 
+// Ensimmäinen täsmäävä tyyppi määrää kuvakkeen, jos paikalla on useita tyyppejä.
+const placeIcons = [
+  ["Is_Town", "kaupunki"],
+  ["Is_Settlement", "asuttu-paikka"],
+  ["Is_Bridge", "silta"],
+  ["Is_Ferry", "lossi"],
+  ["Is_Fair", "markkinat"],
+  ["Is_Toll", "tulli"],
+  ["Is_Harbour", "satama"]
+] as const
+
 export const ViabundusFeatureIcon: React.FC<ViabundusFeatureIconParams> = (
   params
 ) => {
   switch (params.type) {
     case ViabundusFeatureType.place: {
-      const {
-        Is_Town,
-        Is_Settlement,
-        Is_Bridge,
-        Is_Ferry,
-        Is_Fair,
-        Is_Toll,
-        Is_Harbour
-      } = params
-      if (Is_Town) {
-        return (
-          <img className="feature-icon" src="images/viabundus-kaupunki.png" />
-        )
-      } else if (Is_Settlement) {
-        return (
-          <img
-            className="feature-icon"
-            src="images/viabundus-asuttu-paikka.png"
-          />
-        )
-      } else if (Is_Bridge) {
-        return <img className="feature-icon" src="images/viabundus-silta.png" />
-      } else if (Is_Ferry) {
-        return <img className="feature-icon" src="images/viabundus-lossi.png" />
-      } else if (Is_Fair) {
-        return (
-          <img className="feature-icon" src="images/viabundus-markkinat.png" />
-        )
-      } else if (Is_Toll) {
-        return <img className="feature-icon" src="images/viabundus-tulli.png" />
-      } else if (Is_Harbour) {
-        return (
-          <img className="feature-icon" src="images/viabundus-satama.png" />
-        )
-      }
-      return null
+      const icon = placeIcons.find(([key]) => params[key])
+      return icon ? (
+        <img className="feature-icon" src={`images/viabundus-${icon[1]}.png`} />
+      ) : null
     }
     case ViabundusFeatureType.road: {
       const {
@@ -772,49 +277,25 @@ export const ViabundusFeatureIcon: React.FC<ViabundusFeatureIconParams> = (
         certainty,
         uniqueId = `${type}-${roadType}-${certainty}`
       } = params
-      switch (roadType) {
-        case ViabundusRoadType.winter:
-          return (
-            <Icon
-              uniqueId={uniqueId}
-              type="line"
-              strokeColor="#663300"
-              dashed={true}
-            />
-          )
-        case ViabundusRoadType.coast: {
-          if (certainty === ViabundusRoadCertainty.Uncertain) {
-            return (
-              <Icon
-                uniqueId={uniqueId}
-                type="line"
-                strokeColor="#017acc"
-                dashed={true}
-              />
-            )
-          }
-          return <Icon uniqueId={uniqueId} type="line" strokeColor="#017acc" />
-        }
-        case ViabundusRoadType.land:
-        default: {
-          if (certainty === ViabundusRoadCertainty.Uncertain) {
-            return (
-              <Icon
-                uniqueId={uniqueId}
-                type="line"
-                strokeColor="#cc0000"
-                dashed={true}
-              />
-            )
-          }
-          return <Icon uniqueId={uniqueId} type="line" strokeColor="#cc0000" />
-        }
-      }
+      const winter = roadType === ViabundusRoadType.winter
+      const strokeColor = winter
+        ? "#663300"
+        : roadType === ViabundusRoadType.coast
+          ? "#017acc"
+          : "#cc0000"
+      return (
+        <SvgIcon
+          uniqueId={uniqueId}
+          type="line"
+          strokeColor={strokeColor}
+          dashed={winter || certainty === ViabundusRoadCertainty.Uncertain}
+        />
+      )
     }
     case ViabundusFeatureType.townOutline: {
       const { type, uniqueId = type } = params
       return (
-        <Icon
+        <SvgIcon
           uniqueId={uniqueId}
           type="square"
           fillColor="#eedad8"
@@ -825,13 +306,4 @@ export const ViabundusFeatureIcon: React.FC<ViabundusFeatureIconParams> = (
     default:
       return null
   }
-}
-
-interface ModelFeatureIcon {
-  layer: FeatureLayer
-  uniqueId?: string
-}
-
-export const ModelFeatureIcon: React.FC<ModelFeatureIcon> = () => {
-  return null
 }
