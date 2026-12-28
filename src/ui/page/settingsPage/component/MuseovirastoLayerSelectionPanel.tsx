@@ -7,7 +7,7 @@ import {
   MuinaisjaannosAjoitus,
   MuinaisjaannosTyyppi
 } from "../../../../common/museovirasto.types"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { ToggleAllCheckbox } from "../../../component/ToggleAllCheckbox"
 import { toggleSelection } from "../../../util"
 import { LayerCheckbox } from "./LayerCheckbox"
@@ -144,11 +144,12 @@ export const MuseovirastoLayerSelectionPanel: React.FC = () => {
     (settings) => settings.museovirasto
   )
   function selectLayers(layers: MuseovirastoLayer[]) {
-    dispatch({
-      type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-      layerGroup: LayerGroup.Museovirasto,
-      layers
-    })
+    dispatch(
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Museovirasto,
+        layers
+      })
+    )
   }
 
   const title = t(`settings.museovirasto.title`)
@@ -284,12 +285,7 @@ const FeatureLayerFilterPanel: React.FC = () => {
           values={Object.values(MuinaisjaannosTyyppi)}
           selected={selectedMuinaisjaannosTypes}
           label={(value) => t(`data.museovirasto.type.${value}`)}
-          onChange={(types) =>
-            dispatch({
-              type: ActionTypeEnum.SELECT_VISIBLE_MUINAISJÄÄNNÖS_TYPE,
-              types
-            })
-          }
+          onChange={(types) => dispatch(actions.selectTypes(types))}
           disabled={!enabled}
         />
         <FilterGroup
@@ -299,12 +295,7 @@ const FeatureLayerFilterPanel: React.FC = () => {
           label={(value) =>
             t(`data.museovirasto.muinaisjäännösAjoitus.${value}`)
           }
-          onChange={(datings) =>
-            dispatch({
-              type: ActionTypeEnum.SELECT_VISIBLE_MUINAISJÄÄNNÖS_DATING,
-              datings
-            })
-          }
+          onChange={(datings) => dispatch(actions.selectDatings(datings))}
           disabled={!enabled}
         />
       </Form>

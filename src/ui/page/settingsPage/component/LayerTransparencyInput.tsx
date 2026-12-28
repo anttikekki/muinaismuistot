@@ -3,7 +3,7 @@ import { Form } from "react-bootstrap"
 import { Trans } from "react-i18next"
 import { useAppDispatch } from "../../../../store/hooks"
 import { LayerGroup } from "../../../../common/layers.types"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 
 interface Props {
   opacity: number
@@ -26,11 +26,7 @@ export const LayerTransparencyInput: React.FC<Props> = ({
         transparency = 100
       }
       const opacity = Number((1 - transparency / 100).toFixed(2))
-      dispatch({
-        type: ActionTypeEnum.CHANGE_LAYER_OPACITY,
-        opacity,
-        layerGroup
-      })
+      dispatch(actions.changeLayerOpacity({ opacity, layerGroup }))
     },
     [dispatch, transparency, layerGroup]
   )

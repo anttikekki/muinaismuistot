@@ -1,26 +1,19 @@
 import { initializeMap } from "./map"
-import { addStoreListener, createStore } from "./store"
-import { ActionTypeEnum } from "./store/actionTypes"
+import { createStore } from "./store"
+import { actions } from "./store/settingsSlice"
 import { createUI } from "./ui"
-import { urlSettingsUpdaterStoreListener } from "./url"
+import { registerURLListener } from "./url"
 import { getSettingsFromURL } from "./url/parseURL"
 
 const preloadedState = getSettingsFromURL()
 const store = createStore(preloadedState)
 
-const map = initializeMap(store)
-addStoreListener(map.mapUpdaterStoreListener)
-addStoreListener(map.searchStoreListener)
-
+initializeMap(store)
 createUI(store)
-
-addStoreListener(urlSettingsUpdaterStoreListener)
+registerURLListener(store.startListening)
 
 // Päivitetään vain linkitetty kohde, kun käyttäjä muuttaa käsin hash-osaa URLista.
 window.onhashchange = () => {
   const { linkedFeature } = getSettingsFromURL()
-  store.dispatch({
-    type: ActionTypeEnum.SET_LINKED_FEATURE,
-    linkedFeature
-  })
+  store.dispatch(actions.setLinkedFeature(linkedFeature))
 }

@@ -1,212 +1,193 @@
-import {
-  updateAhvenanmaaLayerEnabled,
-  updateAhvenanmaaLayerOpacity,
-  updateAhvenanmaaSelectedLayers
-} from "../store/reducers/ahvenanmaaLayer"
-import {
-  updateGtkLayerEnabled,
-  updateGtkLayerOpacity,
-  updateGtkSelectedLayers
-} from "../store/reducers/gtkLayer"
-import {
-  updateHelsinkiLayerEnabled,
-  updateHelsinkiLayerOpacity,
-  updateHelsinkiSelectedLayers
-} from "../store/reducers/helsinkiLayer"
-import {
-  updateMmlPohjakarttaLayerEnabled,
-  updateMmlPohjakarttaSelectedLayer,
-  updateMmlVanhatKartatLayerEnabled,
-  updateMmlVanhatKartatLayerOpacity,
-  updateMmlVanhatKartatSelectedLayer
-} from "../store/reducers/maanmittauslaitosLayer"
-import {
-  updateMaannousuInfoLayerEnabled,
-  updateMaannousuInfoLayerOpacity,
-  updateMaannousuInfoPlacement,
-  updateMaannousuInfoSelectedLayer
-} from "../store/reducers/maannousuInfoLayer"
-import { updateMaisemanMuistiLayerEnabled } from "../store/reducers/maisemanMuistiLayer"
-import { updateModelLayerEnabled } from "../store/reducers/modelLayer"
-import {
-  updateMuseovirastoDataSource,
-  updateMuseovirastoLayerEnabled,
-  updateMuseovirastoLayerOpacity,
-  updateMuseovirastoSelectedLayers,
-  updateMuseovirastoWorkerUrl,
-  updateSelectMuinaisjaannosDatings,
-  updateSelectMuinaisjaannosTypes
-} from "../store/reducers/museovirastoLayer"
-import {
-  updateViabundusLayerEnabled,
-  updateViabundusLayerOpacity,
-  updateViabundusYear
-} from "../store/reducers/viabundusLayer"
-import { updateLanguage } from "../store/rootReducer"
+import type { Action } from "@reduxjs/toolkit"
+import { LayerGroup } from "../common/layers.types"
+import { actions, rootReducer } from "../store/settingsSlice"
 import { MuseovirastoDataSource, Settings } from "../store/storeTypes"
 import type { URLSettings } from "./schema"
 
-// Keep each URL key alongside its Settings selector and reducer.
+// Keep each URL key alongside its Settings selector and action creator.
 function field<K extends keyof URLSettings>(
   key: K,
   get: (settings: Settings) => URLSettings[K],
-  update: (settings: Settings, value: NonNullable<URLSettings[K]>) => Settings
+  toAction: (value: NonNullable<URLSettings[K]>) => Action
 ) {
   return {
     key,
     get,
     apply(settings: Settings, params: URLSettings) {
       const value = params[key]
-      return value == null ? settings : update(settings, value)
+      return value == null ? settings : rootReducer(settings, toAction(value))
     }
   }
 }
 
+const enable = (layerGroup: LayerGroup) => (enabled: boolean) =>
+  actions.enableLayerGroup({ layerGroup, enabled })
+const opacity = (layerGroup: LayerGroup) => (opacity: number) =>
+  actions.changeLayerOpacity({ layerGroup, opacity })
+
 export const fields = [
-  field("lang", (s) => s.language, updateLanguage),
-  field(
-    "zoom",
-    (s) => s.mapZoom,
-    (s, mapZoom) => ({ ...s, mapZoom })
-  ),
-  field(
-    "center",
-    (s) => s.mapCenterCoordinates,
-    (s, mapCenterCoordinates) => ({ ...s, mapCenterCoordinates })
-  ),
+  field("lang", (s) => s.language, actions.changeLanguage),
+  field("zoom", (s) => s.mapZoom, actions.zoomChanged),
+  field("center", (s) => s.mapCenterCoordinates, actions.mapCenterChanged),
   field(
     "mmlLayer",
     (s) => s.maanmittauslaitos.basemap.selectedLayer,
-    updateMmlPohjakarttaSelectedLayer
+    (layer) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.MMLPohjakartta,
+        layer
+      })
   ),
   field(
     "mmlLayerEnabled",
     (s) => s.maanmittauslaitos.basemap.enabled,
-    updateMmlPohjakarttaLayerEnabled
+    enable(LayerGroup.MMLPohjakartta)
   ),
   field(
     "mmlVanhatKartatLayer",
     (s) => s.maanmittauslaitos.vanhatKartat.selectedLayers,
-    updateMmlVanhatKartatSelectedLayer
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.MMLVanhatKartat,
+        layers
+      })
   ),
   field(
     "mmlVanhatKartatOpacity",
     (s) => s.maanmittauslaitos.vanhatKartat.opacity,
-    updateMmlVanhatKartatLayerOpacity
+    opacity(LayerGroup.MMLVanhatKartat)
   ),
   field(
     "mmlVanhatKartatEnabled",
     (s) => s.maanmittauslaitos.vanhatKartat.enabled,
-    updateMmlVanhatKartatLayerEnabled
+    enable(LayerGroup.MMLVanhatKartat)
   ),
-  field("gtkOpacity", (s) => s.gtk.opacity, updateGtkLayerOpacity),
-  field("gtkEnabled", (s) => s.gtk.enabled, updateGtkLayerEnabled),
+  field("gtkOpacity", (s) => s.gtk.opacity, opacity(LayerGroup.GTK)),
+  field("gtkEnabled", (s) => s.gtk.enabled, enable(LayerGroup.GTK)),
   // Historical spelling used by existing links.
-  field("gtktLayer", (s) => s.gtk.selectedLayers, updateGtkSelectedLayers),
+  field(
+    "gtktLayer",
+    (s) => s.gtk.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({ layerGroup: LayerGroup.GTK, layers })
+  ),
   field(
     "maannousuLayer",
     (s) => s.maannousuInfo.selectedLayer,
-    updateMaannousuInfoSelectedLayer
+    (layer) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.MaannousuInfo,
+        layer
+      })
   ),
   field(
     "maannousuOpacity",
     (s) => s.maannousuInfo.opacity,
-    updateMaannousuInfoLayerOpacity
+    opacity(LayerGroup.MaannousuInfo)
   ),
   field(
     "maannousuEnabled",
     (s) => s.maannousuInfo.enabled,
-    updateMaannousuInfoLayerEnabled
+    enable(LayerGroup.MaannousuInfo)
   ),
   field(
     "maannousuIndex",
     (s) => s.maannousuInfo.placement,
-    updateMaannousuInfoPlacement
+    actions.moveMaannousuLayer
   ),
   field(
     "museovirastoLayer",
     (s) => s.museovirasto.selectedLayers,
-    updateMuseovirastoSelectedLayers
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Museovirasto,
+        layers
+      })
   ),
   field(
     "museovirastoOpacity",
     (s) => s.museovirasto.opacity,
-    updateMuseovirastoLayerOpacity
+    opacity(LayerGroup.Museovirasto)
   ),
   field(
     "museovirastoEnabled",
     (s) => s.museovirasto.enabled,
-    updateMuseovirastoLayerEnabled
+    enable(LayerGroup.Museovirasto)
   ),
   field(
     "museovirastoVectorTiles",
     (s) => s.museovirasto.dataSource === MuseovirastoDataSource.PMTiles,
-    (s, enabled) =>
-      updateMuseovirastoDataSource(
-        s,
+    (enabled) =>
+      actions.setMuseovirastoDataSource(
         enabled ? MuseovirastoDataSource.PMTiles : MuseovirastoDataSource.WMS
       )
   ),
   field(
     "museovirastoApiBase",
     (s) => s.museovirasto.url.worker,
-    updateMuseovirastoWorkerUrl
+    actions.setMuseovirastoWorkerUrl
   ),
   field(
     "muinaisjaannosTypes",
     (s) => s.museovirasto.selectedMuinaisjaannosTypes,
-    updateSelectMuinaisjaannosTypes
+    actions.selectTypes
   ),
   field(
     "muinaisjaannosDatings",
     (s) => s.museovirasto.selectedMuinaisjaannosDatings,
-    updateSelectMuinaisjaannosDatings
+    actions.selectDatings
   ),
   field(
     "ahvenanmaaLayer",
     (s) => s.ahvenanmaa.selectedLayers,
-    updateAhvenanmaaSelectedLayers
+    (layers) =>
+      actions.selectVisibleLayers({ layerGroup: LayerGroup.Ahvenanmaa, layers })
   ),
   field(
     "ahvenanmaaOpacity",
     (s) => s.ahvenanmaa.opacity,
-    updateAhvenanmaaLayerOpacity
+    opacity(LayerGroup.Ahvenanmaa)
   ),
   field(
     "ahvenanmaaEnabled",
     (s) => s.ahvenanmaa.enabled,
-    updateAhvenanmaaLayerEnabled
+    enable(LayerGroup.Ahvenanmaa)
   ),
   field(
     "helsinkiLayer",
     (s) => s.helsinki.selectedLayers,
-    updateHelsinkiSelectedLayers
+    (layers) =>
+      actions.selectVisibleLayers({ layerGroup: LayerGroup.Helsinki, layers })
   ),
   field(
     "helsinkiOpacity",
     (s) => s.helsinki.opacity,
-    updateHelsinkiLayerOpacity
+    opacity(LayerGroup.Helsinki)
   ),
   field(
     "helsinkiEnabled",
     (s) => s.helsinki.enabled,
-    updateHelsinkiLayerEnabled
+    enable(LayerGroup.Helsinki)
   ),
-  field("viabundusYear", (s) => s.viabundus.selectedYear, updateViabundusYear),
+  field(
+    "viabundusYear",
+    (s) => s.viabundus.selectedYear,
+    actions.selectViabundusYear
+  ),
   field(
     "viabundusOpacity",
     (s) => s.viabundus.opacity,
-    updateViabundusLayerOpacity
+    opacity(LayerGroup.Viabundus)
   ),
   field(
     "viabundusEnabled",
     (s) => s.viabundus.enabled,
-    updateViabundusLayerEnabled
+    enable(LayerGroup.Viabundus)
   ),
-  field("modelsEnabled", (s) => s.models.enabled, updateModelLayerEnabled),
+  field("modelsEnabled", (s) => s.models.enabled, enable(LayerGroup.Models)),
   field(
     "maisemanMuistiEnabled",
     (s) => s.maisemanMuisti.enabled,
-    updateMaisemanMuistiLayerEnabled
+    enable(LayerGroup.MaisemanMuisti)
   )
 ]

@@ -3,7 +3,7 @@ import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { HelsinkiLayer, LayerGroup } from "../../../../common/layers.types"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { ToggleAllCheckbox } from "../../../component/ToggleAllCheckbox"
 import { toggleSelection } from "../../../util"
 import { LayerCheckbox } from "./LayerCheckbox"
@@ -85,21 +85,20 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
   )
   const onSelectLayer = useCallback(
     (layer: HelsinkiLayer) => {
-      dispatch({
-        type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-        layerGroup: LayerGroup.Helsinki,
-        layers: toggleSelection(layer, selectedLayers)
-      })
+      dispatch(
+        actions.selectVisibleLayers({
+          layerGroup: LayerGroup.Helsinki,
+          layers: toggleSelection(layer, selectedLayers)
+        })
+      )
     },
     [dispatch, selectedLayers]
   )
   const onToggleAllLayers = useCallback(
     (layers: HelsinkiLayer[]) =>
-      dispatch({
-        type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-        layerGroup: LayerGroup.Helsinki,
-        layers
-      }),
+      dispatch(
+        actions.selectVisibleLayers({ layerGroup: LayerGroup.Helsinki, layers })
+      ),
     [dispatch]
   )
   const checkboxes = useMemo(

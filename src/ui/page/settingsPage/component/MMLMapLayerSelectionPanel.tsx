@@ -7,7 +7,7 @@ import {
   MMLPohjakarttaLayer,
   MMLVanhatKartatLayer
 } from "../../../../common/layers.types"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 import { LayerPanel } from "./LayerPanel"
 
@@ -56,56 +56,62 @@ export const MMLMapLayerSelectionPanel: React.FC = () => {
   )
   const onSelectBasemapLayer = useCallback(
     (layer: MMLPohjakarttaLayer) => {
-      dispatch({
-        type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-        layerGroup: LayerGroup.MMLPohjakartta,
-        layer
-      })
+      dispatch(
+        actions.selectVisibleLayers({
+          layerGroup: LayerGroup.MMLPohjakartta,
+          layer
+        })
+      )
     },
     [dispatch]
   )
   const onSelectVanhatKartatLayer = useCallback(
     (layer: MMLVanhatKartatLayer) =>
-      dispatch({
-        type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-        layerGroup: LayerGroup.MMLVanhatKartat,
-        layers: [layer]
-      }),
+      dispatch(
+        actions.selectVisibleLayers({
+          layerGroup: LayerGroup.MMLVanhatKartat,
+          layers: [layer]
+        })
+      ),
     [dispatch]
   )
   const onMainSwitchChange = useCallback(
     (enabled: boolean) => {
-      dispatch({
-        type: ActionTypeEnum.ENABLE_LAYER_GROUP,
-        layerGroup: LayerGroup.MMLPohjakartta,
-        enabled
-      })
-      if (!enabled) {
-        dispatch({
-          type: ActionTypeEnum.ENABLE_LAYER_GROUP,
-          layerGroup: LayerGroup.MMLVanhatKartat,
+      dispatch(
+        actions.enableLayerGroup({
+          layerGroup: LayerGroup.MMLPohjakartta,
           enabled
         })
+      )
+      if (!enabled) {
+        dispatch(
+          actions.enableLayerGroup({
+            layerGroup: LayerGroup.MMLVanhatKartat,
+            enabled
+          })
+        )
       }
     },
     [dispatch]
   )
   const onBasemapSwitchChange = useCallback(
     (enabled: boolean) =>
-      dispatch({
-        type: ActionTypeEnum.ENABLE_LAYER_GROUP,
-        layerGroup: LayerGroup.MMLPohjakartta,
-        enabled
-      }),
+      dispatch(
+        actions.enableLayerGroup({
+          layerGroup: LayerGroup.MMLPohjakartta,
+          enabled
+        })
+      ),
     [dispatch]
   )
   const onVanhatKartatSwitchChange = useCallback(
     (enabled: boolean) =>
-      dispatch({
-        type: ActionTypeEnum.ENABLE_LAYER_GROUP,
-        layerGroup: LayerGroup.MMLVanhatKartat,
-        enabled
-      }),
+      dispatch(
+        actions.enableLayerGroup({
+          layerGroup: LayerGroup.MMLVanhatKartat,
+          enabled
+        })
+      ),
     [dispatch]
   )
 

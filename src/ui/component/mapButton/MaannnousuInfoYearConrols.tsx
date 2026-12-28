@@ -3,7 +3,7 @@ import { Button, Form } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../store/hooks"
 import { LayerGroup, MaannousuInfoLayer } from "../../../common/layers.types"
-import { ActionTypeEnum } from "../../../store/actionTypes"
+import { actions } from "../../../store/settingsSlice"
 
 const years = Object.values(MaannousuInfoLayer)
 
@@ -46,11 +46,12 @@ export const MaannnousuInfoYearConrols: React.FunctionComponent = () => {
   const onPrevYearClick = useCallback(() => {
     if (hasPrevYear()) {
       const prevYearIndex = years.indexOf(selectedLayer) - 1
-      dispatch({
-        type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-        layerGroup: LayerGroup.MaannousuInfo,
-        layer: years[prevYearIndex]
-      })
+      dispatch(
+        actions.selectVisibleLayers({
+          layerGroup: LayerGroup.MaannousuInfo,
+          layer: years[prevYearIndex]
+        })
+      )
     }
   }, [dispatch, selectedLayer])
 
@@ -59,11 +60,12 @@ export const MaannnousuInfoYearConrols: React.FunctionComponent = () => {
       const newSelection = event.target.value
 
       if (years.includes(newSelection as MaannousuInfoLayer)) {
-        dispatch({
-          type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-          layerGroup: LayerGroup.MaannousuInfo,
-          layer: newSelection as MaannousuInfoLayer
-        })
+        dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: LayerGroup.MaannousuInfo,
+            layer: newSelection as MaannousuInfoLayer
+          })
+        )
       }
     },
     [dispatch, selectedLayer]
@@ -72,11 +74,12 @@ export const MaannnousuInfoYearConrols: React.FunctionComponent = () => {
   const onNextYearClick = useCallback(() => {
     if (hasNextYear()) {
       const nextYearIndex = years.indexOf(selectedLayer) + 1
-      dispatch({
-        type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-        layerGroup: LayerGroup.MaannousuInfo,
-        layer: years[nextYearIndex]
-      })
+      dispatch(
+        actions.selectVisibleLayers({
+          layerGroup: LayerGroup.MaannousuInfo,
+          layer: years[nextYearIndex]
+        })
+      )
     }
   }, [dispatch, selectedLayer])
 

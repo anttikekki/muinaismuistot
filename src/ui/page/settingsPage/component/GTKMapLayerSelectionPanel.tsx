@@ -3,7 +3,7 @@ import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { GtkLayer, LayerGroup } from "../../../../common/layers.types"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { FeatureImageAndLabel } from "./FeatureImageAndLabel"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 import { LayerPanel } from "./LayerPanel"
@@ -36,11 +36,12 @@ export const GTKMapLayerSelectionPanel: React.FC = () => {
 
   const onSelectLayer = useCallback(
     (layer: GtkLayer) =>
-      dispatch({
-        type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-        layerGroup: LayerGroup.GTK,
-        layers: [layer]
-      }),
+      dispatch(
+        actions.selectVisibleLayers({
+          layerGroup: LayerGroup.GTK,
+          layers: [layer]
+        })
+      ),
     [dispatch]
   )
 

@@ -1,5 +1,5 @@
-import type { StoreListener } from "../store"
-import { ActionTypeEnum } from "../store/actionTypes"
+import type { StartListening } from "../store"
+import { actions } from "../store/settingsSlice"
 import type { Settings } from "../store/storeTypes"
 import { enrichFeatures } from "./featureDetails"
 import type { MapLayers } from "./layers"
@@ -22,28 +22,25 @@ async function searchFeatures(
   ])
 }
 
-export function createSearchListener(
+export function registerSearchListener(
+  startListening: StartListening,
   layers: MapLayers,
   showLoading: (show: boolean) => void
-): StoreListener {
-  return {
-    predicate: (action) => action.type === ActionTypeEnum.SEARCH_FEATURES,
+) {
+  startListening({
+    actionCreator: actions.searchFeatures,
     effect: async (action, api) => {
-      if (action.type !== ActionTypeEnum.SEARCH_FEATURES) return
       api.cancelActiveListeners()
       showLoading(true)
       try {
         const searchResultFeatures = await searchFeatures(
           layers,
-          action.searchText,
+          action.payload,
           api.getState(),
           api.signal
         )
         if (!api.signal.aborted) {
-          api.dispatch({
-            type: ActionTypeEnum.SEARCH_FEATURES_COMPLETE,
-            searchResultFeatures
-          })
+          api.dispatch(actions.searchComplete(searchResultFeatures))
         }
       } catch (error) {
         if (!api.signal.aborted) throw error
@@ -51,5 +48,5 @@ export function createSearchListener(
         showLoading(false)
       }
     }
-  }
+  })
 }

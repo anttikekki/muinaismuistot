@@ -1,6 +1,6 @@
 import { parseURLParams } from "../common/util/URLHashHelper"
 import { initialSettings } from "../store/initialSettings"
-import { updateLinkedFeature } from "../store/reducers/linkedFeature"
+import { actions, rootReducer } from "../store/settingsSlice"
 import type { Settings } from "../store/storeTypes"
 import { fields } from "./fields"
 import { parseURLSettings } from "./schema"
@@ -17,10 +17,13 @@ export const getSettingsFromURL = (): Settings => {
     params
   if (x === undefined || y === undefined) return settings
 
-  return updateLinkedFeature(settings, {
-    coordinates: [x, y],
-    layer: linkedFeatureLayer,
-    id: linkedFeatureId,
-    name: linkedFeatureName
-  })
+  return rootReducer(
+    settings,
+    actions.setLinkedFeature({
+      coordinates: [x, y],
+      layer: linkedFeatureLayer,
+      id: linkedFeatureId,
+      name: linkedFeatureName
+    })
+  )
 }

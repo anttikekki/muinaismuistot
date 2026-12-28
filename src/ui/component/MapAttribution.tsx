@@ -3,7 +3,7 @@ import { Dropdown } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { shallowEqual } from "react-redux"
 import { useAppDispatch, useAppSelector } from "../../store/hooks"
-import { ActionTypeEnum } from "../../store/actionTypes"
+import { actions } from "../../store/settingsSlice"
 import { PageId } from "../../store/storeTypes"
 
 export const MapAttribution: React.FC = () => {
@@ -11,7 +11,7 @@ export const MapAttribution: React.FC = () => {
   const dispatch = useAppDispatch()
 
   const showLicences = useCallback(() => {
-    dispatch({ type: ActionTypeEnum.SHOW_PAGE, pageId: PageId.Info })
+    dispatch(actions.showPage(PageId.Info))
   }, [dispatch])
 
   const sources = useAppSelector(

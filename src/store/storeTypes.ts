@@ -1,4 +1,3 @@
-import { ThunkAction, ThunkDispatch } from "@reduxjs/toolkit"
 import { ModelFeature } from "../common/3dModels.types"
 import {
   AhvenanmaaLayer,
@@ -17,7 +16,6 @@ import {
   MuinaisjaannosAjoitus,
   MuinaisjaannosTyyppi
 } from "../common/museovirasto.types"
-import { ActionTypes } from "./actionTypes"
 
 export enum PageId {
   Search = "searchPage",
@@ -150,12 +148,3 @@ export interface Settings {
     enabled: boolean
   }
 }
-
-export type RootState = Settings
-export type AppDispatch = ThunkDispatch<Settings, undefined, ActionTypes>
-export type AppThunk<ReturnType = void> = ThunkAction<
-  ReturnType,
-  RootState,
-  unknown,
-  ActionTypes
->

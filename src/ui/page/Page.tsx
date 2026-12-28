@@ -1,7 +1,7 @@
 import React, { ReactNode, useCallback } from "react"
 import { Container, Offcanvas } from "react-bootstrap"
 import { useAppDispatch, useAppSelector } from "../../store/hooks"
-import { ActionTypeEnum } from "../../store/actionTypes"
+import { actions } from "../../store/settingsSlice"
 import { PageId } from "../../store/storeTypes"
 import { PageHeader } from "./PageHeader"
 
@@ -24,10 +24,7 @@ export const Page: React.FC<Props> = ({
   )
 
   const onHidePage = useCallback(() => {
-    dispatch({
-      type: ActionTypeEnum.SHOW_PAGE,
-      pageId: undefined
-    })
+    dispatch(actions.showPage())
   }, [dispatch])
 
   return (

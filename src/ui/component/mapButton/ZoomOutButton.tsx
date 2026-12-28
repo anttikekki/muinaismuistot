@@ -2,19 +2,12 @@ import React, { useCallback } from "react"
 import { Button } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { useAppDispatch } from "../../../store/hooks"
-import { ActionTypeEnum } from "../../../store/actionTypes"
+import { actions } from "../../../store/settingsSlice"
 
 export const ZoomOutButton: React.FunctionComponent = () => {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
-  const onClick = useCallback(
-    () =>
-      dispatch({
-        type: ActionTypeEnum.ZOOM,
-        zoomDirection: "out"
-      }),
-    [dispatch]
-  )
+  const onClick = useCallback(() => dispatch(actions.zoom("out")), [dispatch])
 
   return (
     <div id="map-button-zoom-out" className="map-button">

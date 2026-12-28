@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState } from "react"
 import { Alert, Button, Col, Form, InputGroup, Row } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../store/hooks"
-import { ActionTypeEnum } from "../../../store/actionTypes"
+import { actions } from "../../../store/settingsSlice"
 import { PageId, SearchResults } from "../../../store/storeTypes"
 import { FeatureList } from "../../component/feature/FeatureList"
 import { FeatureTitleClickAction } from "../../component/feature/component/FeatureCollapsePanel"
@@ -60,10 +60,7 @@ export const SearchPage: React.FC = () => {
         return
       }
       setShowSearchTextError(false)
-      dispatch({
-        type: ActionTypeEnum.SEARCH_FEATURES,
-        searchText
-      })
+      dispatch(actions.searchFeatures(searchText))
     },
     [dispatch, searchText]
   )

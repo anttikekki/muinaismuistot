@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { Accordion, Form } from "react-bootstrap"
 import { LayerGroup } from "../../../../common/layers.types"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { useAppDispatch } from "../../../../store/hooks"
 
 interface Props {
@@ -24,11 +24,7 @@ export function LayerPanel({
   const dispatch = useAppDispatch()
   function toggle() {
     if (onChange) return onChange(!enabled)
-    dispatch({
-      type: ActionTypeEnum.ENABLE_LAYER_GROUP,
-      layerGroup,
-      enabled: !enabled
-    })
+    dispatch(actions.enableLayerGroup({ layerGroup, enabled: !enabled }))
   }
 
   return (

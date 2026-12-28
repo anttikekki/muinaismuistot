@@ -3,7 +3,7 @@ import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { AhvenanmaaLayer, LayerGroup } from "../../../../common/layers.types"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { toggleSelection } from "../../../util"
 import { LayerCheckbox } from "./LayerCheckbox"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
@@ -17,11 +17,12 @@ export const AhvenanmaaLayerSelectionPanel: React.FC = () => {
   )
   const onSelectAhvenanmaaLayer = useCallback(
     (layer: AhvenanmaaLayer) =>
-      dispatch({
-        type: ActionTypeEnum.SELECT_VISIBLE_LAYERS,
-        layerGroup: LayerGroup.Ahvenanmaa,
-        layers: toggleSelection(layer, selectedLayers)
-      }),
+      dispatch(
+        actions.selectVisibleLayers({
+          layerGroup: LayerGroup.Ahvenanmaa,
+          layers: toggleSelection(layer, selectedLayers)
+        })
+      ),
     [dispatch, selectedLayers]
   )
 

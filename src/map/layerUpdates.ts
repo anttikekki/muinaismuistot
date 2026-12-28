@@ -1,9 +1,13 @@
 import { LayerGroup } from "../common/layers.types"
-import { ActionTypeEnum, type ActionTypes } from "../store/actionTypes"
+import type { StartListening } from "../store"
+import { actions } from "../store/settingsSlice"
 import type { Settings } from "../store/storeTypes"
 import type { MapLayers } from "./layers"
 
-export function createLayerUpdater(layers: MapLayers) {
+export function registerLayerListeners(
+  startListening: StartListening,
+  layers: MapLayers
+) {
   const {
     basemap,
     historical,
@@ -52,35 +56,46 @@ export function createLayerUpdater(layers: MapLayers) {
     }
   }
 
-  return (action: ActionTypes, settings: Settings) => {
-    switch (action.type) {
-      case ActionTypeEnum.CHANGE_LAYER_OPACITY:
-        for (const layer of groups[action.layerGroup]) {
-          if ("opacityChanged" in layer) layer.opacityChanged(settings)
-        }
-        break
-      case ActionTypeEnum.ENABLE_LAYER_GROUP:
-        for (const layer of groups[action.layerGroup])
-          layer.updateLayerVisibility(settings)
-        break
-      case ActionTypeEnum.SELECT_VISIBLE_LAYERS:
-        selectLayers(action.layerGroup, settings)
-        break
-      case ActionTypeEnum.SELECT_VISIBLE_MUINAISJÄÄNNÖS_TYPE:
-        museovirasto.selectedMuinaisjaannosTypesChanged(settings)
-        break
-      case ActionTypeEnum.SELECT_VISIBLE_MUINAISJÄÄNNÖS_DATING:
-        museovirasto.selectedMuinaisjaannosDatingsChanged(settings)
-        break
-      case ActionTypeEnum.MOVE_MAANNOUSU_LAYER:
-        layers.moveMaannousu(action.placement)
-        break
-      case ActionTypeEnum.SELECT_VIABUNDUS_YEAR:
-        viabundus.yearChanged(action.year)
-        break
-      case ActionTypeEnum.ZOOM_CHANGED:
-        maannousu.onZoomChanged(settings)
-        break
+  startListening({
+    actionCreator: actions.changeLayerOpacity,
+    effect: ({ payload }, api) => {
+      for (const layer of groups[payload.layerGroup]) {
+        if ("opacityChanged" in layer) layer.opacityChanged(api.getState())
+      }
     }
-  }
+  })
+  startListening({
+    actionCreator: actions.enableLayerGroup,
+    effect: ({ payload }, api) => {
+      for (const layer of groups[payload.layerGroup])
+        layer.updateLayerVisibility(api.getState())
+    }
+  })
+  startListening({
+    actionCreator: actions.selectVisibleLayers,
+    effect: ({ payload }, api) =>
+      selectLayers(payload.layerGroup, api.getState())
+  })
+  startListening({
+    actionCreator: actions.selectTypes,
+    effect: (_, api) =>
+      museovirasto.selectedMuinaisjaannosTypesChanged(api.getState())
+  })
+  startListening({
+    actionCreator: actions.selectDatings,
+    effect: (_, api) =>
+      museovirasto.selectedMuinaisjaannosDatingsChanged(api.getState())
+  })
+  startListening({
+    actionCreator: actions.moveMaannousuLayer,
+    effect: ({ payload }) => layers.moveMaannousu(payload)
+  })
+  startListening({
+    actionCreator: actions.selectViabundusYear,
+    effect: ({ payload }) => viabundus.yearChanged(payload)
+  })
+  startListening({
+    actionCreator: actions.zoomChanged,
+    effect: (_, api) => maannousu.onZoomChanged(api.getState())
+  })
 }

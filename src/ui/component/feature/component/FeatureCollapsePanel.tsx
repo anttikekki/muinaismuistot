@@ -11,7 +11,7 @@ import {
   getFeatureTypeName
 } from "../../../../common/util/featureParser"
 import { createLinkedFeatureUrl } from "../../../../common/util/URLHashHelper"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { FeatureIcon } from "./Icon"
 
 export enum FeatureTitleClickAction {
@@ -84,16 +84,10 @@ export const MapFeatureCollapsePanel: React.FC<
   const onPermanentLinkClick = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault()
-      dispatch({
-        type: ActionTypeEnum.SET_LINKED_FEATURE,
-        linkedFeature: permalinkLinkedFeature
-      })
+      dispatch(actions.setLinkedFeature(permalinkLinkedFeature))
 
       // Hide open page when user click feature location link
-      dispatch({
-        type: ActionTypeEnum.SHOW_PAGE,
-        pageId: undefined
-      })
+      dispatch(actions.showPage())
     },
     [dispatch, permalinkLinkedFeature]
   )

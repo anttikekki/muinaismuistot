@@ -3,7 +3,7 @@ import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { LayerGroup } from "../../../../common/layers.types"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 import { ViabundusFeatureIcon } from "../../../component/feature/component/Icon"
 import {
@@ -23,10 +23,7 @@ export const ViabundusMapLayerSelectionPanel: React.FC = () => {
   const onYearChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const year = Number(e.target.value)
-      dispatch({
-        type: ActionTypeEnum.SELECT_VIABUNDUS_YEAR,
-        year
-      })
+      dispatch(actions.selectViabundusYear(year))
     },
     [dispatch]
   )

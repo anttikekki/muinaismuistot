@@ -7,7 +7,7 @@ import {
   MaannousuInfoLayerIndex
 } from "../../../../common/layers.types"
 import { isWebGLSupported } from "../../../../common/util/webGLUtils"
-import { ActionTypeEnum } from "../../../../store/actionTypes"
+import { actions } from "../../../../store/settingsSlice"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 import { LayerPanel } from "./LayerPanel"
 
@@ -20,10 +20,7 @@ export const MaannousuInfoLayerSettingsPanel: React.FC = () => {
 
   const onPlacementSwitchChange = useCallback(
     (placement: MaannousuInfoLayerIndex) =>
-      dispatch({
-        type: ActionTypeEnum.MOVE_MAANNOUSU_LAYER,
-        placement
-      }),
+      dispatch(actions.moveMaannousuLayer(placement)),
     [dispatch]
   )
 

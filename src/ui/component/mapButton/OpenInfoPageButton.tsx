@@ -2,7 +2,7 @@ import React, { useCallback } from "react"
 import { Button } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { useAppDispatch } from "../../../store/hooks"
-import { ActionTypeEnum } from "../../../store/actionTypes"
+import { actions } from "../../../store/settingsSlice"
 import { PageId } from "../../../store/storeTypes"
 
 export const ShowInfoPageButton: React.FunctionComponent = () => {
@@ -10,10 +10,7 @@ export const ShowInfoPageButton: React.FunctionComponent = () => {
   const dispatch = useAppDispatch()
 
   const onClick = useCallback(() => {
-    dispatch({
-      type: ActionTypeEnum.SHOW_PAGE,
-      pageId: PageId.Info
-    })
+    dispatch(actions.showPage(PageId.Info))
   }, [dispatch])
 
   return (

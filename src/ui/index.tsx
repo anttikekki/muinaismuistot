@@ -5,14 +5,12 @@ import React from "react"
 import { createRoot } from "react-dom/client"
 import { initReactI18next } from "react-i18next"
 import { Provider } from "react-redux"
-import { Store } from "redux"
 import { Language } from "../common/layers.types"
 import enTranslations from "../common/translations/en.json"
 import fiTranslations from "../common/translations/fi.json"
 import svTranslations from "../common/translations/sv.json"
 import "../css/muinaismuistot.css"
-import { ActionTypes } from "../store/actionTypes"
-import { Settings } from "../store/storeTypes"
+import type { AppStore } from "../store"
 import { LoadingAnimation } from "./component/LoadingAnimation"
 import { MapAttribution } from "./component/MapAttribution"
 import { CenterToCurrentPositionButton } from "./component/mapButton/CenterToCurrentPositionButton"
@@ -38,7 +36,7 @@ const toggleFullscreen = () => {
   }
 }
 
-export const createUI = (store: Store<Settings, ActionTypes>) => {
+export const createUI = (store: AppStore) => {
   i18n.use(initReactI18next).init({
     resources: {
       fi: { translation: fiTranslations },

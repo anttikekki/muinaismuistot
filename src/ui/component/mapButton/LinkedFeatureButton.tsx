@@ -3,7 +3,7 @@ import { Button, OverlayTrigger, Popover, Stack } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../store/hooks"
 import { getLayerRegisterName } from "../../../common/util/featureParser"
-import { ActionTypeEnum } from "../../../store/actionTypes"
+import { actions } from "../../../store/settingsSlice"
 import { LayerIcon } from "../feature/component/Icon"
 
 export const LinkedFeatureButton: React.FunctionComponent = () => {
@@ -34,11 +34,7 @@ export const LinkedFeatureButton: React.FunctionComponent = () => {
           <Button
             variant="primary"
             size="sm"
-            onClick={() =>
-              dispatch({
-                type: ActionTypeEnum.CENTER_MAP_TO_LINKED_FEATURE
-              })
-            }
+            onClick={() => dispatch(actions.centerOnLinkedFeature())}
           >
             {t("linkedFeature.showOnMap")}
           </Button>
@@ -46,11 +42,12 @@ export const LinkedFeatureButton: React.FunctionComponent = () => {
             variant="primary"
             size="sm"
             onClick={() => {
-              dispatch({
-                type: ActionTypeEnum.IDENTIFY_MAP_FEATURES_ON_COORDINATE,
-                requestTimestamp: Date.now(),
-                coordinates
-              })
+              dispatch(
+                actions.identifyFeatures({
+                  requestTimestamp: Date.now(),
+                  coordinates
+                })
+              )
               setShowPopover(false)
             }}
           >
@@ -59,12 +56,7 @@ export const LinkedFeatureButton: React.FunctionComponent = () => {
           <Button
             variant="danger"
             size="sm"
-            onClick={() =>
-              dispatch({
-                type: ActionTypeEnum.SET_LINKED_FEATURE,
-                linkedFeature: undefined
-              })
-            }
+            onClick={() => dispatch(actions.setLinkedFeature())}
           >
             {t("linkedFeature.remove")}
           </Button>

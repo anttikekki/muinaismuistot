@@ -1,0 +1,168 @@
+import { createAction, createSlice, type PayloadAction } from "@reduxjs/toolkit"
+import {
+  LayerGroup,
+  type Language,
+  type MaannousuInfoLayerIndex
+} from "../common/layers.types"
+import type { MapFeature } from "../common/mapFeature.types"
+import type {
+  MuinaisjaannosAjoitus,
+  MuinaisjaannosTyyppi
+} from "../common/museovirasto.types"
+import { initialSettings } from "./initialSettings"
+import {
+  PageId,
+  type Settings,
+  type LinkedFeature,
+  type IdentifiedMapFeatures,
+  type MuseovirastoDataSource
+} from "./storeTypes"
+
+function layerSettings(state: Settings) {
+  return {
+    [LayerGroup.MMLPohjakartta]: state.maanmittauslaitos.basemap,
+    [LayerGroup.MMLVanhatKartat]: state.maanmittauslaitos.vanhatKartat,
+    [LayerGroup.GTK]: state.gtk,
+    [LayerGroup.MaannousuInfo]: state.maannousuInfo,
+    [LayerGroup.Museovirasto]: state.museovirasto,
+    [LayerGroup.Ahvenanmaa]: state.ahvenanmaa,
+    [LayerGroup.Helsinki]: state.helsinki,
+    [LayerGroup.Viabundus]: state.viabundus,
+    [LayerGroup.Models]: state.models,
+    [LayerGroup.MaisemanMuisti]: state.maisemanMuisti
+  }
+}
+
+type Layers = ReturnType<typeof layerSettings>
+// Only groups with a selection accept this action. Keep the payload specific to the group.
+type LayerSelection = {
+  [Group in LayerGroup]: Layers[Group] extends { selectedLayer: infer T }
+    ? { layerGroup: Group; layer: T }
+    : Layers[Group] extends { selectedLayers: infer T }
+      ? { layerGroup: Group; layers: T }
+      : never
+}[LayerGroup]
+
+const settingsSlice = createSlice({
+  name: "settings",
+  initialState: initialSettings,
+  reducers: {
+    enableLayerGroup(
+      state,
+      { payload }: PayloadAction<{ layerGroup: LayerGroup; enabled: boolean }>
+    ) {
+      layerSettings(state)[payload.layerGroup].enabled = payload.enabled
+    },
+    changeLayerOpacity(
+      state,
+      { payload }: PayloadAction<{ layerGroup: LayerGroup; opacity: number }>
+    ) {
+      const group = layerSettings(state)[payload.layerGroup]
+      if ("opacity" in group) group.opacity = payload.opacity
+    },
+    selectVisibleLayers(state, { payload }: PayloadAction<LayerSelection>) {
+      switch (payload.layerGroup) {
+        case LayerGroup.MMLPohjakartta:
+          state.maanmittauslaitos.basemap.selectedLayer = payload.layer
+          break
+        case LayerGroup.MMLVanhatKartat:
+          state.maanmittauslaitos.vanhatKartat.selectedLayers = payload.layers
+          break
+        case LayerGroup.GTK:
+          state.gtk.selectedLayers = payload.layers
+          break
+        case LayerGroup.MaannousuInfo:
+          state.maannousuInfo.selectedLayer = payload.layer
+          break
+        case LayerGroup.Museovirasto:
+          state.museovirasto.selectedLayers = payload.layers
+          break
+        case LayerGroup.Helsinki:
+          state.helsinki.selectedLayers = payload.layers
+          break
+        case LayerGroup.Ahvenanmaa:
+          state.ahvenanmaa.selectedLayers = payload.layers
+          break
+      }
+    },
+    selectTypes(state, { payload }: PayloadAction<MuinaisjaannosTyyppi[]>) {
+      state.museovirasto.selectedMuinaisjaannosTypes = payload
+    },
+    selectDatings(state, { payload }: PayloadAction<MuinaisjaannosAjoitus[]>) {
+      state.museovirasto.selectedMuinaisjaannosDatings = payload
+    },
+    moveMaannousuLayer(
+      state,
+      { payload }: PayloadAction<MaannousuInfoLayerIndex>
+    ) {
+      state.maannousuInfo.placement = payload
+    },
+    selectViabundusYear(state, { payload }: PayloadAction<number>) {
+      state.viabundus.selectedYear = payload
+    },
+    setMuseovirastoDataSource(
+      state,
+      { payload }: PayloadAction<MuseovirastoDataSource>
+    ) {
+      state.museovirasto.dataSource = payload
+    },
+    setMuseovirastoWorkerUrl(state, { payload }: PayloadAction<string>) {
+      state.museovirasto.url.worker = payload
+    },
+    changeLanguage(state, { payload }: PayloadAction<Language>) {
+      state.language = payload
+    },
+    showPage(state, { payload }: PayloadAction<PageId | undefined>) {
+      state.visiblePage = payload
+    },
+    showLoadingAnimation(state, { payload }: PayloadAction<boolean>) {
+      state.concurrentPendingJobsCounter = Math.max(
+        0,
+        state.concurrentPendingJobsCounter + (payload ? 1 : -1)
+      )
+      state.showLoadingAnimation = state.concurrentPendingJobsCounter > 0
+    },
+    zoomChanged(state, { payload }: PayloadAction<number>) {
+      state.mapZoom = payload
+    },
+    mapCenterChanged(state, { payload }: PayloadAction<[number, number]>) {
+      state.mapCenterCoordinates = payload
+    },
+    setLinkedFeature(
+      state,
+      { payload }: PayloadAction<LinkedFeature | undefined>
+    ) {
+      state.linkedFeature = payload
+    },
+    identificationComplete(
+      state,
+      { payload }: PayloadAction<IdentifiedMapFeatures>
+    ) {
+      if (!payload.features.length) return
+      const previous = state.identifiedMapFeatures
+      if (previous && previous.requestTimestamp > payload.requestTimestamp)
+        return
+      state.visiblePage = PageId.Details
+      state.identifiedMapFeatures = payload
+    },
+    searchFeatures(state, _action: PayloadAction<string>) {
+      state.search = undefined
+    },
+    searchComplete(state, { payload }: PayloadAction<MapFeature[]>) {
+      state.search = { features: payload }
+    }
+  }
+})
+
+export const rootReducer = settingsSlice.reducer
+export const actions = {
+  ...settingsSlice.actions,
+  // These commands are handled by OpenLayers. Its events update the store.
+  zoom: createAction<"in" | "out">("map/zoom"),
+  centerOnPosition: createAction("map/centerOnPosition"),
+  centerOnLinkedFeature: createAction("map/centerOnLinkedFeature"),
+  identifyFeatures: createAction<{
+    coordinates: [number, number]
+    requestTimestamp: number
+  }>("map/identifyFeatures")
+}

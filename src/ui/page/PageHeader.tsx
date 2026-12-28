@@ -3,7 +3,7 @@ import { Col, Container, Dropdown, Row } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { useAppDispatch } from "../../store/hooks"
 import { Language } from "../../common/layers.types"
-import { ActionTypeEnum } from "../../store/actionTypes"
+import { actions } from "../../store/settingsSlice"
 
 interface Props {
   title: string
@@ -15,10 +15,7 @@ export const PageHeader: React.FC<Props> = ({ title }) => {
 
   const onLanguageChange = (language: Language) => () => {
     i18n.changeLanguage(language)
-    dispatch({
-      type: ActionTypeEnum.CHANGE_LANGUAGE,
-      language
-    })
+    dispatch(actions.changeLanguage(language))
   }
 
   return (
