@@ -92,7 +92,7 @@ test("search and map click identify an archaeological point", async ({ page }) =
   }).toPass({ timeout: 30_000 })
 })
 
-test("Viabundus fairs show their own Finnish descriptions", async ({ page }) => {
+test("Viabundus shows local and general sources and translates town and fair descriptions", async ({ page }) => {
   // The data is a static asset. Other searchable sources are not needed here.
   await page.goto("/#lang=fi&viabundusEnabled=true&museovirastoEnabled=false&ahvenanmaaEnabled=false")
   await page.locator("#map-button-search button").click()
@@ -109,6 +109,15 @@ test("Viabundus fairs show their own Finnish descriptions", async ({ page }) => 
   const fair = (name: string) => rauma.getByRole("listitem").filter({ hasText: name })
   await expect(fair("Rauma winter fair:")).toContainText("Rauman kynttilänpäivän markkinat mainitaan 1585 ja 1598")
   await expect(fair("Rauma summer fair:")).toContainText("Rauman vuotuiseksi markkinapäiväksi kesällä vahvistettiin 1607 juhannus")
+  await expect(rauma).toContainText("Rauman kaupungin perusti")
+  const sources = rauma.locator("cite")
+  await expect(sources.filter({ hasText: "Lähteenoja, Aina, Rauman kaupungin historia, 2" }).first()).toBeVisible()
+  await expect(sources.filter({ hasText: "Diplomatarium Fennicum" }).first()).toBeVisible()
+
+  await page.getByRole("button", { name: "FI", exact: true }).click()
+  await page.getByText("in english (EN)", { exact: true }).click()
+  await expect(rauma).toContainText("The town of Rauma was founded")
+  await expect(fair("Rauma winter fair:")).toContainText("Rauma annual winter fair on Candlemas")
 })
 
 test("3D models open together without registry layers", async ({ page }) => {
