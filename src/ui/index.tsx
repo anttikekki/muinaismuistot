@@ -1,7 +1,6 @@
 import "bootstrap-icons/font/bootstrap-icons.min.css"
 import "bootstrap/dist/css/bootstrap.min.css"
 import i18n from "i18next"
-import React from "react"
 import { createRoot } from "react-dom/client"
 import { initReactI18next } from "react-i18next"
 import { Provider } from "react-redux"

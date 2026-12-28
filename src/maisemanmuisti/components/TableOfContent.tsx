@@ -18,7 +18,7 @@ export const TableOfContent: React.FC = () => {
           <a href="#lataus">Aineiston lataus</a>
         </li>
         <li>
-          <a href="#listaus">Aineston listaus</a>
+          <a href="#listaus">Aineiston listaus</a>
         </li>
       </ol>
     </>

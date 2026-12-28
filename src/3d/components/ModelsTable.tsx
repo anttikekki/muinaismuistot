@@ -20,7 +20,7 @@ export const ModelsTable: React.FC<Props> = ({ models }) => {
 
   return (
     <>
-      <h2 id="listaus">Aineston listaus</h2>
+      <h2 id="listaus">Aineiston listaus</h2>
       <p>
         Tässä listattu koko tietokannan sisältö. Kaikki tämän taulukon tiedot
         löytyvät suoraan tietokannasta. Rivejä voi järjestää klikkaamalla
@@ -47,7 +47,7 @@ export const ModelsTable: React.FC<Props> = ({ models }) => {
         </li>
       </ul>
       <p>
-        Tämän aineston näkee kokonaisuudessaan kartalla{" "}
+        Tämän aineiston näkee kokonaisuudessaan kartalla{" "}
         <a href="https://muinaismuistot.info" target="_blank">
           muinaismuistot.info
         </a>{" "}
@@ -87,7 +87,7 @@ export const ModelsTable: React.FC<Props> = ({ models }) => {
             />
             <SortableColumnHeader
               {...sort}
-              name="Tekijä/Jukaisija"
+              name="Tekijä/Julkaisija"
               valueFn={(v) => v.properties.author}
             />
             <SortableColumnHeader

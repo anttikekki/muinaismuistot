@@ -16,7 +16,7 @@ export const FeatureTable: React.FC<Props> = ({ features }) => {
 
   return (
     <>
-      <h2 id="listaus">Aineston listaus</h2>
+      <h2 id="listaus">Aineiston listaus</h2>
       <p>
         Tässä listattu koko tietokannan sisältö. Kaikki tämän taulukon tiedot
         löytyvät suoraan{" "}
@@ -45,7 +45,7 @@ export const FeatureTable: React.FC<Props> = ({ features }) => {
         </li>
       </ul>
       <p>
-        Tämän aineston näkee kokonaisuudessaan kartalla{" "}
+        Tämän aineiston näkee kokonaisuudessaan kartalla{" "}
         <a href="https://muinaismuistot.info" target="_blank">
           muinaismuistot.info
         </a>{" "}

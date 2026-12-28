@@ -52,8 +52,7 @@ export default class ViabundusLayer {
     this.layer.setOpacity(settings.viabundus.opacity)
   }
 
-  // Päiviteään vuosi vain 200ms välein. UI:n slidet lähettää
-  // päivityksiä sliderista jokaiselle vuodelle.
+  // Päivitä tyyli, kun vuosiliukusäädin on ollut paikallaan 200 ms.
   public yearChanged = debounce((selectedYear: number) => {
     this.layer.setStyle(styleFunction(selectedYear))
   }, 200)

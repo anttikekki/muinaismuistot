@@ -11,6 +11,8 @@
     "allowSyntheticDefaultImports": true,
     "noUncheckedSideEffectImports": false,
     "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "importHelpers": true,
     "resolveJsonModule": true
   },

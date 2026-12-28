@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Form } from "react-bootstrap"
 import { FeatureLayer } from "../../../../common/layers.types"
 import { LayerIcon } from "../../../component/feature/component/Icon"

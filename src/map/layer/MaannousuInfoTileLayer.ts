@@ -84,12 +84,9 @@ export default class MaannousuInfoTileLayer {
     })()
 
     /**
-     * OpenLayers converts GeoTIFF data band to Float32 even if it's source type is Byte if
-     * normalization is not enabled. Only with normalization it keeps the original Byte type.
-     * Many Android device do not support WebGL 1 "OES_texture_float" extension. Dekstop browser and
-     * iOS devices support it. This causes WebGL to throw error on some Android devices because
-     * OpenLayers converts data to Float but Android device does not support "OES_texture_float".
-     * Thrown errors:
+     * Without normalization, OpenLayers converts GeoTIFF byte data to Float32.
+     * Some Android devices lack the WebGL 1 OES_texture_float extension
+     * needed to render floating-point textures. Typical errors include the following.
      *
      * TileTexture.js:105 WebGL: INVALID_ENUM: texImage2D: invalid type
      * RENDER WARNING: texture bound to texture unit 0 is not renderable. It might be non-power-of-2 or
@@ -102,7 +99,7 @@ export default class MaannousuInfoTileLayer {
      * 2   --> 2 / 255 ≈ 0.0078
      * 255 --> 1.0
      *
-     * Lets reverse the normalization in style to make it simpler to understand.
+     * Reverse the normalization in the style to keep the original values readable.
      *
      * @see https://github.com/openlayers/openlayers/issues/15581: COG -> GeoTIFF() + normalize:false ->
      * TileLayer is broken on many newer Android phones

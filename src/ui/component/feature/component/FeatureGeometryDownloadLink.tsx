@@ -63,8 +63,8 @@ export const FeatureGeometryDownloadLink: React.FC<Props> = ({ feature }) => {
 }
 
 /**
- * Poista custom-kentät, joita featureiden haku lisää.
- * Konvertoi ESRI fearuren GeoJSON featureksi.
+ * Poista haussa lisätyt kentät.
+ * Muunna Esri JSON -kohde GeoJSON-muotoon.
  */
 const cleanAndConvertFeatureJSON = (feature: MapFeature) => {
   if (isEsriJSONFeature(feature)) {
