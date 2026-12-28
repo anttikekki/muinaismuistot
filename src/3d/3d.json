@@ -11,6 +11,81 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [211146.0209, 6793326.4495]
+      },
+      "properties": {
+        "registryItem": {
+          "name": "Santala",
+          "id": 51010001,
+          "type": "rajapinta_suojellut:muinaisjaannos_piste",
+          "url": "https://www.kyppi.fi/to.aspx?id=112.51010001",
+          "municipality": "Eurajoki"
+        },
+        "model": {
+          "name": "Cairn Santala, Eurajoki Finland",
+          "url": "https://sketchfab.com/models/1e602693d57449feaa76dfceb47adb80"
+        },
+        "author": "Tia Hyvärinen",
+        "authorUrl": "https://sketchfab.com/Tia.H",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.fi",
+        "createdDate": "2026-12-27"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [211404.9144, 6793513.3685]
+      },
+      "properties": {
+        "registryItem": {
+          "name": "Pullankallio (Pullanvuori)",
+          "id": 51010002,
+          "type": "rajapinta_suojellut:muinaisjaannos_piste",
+          "url": "https://www.kyppi.fi/to.aspx?id=112.51010002",
+          "municipality": "Eurajoki"
+        },
+        "model": {
+          "name": "Cairn Pullankallio, Eurajoki Finland",
+          "url": "https://sketchfab.com/models/bd98f7129ca949ef95d2c109c8bf9b9f"
+        },
+        "author": "Tia Hyvärinen",
+        "authorUrl": "https://sketchfab.com/Tia.H",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.fi",
+        "createdDate": "2026-12-27"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [210695, 6793391]
+      },
+      "properties": {
+        "registryItem": {
+          "name": "Neula",
+          "id": 1000046317,
+          "type": "rajapinta_suojellut:muinaisjaannos_piste",
+          "url": "https://www.kyppi.fi/to.aspx?id=112.1000046317",
+          "municipality": "Eurajoki"
+        },
+        "model": {
+          "name": "Cairn Neula / Santala 2, Eurajoki Finland",
+          "url": "https://sketchfab.com/models/aaf2baa4c4894007b43a08346be3e901"
+        },
+        "author": "Tia Hyvärinen",
+        "authorUrl": "https://sketchfab.com/Tia.H",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.fi",
+        "createdDate": "2026-12-27"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [227994, 6793547]
       },
       "properties": {

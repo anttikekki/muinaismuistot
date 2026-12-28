@@ -28,6 +28,7 @@
     "dev:prod-api": "npm run dev:server -- --open '/?museovirastoVectorTiles=1&museovirastoApiBase=https%3A%2F%2Fmuinaismuistot.info'",
     "prod": "npm run build:prod && vite preview --open",
     "profile-size": "vite build --manifest",
+    "add:3d": "node scripts/add3d.js",
     "addDataToMaisemanMuisti": "node scripts/addDataToMaisemanMuisti.js",
     "check-updates": "npx npm-check-updates"
   },
