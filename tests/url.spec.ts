@@ -132,6 +132,18 @@ test("query parameters are overridden by hash parameters and duplicate keys keep
   expect(settings.museovirasto.dataSource).toBe(MuseovirastoDataSource.WMS)
 })
 
+test("duplicate keys are distinct from comma-separated values", () => {
+  location.search = "?lang=en&lang=sv&gtkEnabled=1&gtkEnabled=0"
+  location.hash =
+    "#zoom=7,8.5&center=1,2&center=3,4&x=0&y=0&linkedFeatureName=A%2CB"
+  const settings = getSettingsFromURL()
+  expect(settings.language).toBe(Language.SV)
+  expect(settings.gtk.enabled).toBe(false)
+  expect(settings.mapZoom).toBe(initialSettings.mapZoom)
+  expect(settings.mapCenterCoordinates).toEqual([3, 4])
+  expect(settings.linkedFeature?.name).toBe("A,B")
+})
+
 test("coordinate pairs accept encoded commas and require both finite coordinates", () => {
   location.hash = "#center=385000%2C7200000&x=0&y=-10"
   const settings = getSettingsFromURL()
@@ -251,12 +263,33 @@ test("settings survive URL serialization and unknown parameters are preserved", 
     modelsEnabled: false,
     museovirastoVectorTiles: false,
     museovirastoApiBase: "http://localhost:8787",
-    extra: "00123"
+    mmlLayer: "ortokuva",
+    mmlLayerEnabled: false,
+    mmlVanhatKartatEnabled: true,
+    mmlVanhatKartatOpacity: 0.1,
+    gtktLayer: "maapera_200k_maalaji",
+    maannousuOpacity: 0.2,
+    maannousuIndex: "top",
+    museovirastoEnabled: false,
+    museovirastoOpacity: 0.3,
+    muinaisjaannosDatings: "none",
+    ahvenanmaaEnabled: false,
+    ahvenanmaaOpacity: 0.4,
+    helsinkiEnabled: true,
+    helsinkiOpacity: 0.5,
+    helsinkiLayer: "Maalinnoitus_kohteet",
+    viabundusEnabled: false,
+    viabundusOpacity: 0.6,
+    maisemanMuistiEnabled: false
   })
   const settings = getSettingsFromURL()
+  // Start with a fresh URL so missing writes cannot pass through from the input.
+  location.hash = "#extra=00123"
   updateSettingsToURL(initialSettings, settings)
   expect(getSettingsFromURL()).toEqual(settings)
   expect(parseURLParams().extra).toBe("00123")
+  updateSettingsToURL(initialSettings, initialSettings)
+  expect(parseURLParams()).toEqual({ extra: "00123" })
   expect(initialSettings.museovirasto.selectedLayers.length).toBeGreaterThan(0)
 })
 

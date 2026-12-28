@@ -12,9 +12,18 @@ const parseOptions = {
   }
 } as const
 
+// Parse each occurrence separately so a repeated key replaces its previous
+// value without treating commas inside encoded list items as separators.
+const parsePart = (part: string) =>
+  Object.fromEntries(
+    part
+      .split("&")
+      .flatMap((pair) => Object.entries(queryString.parse(pair, parseOptions)))
+  )
+
 export const parseURLParams = () => ({
-  ...queryString.parse(window.location.search, parseOptions),
-  ...queryString.parse(window.location.hash, parseOptions)
+  ...parsePart(window.location.search),
+  ...parsePart(window.location.hash)
 })
 
 export const stringifyURLParamsToHash = (
@@ -34,13 +43,16 @@ export const createLocationHash = (
   })
 }
 
-export const createLinkedFeatureUrl = (linkedFeature: LinkedFeature) => {
-  return stringifyURLParamsToHash({
-    ...parseURLParams(), // Keep old params
-    x: linkedFeature.coordinates[0],
-    y: linkedFeature.coordinates[1],
-    linkedFeatureLayer: linkedFeature.layer,
-    linkedFeatureId: linkedFeature.id,
-    linkedFeatureName: linkedFeature.name
+export const linkedFeatureParams = (feature?: LinkedFeature) => ({
+  x: feature?.coordinates[0],
+  y: feature?.coordinates[1],
+  linkedFeatureLayer: feature?.layer,
+  linkedFeatureId: feature?.id,
+  linkedFeatureName: feature?.name
+})
+
+export const createLinkedFeatureUrl = (linkedFeature: LinkedFeature) =>
+  stringifyURLParamsToHash({
+    ...parseURLParams(),
+    ...linkedFeatureParams(linkedFeature)
   })
-}
