@@ -2,9 +2,12 @@ import React, { useCallback, useMemo } from "react"
 import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
-import { HelsinkiLayer, LayerGroup } from "../../../../common/layers.types"
+import {
+  HelsinkiHistoricalMap,
+  HelsinkiLayer,
+  LayerGroup
+} from "../../../../common/layers.types"
 import { actions } from "../../../../store/settingsSlice"
-import { ToggleAllCheckbox } from "../../../component/ToggleAllCheckbox"
 import { toggleSelection } from "../../../util"
 import { LayerCheckbox } from "./LayerCheckbox"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
@@ -80,9 +83,13 @@ const FeatureLabelsForLayer: React.FC<{ layer: HelsinkiLayer }> = ({
 export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
-  const { selectedLayers, enabled, opacity } = useAppSelector(
-    (settings) => settings.helsinki
-  )
+  const {
+    historicalMap,
+    historicalMapEnabled,
+    selectedLayers,
+    enabled,
+    opacity
+  } = useAppSelector((settings) => settings.helsinki)
   const onSelectLayer = useCallback(
     (layer: HelsinkiLayer) => {
       dispatch(
@@ -93,13 +100,6 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
       )
     },
     [dispatch, selectedLayers]
-  )
-  const onToggleAllLayers = useCallback(
-    (layers: HelsinkiLayer[]) =>
-      dispatch(
-        actions.selectVisibleLayers({ layerGroup: LayerGroup.Helsinki, layers })
-      ),
-    [dispatch]
   )
   const checkboxes = useMemo(
     () =>
@@ -122,7 +122,7 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
             <FeatureLabelsForLayer layer={layer} />
           </LayerCheckbox>
         )),
-    [selectedLayers, onSelectLayer, enabled]
+    [selectedLayers, onSelectLayer, enabled, t]
   )
 
   const title = t(`settings.helsinki.title`)
@@ -135,19 +135,60 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
     >
       <Form>
         <h6>
-          <ToggleAllCheckbox
-            allValues={Object.values(HelsinkiLayer)}
-            selectedValues={selectedLayers}
-            onSelectValues={onToggleAllLayers}
+          <Form.Check
+            id="helsinkiFortificationsEnabled"
             disabled={!enabled}
-          >
-            <Trans
-              i18nKey={`data.register.nameWithLink.maalinnoitus`}
-              components={{ a: <a /> }}
-            />
-          </ToggleAllCheckbox>
+            checked={selectedLayers.length > 0}
+            onChange={(event) =>
+              dispatch(
+                actions.selectVisibleLayers({
+                  layerGroup: LayerGroup.Helsinki,
+                  layers: event.target.checked
+                    ? Object.values(HelsinkiLayer)
+                    : []
+                })
+              )
+            }
+            label={
+              <Trans
+                i18nKey="data.register.nameWithLink.maalinnoitus"
+                components={{ a: <a /> }}
+              />
+            }
+          />
         </h6>
         <Form.Group className="mb-3">{checkboxes}</Form.Group>
+
+        <fieldset className="mb-3" disabled={!enabled}>
+          <legend className="h6">
+            <Form.Check
+              id="helsinkiHistoricalMapEnabled"
+              label={t("settings.helsinki.historicalMap")}
+              checked={historicalMapEnabled}
+              disabled={!enabled}
+              onChange={(event) =>
+                dispatch(
+                  actions.enableHelsinkiHistoricalMap(event.target.checked)
+                )
+              }
+            />
+          </legend>
+          {Object.values(HelsinkiHistoricalMap).map((map) => (
+            <Form.Check
+              key={map}
+              className="ms-3"
+              type="radio"
+              name="helsinkiHistoricalMap"
+              id={`helsinkiHistoricalMap-${map}`}
+              checked={historicalMap === map}
+              disabled={!enabled || !historicalMapEnabled}
+              onChange={() =>
+                dispatch(actions.selectHelsinkiHistoricalMap(map))
+              }
+              label={t(`data.helsinki.historicalMap.${map}`)}
+            />
+          ))}
+        </fieldset>
 
         <LayerTransparencyInput
           opacity={opacity}

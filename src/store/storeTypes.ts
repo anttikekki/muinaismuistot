@@ -3,6 +3,7 @@ import {
   AhvenanmaaLayer,
   FeatureLayer,
   GtkLayer,
+  HelsinkiHistoricalMap,
   HelsinkiLayer,
   Language,
   MMLPohjakarttaLayer,
@@ -140,6 +141,8 @@ export interface Settings {
     enabled: boolean
   }
   helsinki: {
+    historicalMap: HelsinkiHistoricalMap
+    historicalMapEnabled: boolean
     selectedLayers: HelsinkiLayer[]
     url: {
       wms: string

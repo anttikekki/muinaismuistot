@@ -1,6 +1,7 @@
 import { createAction, createSlice, type PayloadAction } from "@reduxjs/toolkit"
 import {
   LayerGroup,
+  type HelsinkiHistoricalMap,
   type Language,
   type MaannousuInfoLayerIndex
 } from "../common/layers.types"
@@ -96,6 +97,15 @@ const settingsSlice = createSlice({
       { payload }: PayloadAction<MaannousuInfoLayerIndex>
     ) {
       state.maannousuInfo.placement = payload
+    },
+    enableHelsinkiHistoricalMap(state, { payload }: PayloadAction<boolean>) {
+      state.helsinki.historicalMapEnabled = payload
+    },
+    selectHelsinkiHistoricalMap(
+      state,
+      { payload }: PayloadAction<HelsinkiHistoricalMap>
+    ) {
+      state.helsinki.historicalMap = payload
     },
     selectViabundusYear(state, { payload }: PayloadAction<number>) {
       state.viabundus.selectedYear = payload

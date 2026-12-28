@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import {
   AhvenanmaaLayer,
+  HelsinkiHistoricalMap,
   Language,
   MaannousuInfoLayer,
   MuseovirastoLayer
@@ -339,7 +340,7 @@ test("restoring default settings removes previously written selection parameters
     muinaisjaannosTypes: "none",
     muinaisjaannosDatings: "none",
     ahvenanmaaLayer: "none",
-    helsinkiLayer: "none"
+    helsinkiFortificationLayer: "none"
   })
   expect(getSettingsFromURL()).toEqual(settings)
   updateSettingsToURL(initialSettings, structuredClone(initialSettings))
@@ -358,4 +359,55 @@ test("default coordinate arrays are compared by value while coordinate order mat
     mapCenterCoordinates: [7200000, 385000]
   })
   expect(parseURLParams()).toEqual({ center: ["7200000", "385000"] })
+})
+
+test("Helsinki historical maps round-trip independently of fortifications", () => {
+  for (const historicalMap of Object.values(HelsinkiHistoricalMap)) {
+    for (const historicalMapEnabled of [true, false]) {
+      const helsinki = {
+        ...initialSettings.helsinki,
+        historicalMap,
+        historicalMapEnabled,
+        selectedLayers: []
+      }
+      updateSettingsToURL(initialSettings, { ...initialSettings, helsinki })
+      expect(getSettingsFromURL().helsinki).toEqual(helsinki)
+    }
+  }
+  updateSettingsToURL(initialSettings, initialSettings)
+  expect(getSettingsFromURL().helsinki.historicalMapEnabled).toBe(false)
+})
+
+test("older Helsinki map links still display the selected map", () => {
+  location.hash = "#helsinkiHistoricalMap=Senaatinkartta_1870"
+  expect(getSettingsFromURL().helsinki).toMatchObject({
+    historicalMap: HelsinkiHistoricalMap.Senaatinkartta_1870,
+    historicalMapEnabled: true
+  })
+})
+
+test("legacy Helsinki links migrate the selected fortification layers", () => {
+  location.hash =
+    "#helsinkiLayer=Maalinnoitus_kohteet&helsinkiHistoricalMapEnabled=true"
+  const settings = structuredClone(getSettingsFromURL())
+  expect(settings.helsinki.selectedLayers).toEqual(["Maalinnoitus_kohteet"])
+  updateSettingsToURL(initialSettings, settings)
+  expect(parseURLParams()).not.toHaveProperty("helsinkiLayer")
+  expect(parseURLParams().helsinkiFortificationLayer).toBe(
+    "Maalinnoitus_kohteet"
+  )
+  expect(getSettingsFromURL().helsinki).toEqual(settings.helsinki)
+})
+
+test("hidden Helsinki fortifications serialize as an empty selection", () => {
+  for (const hash of [
+    "#helsinkiLayer=none",
+    "#helsinkiFortificationLayer=Maalinnoitus_kohteet&helsinkiFortificationsEnabled=false"
+  ]) {
+    location.hash = hash
+    const settings = getSettingsFromURL()
+    expect(settings.helsinki.selectedLayers).toEqual([])
+    updateSettingsToURL(initialSettings, settings)
+    expect(parseURLParams()).toEqual({ helsinkiFortificationLayer: "none" })
+  }
 })

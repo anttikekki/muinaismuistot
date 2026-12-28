@@ -1,6 +1,7 @@
 import {
   AhvenanmaaLayer,
   GtkLayer,
+  HelsinkiHistoricalMap,
   HelsinkiLayer,
   Language,
   MMLPohjakarttaLayer,
@@ -139,6 +140,8 @@ export const initialSettings: Settings = {
     enabled: false
   },
   helsinki: {
+    historicalMap: HelsinkiHistoricalMap.Pitajakuvauskartta_1749,
+    historicalMapEnabled: false,
     selectedLayers: Object.values([
       HelsinkiLayer.Maalinnoitus_karttatekstit,
       HelsinkiLayer.Maalinnoitus_kohteet,

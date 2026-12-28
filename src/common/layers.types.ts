@@ -190,6 +190,16 @@ export enum GtkLayer {
   maapera_200k_maalaji = "maapera_200k_maalaji"
 }
 
+export enum HelsinkiHistoricalMap {
+  Pitajakuvauskartta_1749 = "Pitajakuvauskartta_1749",
+  Rekognosointikartta_1780_1782 = "Rekognosointikartta_1780_1782",
+  Plan_ofver_Helsingfors_stad_i_borjan_af_1800_talet = "Plan_ofver_Helsingfors_stad_i_borjan_af_1800_talet",
+  Asemakaavakartta_1820 = "Asemakaavakartta_1820",
+  Asemakaavakartta_1838 = "Asemakaavakartta_1838",
+  Senaatinkartta_1870 = "Senaatinkartta_1870",
+  Asemakaavakartta_1878 = "Asemakaavakartta_1878"
+}
+
 export enum HelsinkiLayer {
   Maalinnoitus_yksikot = "Maalinnoitus_yksikot",
   Maalinnoitus_kohteet = "Maalinnoitus_kohteet",

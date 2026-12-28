@@ -1,3 +1,4 @@
+import { hasVisibleHelsinkiLayers } from "../../common/util/helsinkiLayers"
 import React, { useCallback } from "react"
 import { Dropdown } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
@@ -32,9 +33,7 @@ export const MapAttribution: React.FC = () => {
         settings.gtk.enabled && settings.gtk.selectedLayers.length > 0
           ? "gtk"
           : undefined,
-        settings.helsinki.enabled && settings.helsinki.selectedLayers.length > 0
-          ? "helsinki"
-          : undefined,
+        hasVisibleHelsinkiLayers(settings.helsinki) ? "helsinki" : undefined,
         settings.maannousuInfo.enabled ? "maannousuInfo" : undefined,
         settings.viabundus.enabled ? "viabundus" : undefined,
         settings.models.enabled ? "models" : undefined,

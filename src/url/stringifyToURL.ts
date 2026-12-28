@@ -27,6 +27,8 @@ export const updateSettingsToURL = (
 ): void => {
   // Overwrite known fields while preserving unrelated parameters.
   const params: StringifiableRecord = parseURLParams()
+  delete params.helsinkiLayer
+  delete params.helsinkiFortificationsEnabled
   for (const { key, get } of fields) {
     const value = get(currentSettings)
     const initial = get(initialSettings)
@@ -41,6 +43,14 @@ export const updateSettingsToURL = (
       params[key] =
         Array.isArray(value) && !value.length ? EMPTY_SELECTION : value
     }
+  }
+
+  // An explicit false distinguishes a remembered map from an older active link.
+  if (
+    params.helsinkiHistoricalMap &&
+    !currentSettings.helsinki.historicalMapEnabled
+  ) {
+    params.helsinkiHistoricalMapEnabled = false
   }
 
   window.location.hash = stringifyURLParamsToHash({

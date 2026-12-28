@@ -154,7 +154,17 @@ export const fields = [
     enable(LayerGroup.Ahvenanmaa)
   ),
   field(
-    "helsinkiLayer",
+    "helsinkiHistoricalMapEnabled",
+    (s) => s.helsinki.historicalMapEnabled,
+    actions.enableHelsinkiHistoricalMap
+  ),
+  field(
+    "helsinkiHistoricalMap",
+    (s) => s.helsinki.historicalMap,
+    actions.selectHelsinkiHistoricalMap
+  ),
+  field(
+    "helsinkiFortificationLayer",
     (s) => s.helsinki.selectedLayers,
     (layers) =>
       actions.selectVisibleLayers({ layerGroup: LayerGroup.Helsinki, layers })

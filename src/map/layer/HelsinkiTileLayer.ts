@@ -1,3 +1,4 @@
+import { hasVisibleHelsinkiLayers } from "../../common/util/helsinkiLayers"
 import { Coordinate } from "ol/coordinate"
 import { containsCoordinate } from "ol/extent"
 import TileLayer from "ol/layer/Tile"
@@ -32,17 +33,23 @@ export default class HelsinkiTileLayer {
         6689393.357339721
       ],
       source: this.source,
-      visible: settings.helsinki.selectedLayers.length > 0
+      visible: false
     })
     this.opacityChanged(settings)
     this.updateLayerVisibility(settings)
   }
 
   private createSource = (settings: Settings) => {
+    const { historicalMap, historicalMapEnabled, selectedLayers } =
+      settings.helsinki
+    // WMS draws layers in order, so keep the fortifications above the raster.
+    const layers = historicalMapEnabled
+      ? [historicalMap, ...selectedLayers]
+      : selectedLayers
     const options: Options = {
       urls: [settings.helsinki.url.wms],
       params: {
-        LAYERS: settings.helsinki.selectedLayers.join(","),
+        LAYERS: layers.join(","),
         TILED: true
       },
       serverType: "geoserver"
@@ -69,10 +76,7 @@ export default class HelsinkiTileLayer {
   }
 
   public updateLayerVisibility = (settings: Settings) => {
-    const {
-      helsinki: { selectedLayers, enabled }
-    } = settings
-    this.layer.setVisible(enabled && selectedLayers.length > 0)
+    this.layer.setVisible(hasVisibleHelsinkiLayers(settings.helsinki))
   }
 
   public identifyFeaturesAt = async (

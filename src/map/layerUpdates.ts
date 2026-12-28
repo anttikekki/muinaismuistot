@@ -91,6 +91,14 @@ export function registerLayerListeners(
     effect: ({ payload }) => layers.moveMaannousu(payload)
   })
   startListening({
+    actionCreator: actions.enableHelsinkiHistoricalMap,
+    effect: (_, api) => helsinki.selectedFeatureLayersChanged(api.getState())
+  })
+  startListening({
+    actionCreator: actions.selectHelsinkiHistoricalMap,
+    effect: (_, api) => helsinki.selectedFeatureLayersChanged(api.getState())
+  })
+  startListening({
     actionCreator: actions.selectViabundusYear,
     effect: ({ payload }) => viabundus.yearChanged(payload)
   })

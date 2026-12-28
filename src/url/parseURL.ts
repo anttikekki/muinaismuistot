@@ -7,6 +7,19 @@ import { parseURLSettings } from "./schema"
 
 export const getSettingsFromURL = (): Settings => {
   const params = parseURLSettings(parseURLParams())
+  // Legacy links could hide fortifications while retaining a selection.
+  if (params.helsinkiFortificationsEnabled === false) {
+    params.helsinkiFortificationLayer = []
+  } else {
+    params.helsinkiFortificationLayer ??= params.helsinkiLayer
+  }
+  // Older links used the map name alone to enable the overlay.
+  if (
+    params.helsinkiHistoricalMap &&
+    params.helsinkiHistoricalMapEnabled == null
+  ) {
+    params.helsinkiHistoricalMapEnabled = true
+  }
   const settings = fields.reduce(
     (state, field) => field.apply(state, params),
     initialSettings
