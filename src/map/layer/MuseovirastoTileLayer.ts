@@ -129,7 +129,8 @@ export default class MuseovirastoTileLayer {
 
   public findFeatures = async (
     searchText: string,
-    settings: Settings
+    settings: Settings,
+    signal?: AbortSignal
   ): Promise<MuseovirastoFeatureInfoResult> => {
     if (!settings.museovirasto.enabled) {
       return emptyIdentifyResult
@@ -183,7 +184,7 @@ export default class MuseovirastoTileLayer {
         const url = new URL(settings.museovirasto.url.wfs)
         url.search = String(urlParams)
 
-        return fetch(String(url)).then((result) => result.json())
+        return fetch(String(url), { signal }).then((result) => result.json())
       })
     )) as MuseovirastoFeatureInfoResult[]
 

@@ -10,6 +10,7 @@ const store = createStore(preloadedState)
 
 const map = new MuinaismuistotMap(store)
 addStoreListener(map.mapUpdaterStoreListener)
+addStoreListener(map.searchStoreListener)
 
 createUI(store)
 

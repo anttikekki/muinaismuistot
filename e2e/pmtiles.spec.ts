@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Route } from "@playwright/test"
 import {
   clickMapCenter,
   exportedFeature,
@@ -185,3 +185,27 @@ for (const path of ["/3d/", "/maisemanmuisti/"]) {
     await expect(cells).toHaveText(sorted.reverse())
   })
 }
+
+test("a new search cancels the previous request and keeps the latest results", async ({ page }) => {
+  await page.goto("/#lang=fi&ahvenanmaaEnabled=false&viabundusEnabled=false")
+  await page.locator("#map-button-search button").click()
+  const input = page.getByRole("textbox")
+  const submit = page.locator("form button[type=submit]")
+
+  // Hold the first response until the second search has rendered its result.
+  const first = Promise.withResolvers<Route>()
+  await page.route("**/api/museovirasto/search?**", route => first.resolve(route), { times: 1 })
+  await input.fill("Turku")
+  await submit.click()
+  const pending = await first.promise
+  const cancelled = page.waitForEvent("requestfailed", request => request === pending.request())
+
+  await input.fill("1000097130")
+  await submit.click()
+  const result = page.locator('.accordion-header a[href*="linkedFeatureId=1000097130"]')
+  await expect(result).toBeVisible({ timeout: 30_000 })
+  await pending.fulfill({ json: { results: [] } })
+  expect((await cancelled).failure()?.errorText).toContain("ERR_ABORTED")
+  await expect(result).toBeVisible()
+  await expect(page.locator("#loading-animation")).toBeHidden()
+})

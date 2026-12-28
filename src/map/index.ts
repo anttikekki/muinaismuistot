@@ -261,7 +261,7 @@ export default class MuinaismuistotMap {
 
   public mapUpdaterStoreListener: StoreListener = {
     predicate: () => true,
-    effect: async (action, listenerApi) => {
+    effect: (action, listenerApi) => {
       const settings = listenerApi.getState()
       switch (action.type) {
         case ActionTypeEnum.FIRST_USER_LOCATION_DETECTION_COMPLETE:
@@ -323,17 +323,6 @@ export default class MuinaismuistotMap {
             settings
           )
           break
-        case ActionTypeEnum.SEARCH_FEATURES: {
-          const result = await this.searchFeaturesFromMapLayers(
-            action.searchText,
-            settings
-          )
-          this.store.dispatch({
-            type: ActionTypeEnum.SEARCH_FEATURES_COMPLETE,
-            searchResultFeatures: result
-          })
-          break
-        }
         case ActionTypeEnum.MOVE_MAANNOUSU_LAYER: {
           this.moveMaannousuLayers(action.placement)
           break
@@ -575,42 +564,54 @@ export default class MuinaismuistotMap {
     }
   }
 
+  public searchStoreListener: StoreListener = {
+    predicate: (action) => action.type === ActionTypeEnum.SEARCH_FEATURES,
+    effect: async (action, api) => {
+      if (action.type !== ActionTypeEnum.SEARCH_FEATURES) return
+
+      api.cancelActiveListeners()
+      this.showLoadingAnimationInUI(true)
+      try {
+        const searchResultFeatures = await this.searchFeaturesFromMapLayers(
+          action.searchText,
+          api.getState(),
+          api.signal
+        )
+        if (!api.signal.aborted) {
+          this.store.dispatch({
+            type: ActionTypeEnum.SEARCH_FEATURES_COMPLETE,
+            searchResultFeatures
+          })
+        }
+      } catch (error) {
+        if (!api.signal.aborted) throw error
+      } finally {
+        this.showLoadingAnimationInUI(false)
+      }
+    }
+  }
+
   private searchFeaturesFromMapLayers = async (
     searchText: string,
-    settings: Settings
+    settings: Settings,
+    signal: AbortSignal
   ): Promise<MapFeature[]> => {
-    this.showLoadingAnimationInUI(true)
-    try {
-      const ahvenanmaaQuery = this.ahvenanmaaTileLayer.findFeatures(
-        searchText,
-        settings
+    const museovirasto =
+      this.museovirastoVectorTileLayer ?? this.museovirastoTileLayer
+    const [ahvenanmaaResult, museovirastoResult] = await Promise.all([
+      this.ahvenanmaaTileLayer.findFeatures(searchText, settings, signal),
+      museovirasto.findFeatures(searchText, settings, signal)
+    ])
+
+    return [
+      ...ahvenanmaaResult.results,
+      ...museovirastoResult.features,
+      ...this.viabundusLayer.findFeatures(searchText, settings)
+    ]
+      .map((f) => this.modelsLayer.addModelsToFeature(f))
+      .map((f) =>
+        this.maisemanMuistiLayer.addMaisemanMuistiFeaturesToFeature(f)
       )
-      const museovirastoQuery = this.museovirastoVectorTileLayer
-        ? this.museovirastoVectorTileLayer.findFeatures(
-            searchText,
-            settings
-          )
-        : this.museovirastoTileLayer.findFeatures(searchText, settings)
-
-      const [ahvenanmaaResult, museovirastoResult] = await Promise.all([
-        ahvenanmaaQuery,
-        museovirastoQuery
-      ])
-
-      const features: MapFeature[] = [
-        ...ahvenanmaaResult.results,
-        ...museovirastoResult.features,
-        ...this.viabundusLayer.findFeatures(searchText, settings)
-      ]
-        .map((f) => this.modelsLayer.addModelsToFeature(f))
-        .map((f) =>
-          this.maisemanMuistiLayer.addMaisemanMuistiFeaturesToFeature(f)
-        )
-
-      return features
-    } finally {
-      this.showLoadingAnimationInUI(false)
-    }
   }
 
   private layerOpacityChanged = (

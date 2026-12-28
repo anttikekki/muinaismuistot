@@ -137,7 +137,8 @@ export default class AhvenanmaaTileLayer {
 
   public findFeatures = async (
     searchText: string,
-    settings: Settings
+    settings: Settings,
+    signal?: AbortSignal
   ): Promise<AhvenanmaaEsriJSONFindResult> => {
     const { selectedLayers, enabled } = settings.ahvenanmaa
     if (selectedLayers.length === 0 || !enabled) {
@@ -168,21 +169,22 @@ export default class AhvenanmaaTileLayer {
         const url = new URL(settings.ahvenanmaa.url.find)
         url.search = String(urlParams)
 
-        return fetch(String(url)).then((response) => response.json())
+        return fetch(String(url), { signal }).then((response) => response.json())
       })
     )) as AhvenanmaaEsriJSONFindResult[]
 
     const combineResult = {
       results: results.flatMap(({ results }) => results)
     }
-    return this.addTypeAndDatingToResult(combineResult, settings)
+    return this.addTypeAndDatingToResult(combineResult, settings, signal)
   }
 
   private addTypeAndDatingToResult = async (
     data: AhvenanmaaEsriJSONIdentifyResult,
-    settings: Settings
+    settings: Settings,
+    signal?: AbortSignal
   ): Promise<AhvenanmaaEsriJSONIdentifyResult> => {
-    const typeAndDatingMap = await this.getTypeAndDatingData(settings)
+    const typeAndDatingMap = await this.getTypeAndDatingData(settings, signal)
     const result: AhvenanmaaEsriJSONIdentifyResult = {
       ...data,
       results: data.results.map((result): AhvenanmaaFeature => {
@@ -207,7 +209,8 @@ export default class AhvenanmaaTileLayer {
   }
 
   private getTypeAndDatingData = async (
-    settings: Settings
+    settings: Settings,
+    signal?: AbortSignal
   ): Promise<
     ReadonlyMap<string, AhvenanmaaTypeAndDatingFeatureProperties[]>
   > => {
@@ -218,7 +221,7 @@ export default class AhvenanmaaTileLayer {
     const map = new Map<string, AhvenanmaaTypeAndDatingFeatureProperties[]>()
 
     try {
-      const response = await fetch(settings.ahvenanmaa.url.typeAndDating)
+      const response = await fetch(settings.ahvenanmaa.url.typeAndDating, { signal })
       const data = (await response.json()) as FeatureCollection<
         Geometry,
         AhvenanmaaTypeAndDatingFeatureProperties
@@ -236,6 +239,7 @@ export default class AhvenanmaaTileLayer {
       this.typeAndDatingMap = map
       return map
     } catch {
+      signal?.throwIfAborted()
       return map
     }
   }
