@@ -276,3 +276,27 @@ test("MML switch disables both maps and re-enables only the basemap", async ({ p
   await expect(basemap).toBeChecked()
   await expect(historical).not.toBeChecked()
 })
+
+test("geolocation respects a linked destination until the user recenters", async ({ page, context }) => {
+  await context.grantPermissions(["geolocation"])
+  await context.setGeolocation({ latitude: 61, longitude: 27 })
+  await page.goto("/#x=385000&y=6700000&zoom=10&museovirastoEnabled=false&ahvenanmaaEnabled=false")
+  const center = () => new URLSearchParams(new URL(page.url()).hash.slice(1))
+    .get("center")?.split(",").map(Number)
+  await expect.poll(center).toEqual([385000, 6700000])
+  await page.locator("#map-button-position button").click()
+  // Longitude 27 is the central meridian of EPSG:3067.
+  await expect.poll(() => center()?.[0]).toBeCloseTo(500000, 0)
+  await page.locator("#map-button-zoom-in button").click()
+  await expect(page).toHaveURL(/[&#]zoom=11(?:&|$)/)
+})
+
+test("the first position centers a map opened without a destination", async ({ page, context }) => {
+  await context.grantPermissions(["geolocation"])
+  await context.setGeolocation({ latitude: 61, longitude: 27 })
+  await page.goto("/#museovirastoEnabled=false&ahvenanmaaEnabled=false")
+  await expect.poll(() => {
+    const params = new URLSearchParams(new URL(page.url()).hash.slice(1))
+    return Number(params.get("center")?.split(",")[0])
+  }).toBeCloseTo(500000, 0)
+})

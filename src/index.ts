@@ -1,4 +1,4 @@
-import MuinaismuistotMap from "./map"
+import { initializeMap } from "./map"
 import { addStoreListener, createStore } from "./store"
 import { ActionTypeEnum } from "./store/actionTypes"
 import { createUI } from "./ui"
@@ -8,7 +8,7 @@ import { getSettingsFromURL } from "./url/parseURL"
 const preloadedState = getSettingsFromURL()
 const store = createStore(preloadedState)
 
-const map = new MuinaismuistotMap(store)
+const map = initializeMap(store)
 addStoreListener(map.mapUpdaterStoreListener)
 addStoreListener(map.searchStoreListener)
 

@@ -20,7 +20,6 @@ import {
 import { IdentifiedMapFeatures, LinkedFeature, PageId } from "./storeTypes"
 
 export enum ActionTypeEnum {
-  FIRST_USER_LOCATION_DETECTION_COMPLETE = "FIRST_USER_LOCATION_DETECTION_COMPLETE",
   CENTER_MAP_TO_CURRENT_POSITION = "CENTER_MAP_TO_CURRENT_POSITION",
   SET_LINKED_FEATURE = "SET_LINKED_FEATURE",
   CENTER_MAP_TO_LINKED_FEATURE = "CENTER_MAP_TO_LINKED_FEATURE",
@@ -56,10 +55,6 @@ export interface ZoomChangedAction {
 export interface MapCenterChangedAction {
   type: ActionTypeEnum.MAP_CENTER_CHANGED
   coordinates: [number, number] // [x, y]
-}
-
-export interface FirstUserLocationDetectionComplete {
-  type: ActionTypeEnum.FIRST_USER_LOCATION_DETECTION_COMPLETE
 }
 
 export interface CenterMapToCurrentPositionAction {
@@ -209,7 +204,6 @@ export interface SelectViabundusYearAction {
 }
 
 export type ActionTypes =
-  | FirstUserLocationDetectionComplete
   | CenterMapToCurrentPositionAction
   | SetLinkedFeature
   | CenterMapToLinkedFeature

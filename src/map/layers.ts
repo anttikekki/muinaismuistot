@@ -1,0 +1,101 @@
+import type Map from "ol/Map"
+import { MaannousuInfoLayerIndex } from "../common/layers.types"
+import { MuseovirastoDataSource, type Settings } from "../store/storeTypes"
+import AhvenanmaaTileLayer from "./layer/AhvenanmaaTileLayer"
+import CurrentPositionAndSelectedLocationMarkerLayer from "./layer/CurrentPositionAndSelectedLocationMarkerLayer"
+import GtkTileLayer from "./layer/GtkTileLayer"
+import HelsinkiTileLayer from "./layer/HelsinkiTileLayer"
+import MMLPohjakarttaTileLayer from "./layer/MMLPohjakarttaTileLayer"
+import MMLVanhatKartatTileLayer from "./layer/MMLVanhatKartatTileLayer"
+import MaannousuInfoGlacialTileLayerGroup from "./layer/MaannousuInfoGlacialTileLayerGroup"
+import MaannousuInfoTileLayerGroup from "./layer/MaannousuInfoTileLayerGroup"
+import MaisemanMuistiLayer from "./layer/MaisemanMuistiLayer"
+import ModelsLayer from "./layer/ModelsLayer"
+import MuseovirastoTileLayer from "./layer/MuseovirastoTileLayer"
+import MuseovirastoVectorTileLayer from "./layer/MuseovirastoVectorTileLayer"
+import ViabundusLayer from "./layer/ViabundusLayer"
+
+export function createLayers(
+  map: Map,
+  settings: Settings,
+  updateTileLoadingStatus: (loading: boolean) => void
+) {
+  const basemap = new MMLPohjakarttaTileLayer(settings, updateTileLoadingStatus)
+  const gtk = new GtkTileLayer(settings, updateTileLoadingStatus)
+  const historical = new MMLVanhatKartatTileLayer(
+    settings,
+    updateTileLoadingStatus
+  )
+  const ahvenanmaa = new AhvenanmaaTileLayer(settings, updateTileLoadingStatus)
+  const onMapRenderCompleteOnce = (callback: () => void) =>
+    map.once("rendercomplete", () => callback())
+  const maannousu = new MaannousuInfoTileLayerGroup({
+    settings,
+    onMapRenderCompleteOnce,
+    updateTileLoadingStatus
+  })
+  const glacial = new MaannousuInfoGlacialTileLayerGroup({
+    settings,
+    onMapRenderCompleteOnce
+  })
+  const museovirasto =
+    settings.museovirasto.dataSource === MuseovirastoDataSource.PMTiles
+      ? new MuseovirastoVectorTileLayer(
+          map,
+          settings,
+          updateTileLoadingStatus,
+          settings.museovirasto.url.worker
+        )
+      : new MuseovirastoTileLayer(settings, updateTileLoadingStatus)
+  const helsinki = new HelsinkiTileLayer(settings, updateTileLoadingStatus)
+  const maisemanMuisti = new MaisemanMuistiLayer(settings)
+  const models = new ModelsLayer(settings)
+  const viabundus = new ViabundusLayer(settings, updateTileLoadingStatus)
+  const markers = new CurrentPositionAndSelectedLocationMarkerLayer(settings)
+
+  // Drawing order, from the basemap to the location markers.
+  for (const layer of [
+    basemap,
+    gtk,
+    historical,
+    ahvenanmaa,
+    museovirasto,
+    helsinki,
+    viabundus,
+    maisemanMuisti,
+    models,
+    markers
+  ]) {
+    map.addLayer(layer.getLayer())
+  }
+
+  function moveMaannousu(placement: MaannousuInfoLayerIndex) {
+    const layers = map.getLayers()
+    const anchor =
+      placement === MaannousuInfoLayerIndex.Bottom ? ahvenanmaa : markers
+    layers.remove(maannousu.getLayerGroup())
+    layers.remove(glacial.getLayerGroup())
+    const index = layers.getArray().indexOf(anchor.getLayer())
+    layers.insertAt(index, glacial.getLayerGroup())
+    layers.insertAt(index, maannousu.getLayerGroup())
+  }
+
+  moveMaannousu(settings.maannousuInfo.placement)
+  return {
+    basemap,
+    gtk,
+    historical,
+    ahvenanmaa,
+    museovirasto,
+    helsinki,
+    viabundus,
+    maisemanMuisti,
+    models,
+    markers,
+    maannousu,
+    glacial,
+    moveMaannousu
+  }
+}
+
+export type MapLayers = ReturnType<typeof createLayers>
