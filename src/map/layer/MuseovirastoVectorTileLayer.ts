@@ -17,6 +17,7 @@ import {
   MuseovirastoFeatureInfoResult
 } from "../../common/museovirasto.types"
 import { MuseovirastoLayer } from "../../common/layers.types"
+import { matchesArchaeologicalPoint } from "./archaeologicalPointFilter"
 import type { ShowLoadingAnimationFn } from "./MuseovirastoTileLayer"
 import layerMapping from "../../../infra/museovirasto-map-data/contract/layer-mapping.json"
 import vocabulary from "../../../infra/museovirasto-map-data/contract/filter-vocabulary.json"
@@ -191,15 +192,16 @@ export default class MuseovirastoVectorTileLayer {
       logicalLayerBySource.get(sourceLayer)
     if (!logicalLayer || !this.enabledLogicalLayers.has(logicalLayer.id))
       return undefined
-    if (archaeologicalFilterSources.has(sourceLayer)) {
-      if ((Number(feature.get("type_mask") ?? 0) & this.selectedTypeMask) === 0)
-        return undefined
-      if (
-        (Number(feature.get("dating_mask") ?? 0) & this.selectedDatingMask) ===
-        0
+    if (
+      archaeologicalFilterSources.has(sourceLayer) &&
+      !matchesArchaeologicalPoint(
+        Number(feature.get("type_mask") ?? 0),
+        Number(feature.get("dating_mask") ?? 0),
+        this.selectedTypeMask,
+        this.selectedDatingMask
       )
-        return undefined
-    }
+    )
+      return undefined
     return logicalLayer.id
   }
 
