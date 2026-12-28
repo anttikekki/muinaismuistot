@@ -2,7 +2,7 @@
 
 Playwright tests run against a deployed muinaismuistot Worker. The default target is the Cloudflare preview environment. Override it with `E2E_BASE_URL` when testing another local or deployed Worker.
 
-The release-blocking PMTiles/D1 regression suite covers vector tile loading, search and its detail batch, GeoJSON export, a permanent feature link, and map-click identification:
+The release-blocking PMTiles/D1 regression suite covers vector tile loading, search and its detail batch, GeoJSON export, a permanent feature link, map-click identification, layer visibility across reloads, search validation, and switching languages:
 
 ```bash
 npm run test:e2e

@@ -1,13 +1,12 @@
 import React from "react"
 import { Alert } from "react-bootstrap"
 import { Trans } from "react-i18next"
-import { useSelector } from "react-redux"
+import { useAppSelector } from "../../../store/hooks"
 import { isWebGLSupported } from "../../../common/util/webGLUtils"
-import { Settings } from "../../../store/storeTypes"
 
 export const WebGLErrorMessage: React.FC = () => {
-  const { enabled: maannousuInfoEnabled } = useSelector(
-    (settings: Settings) => settings.maannousuInfo
+  const { enabled: maannousuInfoEnabled } = useAppSelector(
+    (settings) => settings.maannousuInfo
   )
 
   if (maannousuInfoEnabled && !isWebGLSupported()) {

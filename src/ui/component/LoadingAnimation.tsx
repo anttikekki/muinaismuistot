@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
 import { Spinner } from "react-bootstrap"
-import { useSelector } from "react-redux"
-import { Settings } from "../../store/storeTypes"
+import { useAppSelector } from "../../store/hooks"
 
 export const LoadingAnimation: React.FC = () => {
   const [loadingAnimationTimeoutID, setLoadingAnimationTimeoutID] = useState<
@@ -12,11 +11,11 @@ export const LoadingAnimation: React.FC = () => {
 
   const [renderLoadingAnimation, setRenderLoadingAnimation] =
     useState<boolean>(false)
-  const showLoadingAnimation = useSelector(
-    (settings: Settings) => settings.showLoadingAnimation
+  const showLoadingAnimation = useAppSelector(
+    (settings) => settings.showLoadingAnimation
   )
-  const isPageOpen = useSelector(
-    (settings: Settings) => settings.visiblePage !== undefined
+  const isPageOpen = useAppSelector(
+    (settings) => settings.visiblePage !== undefined
   )
 
   useEffect(() => {

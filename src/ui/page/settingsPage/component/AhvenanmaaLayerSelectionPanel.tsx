@@ -1,19 +1,18 @@
 import React, { useCallback } from "react"
 import { Accordion, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { AhvenanmaaLayer, LayerGroup } from "../../../../common/layers.types"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../../store/storeTypes"
 import { toggleSelection } from "../../../util"
 import { LayerCheckbox } from "./LayerCheckbox"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
 export const AhvenanmaaLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const { selectedLayers, enabled, opacity } = useSelector(
-    (settings: Settings) => settings.ahvenanmaa
+  const dispatch = useAppDispatch()
+  const { selectedLayers, enabled, opacity } = useAppSelector(
+    (settings) => settings.ahvenanmaa
   )
   const onSelectAhvenanmaaLayer = useCallback(
     (layer: AhvenanmaaLayer) =>

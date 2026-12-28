@@ -1,10 +1,9 @@
 import React from "react"
 import { Col, Container, Dropdown, Row } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
-import { useDispatch } from "react-redux"
+import { useAppDispatch } from "../../store/hooks"
 import { Language } from "../../common/layers.types"
 import { ActionTypeEnum } from "../../store/actionTypes"
-import { AppDispatch } from "../../store/storeTypes"
 
 interface Props {
   title: string
@@ -12,7 +11,7 @@ interface Props {
 
 export const PageHeader: React.FC<Props> = ({ title }) => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useAppDispatch()
 
   const onLanguageChange = (language: Language) => () => {
     i18n.changeLanguage(language)

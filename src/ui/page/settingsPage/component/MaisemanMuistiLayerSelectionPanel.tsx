@@ -1,22 +1,19 @@
 import React, { useCallback } from "react"
 import { Accordion, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import {
   LayerGroup,
   MaisemanMuistiLayer
 } from "../../../../common/layers.types"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../../store/storeTypes"
 import { LayerIcon } from "../../../component/feature/component/Icon"
 
 export const MaisemanMuistiLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useAppDispatch()
 
-  const { enabled } = useSelector(
-    (settings: Settings) => settings.maisemanMuisti
-  )
+  const { enabled } = useAppSelector((settings) => settings.maisemanMuisti)
 
   const onSwitchChange = useCallback(
     (enabled: boolean) =>

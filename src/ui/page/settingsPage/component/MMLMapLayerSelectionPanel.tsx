@@ -1,14 +1,13 @@
 import React, { useCallback } from "react"
 import { Accordion, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import {
   LayerGroup,
   MMLPohjakarttaLayer,
   MMLVanhatKartatLayer
 } from "../../../../common/layers.types"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../../store/storeTypes"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
 const topografisetKartat = [
@@ -50,9 +49,9 @@ const maastokartat = [
 
 export const MMLMapLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const { basemap, vanhatKartat } = useSelector(
-    (settings: Settings) => settings.maanmittauslaitos
+  const dispatch = useAppDispatch()
+  const { basemap, vanhatKartat } = useAppSelector(
+    (settings) => settings.maanmittauslaitos
   )
   const onSelectBasemapLayer = useCallback(
     (layer: MMLPohjakarttaLayer) => {

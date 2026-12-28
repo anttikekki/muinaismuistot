@@ -1,8 +1,8 @@
 import React, { ReactNode, useCallback, useEffect, useState } from "react"
 import { Container, Offcanvas } from "react-bootstrap"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../store/hooks"
 import { ActionTypeEnum } from "../../store/actionTypes"
-import { AppDispatch, PageId, Settings } from "../../store/storeTypes"
+import { PageId } from "../../store/storeTypes"
 import { PageHeader } from "./PageHeader"
 
 interface Props {
@@ -12,8 +12,8 @@ interface Props {
 }
 
 export const Page: React.FC<Props> = ({ title, pageId, children }) => {
-  const dispatch = useDispatch<AppDispatch>()
-  const visiblePage = useSelector((settings: Settings) => settings.visiblePage)
+  const dispatch = useAppDispatch()
+  const visiblePage = useAppSelector((settings) => settings.visiblePage)
   const [isPageVisible, setPageVisibility] = useState<boolean>(false)
 
   useEffect(() => {

@@ -1,14 +1,13 @@
 import React, { useCallback, useMemo } from "react"
 import { Accordion, Alert, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { LayerGroup, MuseovirastoLayer } from "../../../../common/layers.types"
 import {
   MuinaisjaannosAjoitus,
   MuinaisjaannosTyyppi
 } from "../../../../common/museovirasto.types"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../../store/storeTypes"
 import { ToggleAllCheckbox } from "../../../component/ToggleAllCheckbox"
 import { toggleSelection } from "../../../util"
 import { LayerCheckbox } from "./LayerCheckbox"
@@ -56,9 +55,9 @@ const muinaisjäännöksetLayers = [
 
 export const MuseovirastoLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const { selectedLayers, enabled, opacity } = useSelector(
-    (settings: Settings) => settings.museovirasto
+  const dispatch = useAppDispatch()
+  const { selectedLayers, enabled, opacity } = useAppSelector(
+    (settings) => settings.museovirasto
   )
   const onSelectLayer = useCallback(
     (layer: MuseovirastoLayer) =>
@@ -446,13 +445,13 @@ const DatingCheckbox: React.FC<DatingCheckboxProps> = ({
 
 const FeatureLayerFilterPanel: React.FC = () => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useAppDispatch()
 
   const {
     selectedMuinaisjaannosTypes,
     selectedMuinaisjaannosDatings,
     enabled
-  } = useSelector((settings: Settings) => settings.museovirasto)
+  } = useAppSelector((settings) => settings.museovirasto)
   const onSelectMuinaisjaannosType = useCallback(
     (type: MuinaisjaannosTyyppi) =>
       dispatch({

@@ -1,18 +1,15 @@
 import React, { useState } from "react"
 import { Button, OverlayTrigger, Popover, Stack } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../store/hooks"
 import { getLayerRegisterName } from "../../../common/util/featureParser"
 import { ActionTypeEnum } from "../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../store/storeTypes"
 import { LayerIcon } from "../feature/component/Icon"
 
 export const LinkedFeatureButton: React.FunctionComponent = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const linkedFeature = useSelector(
-    (settings: Settings) => settings.linkedFeature
-  )
+  const dispatch = useAppDispatch()
+  const linkedFeature = useAppSelector((settings) => settings.linkedFeature)
   const [showPopover, setShowPopover] = useState(false)
 
   if (!linkedFeature) {

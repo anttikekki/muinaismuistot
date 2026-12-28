@@ -126,3 +126,38 @@ test("3D models open together without registry layers", async ({ page }) => {
   await expect(panel.locator('iframe[src^="https://sketchfab.com/models/"][src$="/embed"]')).toHaveCount(3)
   await expect(panel.locator('a[href*="linkedFeatureId=1000031723"]')).toBeVisible()
 })
+
+test("layer visibility survives reload and resetting it clears the URL override", async ({ page }) => {
+  await page.goto("/#lang=fi&museovirastoEnabled=false&ahvenanmaaEnabled=false")
+  const settings = page.locator("#map-button-settings button")
+  const models = page.locator(".accordion-header").filter({ hasText: "3D-mallit" })
+    .locator('input[type="checkbox"]')
+  await settings.click()
+  await expect(models).toBeChecked()
+  await models.uncheck()
+  await expect(page).toHaveURL(/[&#]modelsEnabled=false(?:&|$)/)
+
+  await page.reload()
+  await settings.click()
+  await expect(models).not.toBeChecked()
+  await models.check()
+  await expect(page).not.toHaveURL(/[&#]modelsEnabled=/)
+})
+
+test("search validates short input and updates translations when language changes", async ({ page }) => {
+  await page.goto("/#lang=fi&museovirastoEnabled=false&ahvenanmaaEnabled=false")
+  const search = page.locator("#map-button-search button")
+  await search.click()
+  await page.getByRole("textbox").fill(" ab ")
+  await page.getByRole("button", { name: "Hae", exact: true }).click()
+  await expect(page.getByRole("alert")).toContainText("vähintään kolme merkkiä")
+
+  await page.getByRole("button", { name: "FI", exact: true }).click()
+  await page.getByText("på svenska (SV)", { exact: true }).click()
+  await expect(page.getByRole("heading", { name: "Sök objekt" })).toBeVisible()
+  await expect(page).toHaveURL(/[&#]lang=sv(?:&|$)/)
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("textbox")).toBeHidden()
+  await search.click()
+  await expect(page.getByRole("button", { name: "Sök", exact: true })).toBeVisible()
+})

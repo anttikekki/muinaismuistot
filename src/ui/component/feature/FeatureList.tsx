@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { Accordion } from "react-bootstrap"
-import { useSelector } from "react-redux"
+import { useAppSelector } from "../../../store/hooks"
 import { isModelFeature, ModelFeature } from "../../../common/3dModels.types"
 import { isAhvenanmaaFeature } from "../../../common/ahvenanmaa.types"
 import {
@@ -38,7 +38,6 @@ import {
   isViabundusRoadFeature,
   isViabundusTownOutlineFeature
 } from "../../../common/viabundus.types"
-import { Settings } from "../../../store/storeTypes"
 import { AhvenanmaaForminnenPanel } from "../../component/feature/panel/AhvenanmaaForminnenPanel"
 import { AhvenanmaaMaritimtKulturarvPanel } from "../../component/feature/panel/AhvenanmaaMaritimtKulturarvPanel"
 import { MaailmanperintokohdePanel } from "../../component/feature/panel/MaailmanperintokohdePanel"
@@ -97,8 +96,8 @@ export const FeatureList: React.FC<FeatureListProps> = ({
   models = []
 }) => {
   const [openPanelId, setOpenPanelId] = useState<string>()
-  const currentLinkedFeature = useSelector(
-    (settings: Settings) => settings.linkedFeature
+  const currentLinkedFeature = useAppSelector(
+    (settings) => settings.linkedFeature
   )
 
   const onTogglePanelOpen = useCallback(

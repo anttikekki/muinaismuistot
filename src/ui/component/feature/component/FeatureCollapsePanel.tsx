@@ -1,7 +1,7 @@
 import React, { MouseEvent, ReactNode, useCallback, useMemo } from "react"
 import { Accordion, Col, Container, Row } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
-import { useDispatch } from "react-redux"
+import { useAppDispatch } from "../../../../store/hooks"
 import { FeatureLayer } from "../../../../common/layers.types"
 import { MapFeature } from "../../../../common/mapFeature.types"
 import {
@@ -12,7 +12,6 @@ import {
 } from "../../../../common/util/featureParser"
 import { createLinkedFeatureUrl } from "../../../../common/util/URLHashHelper"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch } from "../../../../store/storeTypes"
 import { FeatureIcon } from "./Icon"
 
 export enum FeatureTitleClickAction {
@@ -50,7 +49,7 @@ export const MapFeatureCollapsePanel: React.FC<
   children
 }) => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useAppDispatch()
 
   const featureName = useMemo(
     () => getFeatureName(t, feature),

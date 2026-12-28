@@ -1,21 +1,20 @@
 import React, { useCallback } from "react"
 import { Accordion, Alert, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import {
   LayerGroup,
   MaannousuInfoLayerIndex
 } from "../../../../common/layers.types"
 import { isWebGLSupported } from "../../../../common/util/webGLUtils"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../../store/storeTypes"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
 export const MaannousuInfoLayerSettingsPanel: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const { enabled, opacity, placement } = useSelector(
-    (settings: Settings) => settings.maannousuInfo
+  const dispatch = useAppDispatch()
+  const { enabled, opacity, placement } = useAppSelector(
+    (settings) => settings.maannousuInfo
   )
 
   const onSwitchChange = useCallback(

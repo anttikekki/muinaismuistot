@@ -1,18 +1,17 @@
 import React, { useCallback } from "react"
 import { Accordion, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { GtkLayer, LayerGroup } from "../../../../common/layers.types"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../../store/storeTypes"
 import { FeatureImageAndLabel } from "./FeatureImageAndLabel"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
 export const GTKMapLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const { enabled, opacity, selectedLayers } = useSelector(
-    (settings: Settings) => settings.gtk
+  const dispatch = useAppDispatch()
+  const { enabled, opacity, selectedLayers } = useAppSelector(
+    (settings) => settings.gtk
   )
 
   const onSwitchChange = useCallback(

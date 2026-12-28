@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react"
 import { Accordion } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useSelector } from "react-redux"
-import { MuseovirastoDataSource, Settings } from "../../../../store/storeTypes"
+import { useAppSelector } from "../../../../store/hooks"
+import { MuseovirastoDataSource } from "../../../../store/storeTypes"
 
 interface MuseovirastoMetadata {
   publishedAt?: string
@@ -10,8 +10,8 @@ interface MuseovirastoMetadata {
 
 export const DataUpdateDatesPanel: React.FC = () => {
   const { i18n, t } = useTranslation()
-  const { dataSource, url } = useSelector(
-    (settings: Settings) => settings.museovirasto
+  const { dataSource, url } = useAppSelector(
+    (settings) => settings.museovirasto
   )
   const [museovirastoPublishedAt, setMuseovirastoPublishedAt] = useState<
     Date | null | undefined

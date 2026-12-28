@@ -1,10 +1,9 @@
 import React, { useCallback } from "react"
 import { Accordion, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { LayerGroup } from "../../../../common/layers.types"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../../store/storeTypes"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 import { ViabundusFeatureIcon } from "../../../component/feature/component/Icon"
 import {
@@ -15,9 +14,9 @@ import {
 
 export const ViabundusMapLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const { enabled, opacity, selectedYear } = useSelector(
-    (settings: Settings) => settings.viabundus
+  const dispatch = useAppDispatch()
+  const { enabled, opacity, selectedYear } = useAppSelector(
+    (settings) => settings.viabundus
   )
 
   const onSwitchChange = useCallback(

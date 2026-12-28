@@ -1,10 +1,9 @@
 import React, { useCallback } from "react"
 import { Form } from "react-bootstrap"
 import { Trans } from "react-i18next"
-import { useDispatch } from "react-redux"
+import { useAppDispatch } from "../../../../store/hooks"
 import { LayerGroup } from "../../../../common/layers.types"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch } from "../../../../store/storeTypes"
 
 interface Props {
   opacity: number
@@ -17,7 +16,7 @@ export const LayerTransparencyInput: React.FC<Props> = ({
   layerGroup,
   disabled
 }) => {
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useAppDispatch()
 
   const transparency = Number((1 - opacity) * 100).toFixed(0)
   const onTransparencyInputChange = useCallback(

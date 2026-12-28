@@ -1,7 +1,7 @@
 import React, { useMemo } from "react"
 import { Form } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
-import { useSelector } from "react-redux"
+import { useAppSelector } from "../../../../store/hooks"
 import { Language } from "../../../../common/layers.types"
 import {
   VarkAlueFeature,
@@ -19,10 +19,7 @@ import {
   getArkeologisenKulttuuriperinnonOpasLinkForSubType,
   getArkeologisenKulttuuriperinnonOpasLinkForType
 } from "../../../../common/util/wikiLinkHelper"
-import {
-  MuseovirastoDataSource,
-  Settings
-} from "../../../../store/storeTypes"
+import { MuseovirastoDataSource } from "../../../../store/storeTypes"
 import { Link } from "../../Link"
 import { EmbeddedModels } from "../component/EmbeddedModels"
 import {
@@ -42,8 +39,8 @@ interface Props extends FeatureCollapsePanelCommonExternalProps {
 
 export const VarkPanel: React.FC<Props> = ({ feature, ...commonProps }) => {
   const { t, i18n } = useTranslation()
-  const museovirastoDataSource = useSelector(
-    (settings: Settings) => settings.museovirasto.dataSource
+  const museovirastoDataSource = useAppSelector(
+    (settings) => settings.museovirasto.dataSource
   )
   const usesPmtiles = museovirastoDataSource === MuseovirastoDataSource.PMTiles
   const {

@@ -1,13 +1,13 @@
 import React, { useCallback } from "react"
 import { Button } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
-import { useDispatch } from "react-redux"
+import { useAppDispatch } from "../../../store/hooks"
 import { ActionTypeEnum } from "../../../store/actionTypes"
-import { AppDispatch, PageId } from "../../../store/storeTypes"
+import { PageId } from "../../../store/storeTypes"
 
 export const ShowInfoPageButton: React.FunctionComponent = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useAppDispatch()
 
   const onClick = useCallback(() => {
     dispatch({

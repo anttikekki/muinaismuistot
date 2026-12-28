@@ -1,20 +1,21 @@
 import React, { useCallback } from "react"
 import { Dropdown } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { shallowEqual, useDispatch, useSelector } from "react-redux"
+import { shallowEqual } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../store/hooks"
 import { ActionTypeEnum } from "../../store/actionTypes"
-import { AppDispatch, PageId, Settings } from "../../store/storeTypes"
+import { PageId } from "../../store/storeTypes"
 
 export const MapAttribution: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useAppDispatch()
 
   const showLicences = useCallback(() => {
     dispatch({ type: ActionTypeEnum.SHOW_PAGE, pageId: PageId.Info })
   }, [dispatch])
 
-  const sources = useSelector(
-    (settings: Settings) =>
+  const sources = useAppSelector(
+    (settings) =>
       [
         settings.maanmittauslaitos.basemap.enabled ||
         settings.maanmittauslaitos.vanhatKartat.enabled

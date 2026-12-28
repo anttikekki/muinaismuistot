@@ -1,14 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import { Alert, Button, Col, Form, InputGroup, Row } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../store/hooks"
 import { ActionTypeEnum } from "../../../store/actionTypes"
-import {
-  AppDispatch,
-  PageId,
-  SearchResults,
-  Settings
-} from "../../../store/storeTypes"
+import { PageId, SearchResults } from "../../../store/storeTypes"
 import { FeatureList } from "../../component/feature/FeatureList"
 import { FeatureTitleClickAction } from "../../component/feature/component/FeatureCollapsePanel"
 import { Page } from "../Page"
@@ -50,12 +45,12 @@ const Results: React.FC<ResultsProps> = ({ searchResult }) => {
 
 export const SearchPage: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useAppDispatch()
   const [searchText, setSearchText] = useState("")
   const [showSearchTextError, setShowSearchTextError] = useState(false)
   const inputRef = useRef<HTMLInputElement | null>(null)
-  const searchResult = useSelector((settings: Settings) => settings.search)
-  const visiblePage = useSelector((settings: Settings) => settings.visiblePage)
+  const searchResult = useAppSelector((settings) => settings.search)
+  const visiblePage = useAppSelector((settings) => settings.visiblePage)
 
   useEffect(() => {
     if (visiblePage === PageId.Search) {

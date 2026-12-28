@@ -1,16 +1,15 @@
 import React, { useCallback } from "react"
 import { Accordion, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { LayerGroup, ModelLayer } from "../../../../common/layers.types"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../../store/storeTypes"
 import { LayerIcon } from "../../../component/feature/component/Icon"
 
 export const ModelsLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const { enabled } = useSelector((settings: Settings) => settings.models)
+  const dispatch = useAppDispatch()
+  const { enabled } = useAppSelector((settings) => settings.models)
 
   const onSwitchChange = useCallback(
     (enabled: boolean) =>

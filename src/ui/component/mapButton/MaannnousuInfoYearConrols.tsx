@@ -1,18 +1,17 @@
 import React, { useCallback, useMemo } from "react"
 import { Button, Form } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
-import { useDispatch, useSelector } from "react-redux"
+import { useAppDispatch, useAppSelector } from "../../../store/hooks"
 import { LayerGroup, MaannousuInfoLayer } from "../../../common/layers.types"
 import { ActionTypeEnum } from "../../../store/actionTypes"
-import { AppDispatch, Settings } from "../../../store/storeTypes"
 
 const years = Object.values(MaannousuInfoLayer)
 
 export const MaannnousuInfoYearConrols: React.FunctionComponent = () => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch<AppDispatch>()
-  const { selectedLayer, enabled } = useSelector(
-    (settings: Settings) => settings.maannousuInfo
+  const dispatch = useAppDispatch()
+  const { selectedLayer, enabled } = useAppSelector(
+    (settings) => settings.maannousuInfo
   )
 
   const yearOptions = useMemo(
