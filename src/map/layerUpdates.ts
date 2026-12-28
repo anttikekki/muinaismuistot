@@ -36,7 +36,7 @@ export function registerLayerListeners(
     switch (group) {
       case LayerGroup.MMLPohjakartta:
         basemap.selectedMaanmittauslaitosLayerChanged(settings)
-        maannousu.onMaanmittauslaitosSelectedLayerChange(settings)
+        maannousu.updateLayerStyles(settings)
         break
       case LayerGroup.MMLVanhatKartat:
         historical.selectedMaanmittauslaitosVanhatKartatLayerChanged(settings)
@@ -96,6 +96,6 @@ export function registerLayerListeners(
   })
   startListening({
     actionCreator: actions.zoomChanged,
-    effect: (_, api) => maannousu.onZoomChanged(api.getState())
+    effect: (_, api) => maannousu.updateLayerStyles(api.getState())
   })
 }

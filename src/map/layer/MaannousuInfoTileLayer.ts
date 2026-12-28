@@ -8,17 +8,14 @@ import { isMobileDevice } from "../../common/util/deviceDetectionUtil"
 import { Settings } from "../../store/storeTypes"
 
 export default class MaannousuInfoTileLayer {
-  private readonly year: MaannousuInfoLayer
   private readonly source: GeoTIFF
   private readonly layer: WebGLTileLayer
 
   public constructor(year: MaannousuInfoLayer, settings: Settings) {
-    this.year = year
-
     this.source = new GeoTIFF({
       sources: [
         {
-          url: `https://maannousu.info/api/v2/${this.year}`,
+          url: `https://maannousu.info/api/v2/${year}`,
           bands: [1]
         }
       ],
@@ -40,10 +37,6 @@ export default class MaannousuInfoTileLayer {
       style: this.createStyle(settings),
       visible: true
     })
-  }
-
-  public getYear(): MaannousuInfoLayer {
-    return this.year
   }
 
   public getLayer(): WebGLTileLayer {

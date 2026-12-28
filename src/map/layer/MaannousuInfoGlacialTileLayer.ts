@@ -1,3 +1,4 @@
+import type { MaannousuInfoLayer } from "../../common/layers.types"
 import WebGLTileLayer, { Style } from "ol/layer/WebGLTile"
 import { GeoTIFF } from "ol/source"
 
@@ -41,17 +42,14 @@ const style: Style = {
 }
 
 export default class MaannousuInfoGlacialTileLayer {
-  private readonly year: number
   private readonly source: GeoTIFF
   private readonly layer: WebGLTileLayer
 
-  public constructor(year: number) {
-    this.year = year
-
+  public constructor(year: MaannousuInfoLayer) {
     this.source = new GeoTIFF({
       sources: [
         {
-          url: `https://maannousu.info/api/v2/ice/${this.year}`,
+          url: `https://maannousu.info/api/v2/ice/${year}`,
           bands: [1]
         }
       ],
@@ -73,10 +71,6 @@ export default class MaannousuInfoGlacialTileLayer {
       style,
       visible: true
     })
-  }
-
-  public getYear(): number {
-    return this.year
   }
 
   public getLayer(): WebGLTileLayer {

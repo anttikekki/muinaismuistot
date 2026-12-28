@@ -1,131 +1,114 @@
 import { LRUCache } from "lru-cache"
 import LayerGroup from "ol/layer/Group"
-import { MaannousuInfoLayer } from "../../common/layers.types"
+import {
+  MaannousuInfoGlacialLayer,
+  type MaannousuInfoLayer
+} from "../../common/layers.types"
 import { isMobileDevice } from "../../common/util/deviceDetectionUtil"
 import { isWebGLSupported } from "../../common/util/webGLUtils"
-import { Settings } from "../../store/storeTypes"
+import type { Settings } from "../../store/storeTypes"
+import MaannousuInfoGlacialTileLayer from "./MaannousuInfoGlacialTileLayer"
 import MaannousuInfoTileLayer from "./MaannousuInfoTileLayer"
 
-export type ShowLoadingAnimationFn = (show: boolean) => void
+const glacialYears = new Set<string>(Object.values(MaannousuInfoGlacialLayer))
+type YearLayer = MaannousuInfoTileLayer | MaannousuInfoGlacialTileLayer
+
+interface Options {
+  kind: "terrain" | "ice"
+  onMapRenderCompleteOnce: (callback: () => void) => void
+  updateTileLoadingStatus?: (loading: boolean) => void
+}
 
 export default class MaannousuInfoTileLayerGroup {
   private readonly layerGroup = new LayerGroup()
-  // Store only 5 layers to save memory. Older mobile devices crash if
-  // too many layers are loaded.
-  private readonly layers = new LRUCache<
-    MaannousuInfoLayer,
-    MaannousuInfoTileLayer
-  >({
-    max: isMobileDevice() ? 5 : 10,
-    dispose: (layer) => {
-      this.layerGroup.getLayers().remove(layer.getLayer())
-    }
-  })
-  private readonly onMapRenderCompleteOnce: (fn: () => void) => void
-  private readonly updateTileLoadingStatus: ShowLoadingAnimationFn
+  private readonly layers: LRUCache<MaannousuInfoLayer, YearLayer>
+  private pending?: YearLayer
 
-  public constructor({
-    settings,
-    onMapRenderCompleteOnce,
-    updateTileLoadingStatus
-  }: {
-    settings: Settings
-    onMapRenderCompleteOnce: (fn: () => void) => void
-    updateTileLoadingStatus: ShowLoadingAnimationFn
-  }) {
-    this.onMapRenderCompleteOnce = onMapRenderCompleteOnce
-    this.updateTileLoadingStatus = updateTileLoadingStatus
+  constructor(
+    settings: Settings,
+    private readonly options: Options
+  ) {
+    // Limit GeoTIFF memory use, especially on older mobile devices.
+    this.layers = new LRUCache({
+      max: options.kind === "ice" || isMobileDevice() ? 5 : 10,
+      dispose: (layer) => this.layerGroup.getLayers().remove(layer.getLayer())
+    })
     this.onYearChange(settings)
   }
 
-  public getLayerGroup(): LayerGroup {
+  getLayerGroup(): LayerGroup {
     return this.layerGroup
   }
 
-  public onYearChange = (settings: Settings): void => {
-    if (!settings.maannousuInfo.enabled || !isWebGLSupported()) {
+  onYearChange(settings: Settings): void {
+    if (!settings.maannousuInfo.enabled || !isWebGLSupported()) return
+
+    const year = settings.maannousuInfo.selectedLayer
+    const ice = this.options.kind === "ice"
+    const supported = ice
+      ? glacialYears.has(year)
+      : Number(year) !== new Date().getFullYear()
+
+    this.finishLoading()
+    if (!supported) {
+      this.showOnly(undefined)
       return
     }
 
-    const nextYear = settings.maannousuInfo.selectedLayer
-
-    // Hide all layers if current year is selected. This just shows the base map.
-    if (parseInt(nextYear) === new Date().getFullYear()) {
-      this.hideAllLayers()
+    const cached = this.layers.get(year)
+    if (cached) {
+      this.showOnly(cached)
       return
     }
 
-    const cacheKey = nextYear
+    // Creating a GeoTIFF source starts the download immediately.
+    const layer = ice
+      ? new MaannousuInfoGlacialTileLayer(year)
+      : new MaannousuInfoTileLayer(year, settings)
+    this.layers.set(year, layer)
+    this.pending = layer
+    this.options.updateTileLoadingStatus?.(true)
 
-    this.updateTileLoadingStatus(false)
-    const nextLayer = this.layers.get(cacheKey)
-    if (!nextLayer) {
-      this.updateTileLoadingStatus(true)
-      const newLayer = new MaannousuInfoTileLayer(nextYear, settings)
-      this.layers.set(cacheKey, newLayer)
-
-      newLayer.getSource().once("tileloadend", () => {
-        this.onMapRenderCompleteOnce(() => {
-          this.setLayerVisible(newLayer)
-          this.updateTileLoadingStatus(false)
-        })
+    // Keep the previous year visible until the new one has rendered.
+    layer.getSource().once("tileloadend", () => {
+      this.options.onMapRenderCompleteOnce(() => {
+        if (this.pending !== layer) return
+        this.showOnly(layer)
+        this.finishLoading()
       })
-      this.layerGroup.getLayers().push(newLayer.getLayer())
-    } else {
-      this.setLayerVisible(nextLayer)
-    }
+    })
+    this.layerGroup.getLayers().push(layer.getLayer())
   }
 
-  public updateLayerVisibility(settings: Settings): void {
+  private finishLoading() {
+    if (!this.pending) return
+    this.pending = undefined
+    this.options.updateTileLoadingStatus?.(false)
+  }
+
+  private showOnly(selected: YearLayer | undefined) {
+    this.layers.forEach((layer) =>
+      layer.getLayer().setVisible(layer === selected)
+    )
+  }
+
+  updateLayerVisibility(settings: Settings): void {
     if (settings.maannousuInfo.enabled) {
-      /**
-       * Show selected layer. Create layers only when the layer group is
-       * made visible, because creation the GeoTIFF source starts loading the
-       * data right away when layer is added to map. This would slow down
-       * stat up time of the whole page even if layer group would be insivible.
-       */
       this.onYearChange(settings)
     } else {
-      // Delete all layers to free memory
-      this.removeAllLayers()
+      this.finishLoading()
+      this.layers.clear()
     }
   }
 
-  public opacityChanged(settings: Settings): void {
+  opacityChanged(settings: Settings): void {
     this.layerGroup.setOpacity(settings.maannousuInfo.opacity)
   }
 
-  public onMaanmittauslaitosSelectedLayerChange(settings: Settings) {
+  updateLayerStyles(settings: Settings): void {
     this.layers.forEach((layer) => {
-      layer.updateLayerStyle(settings)
+      if (layer instanceof MaannousuInfoTileLayer)
+        layer.updateLayerStyle(settings)
     })
-  }
-
-  public onZoomChanged(settings: Settings) {
-    this.layers.forEach((layer) => {
-      layer.updateLayerStyle(settings)
-    })
-  }
-
-  private setLayerVisible = (nextLayer: MaannousuInfoTileLayer): void => {
-    nextLayer.getLayer().setVisible(true)
-    this.layers.forEach((prevLayer) => {
-      if (
-        prevLayer.getYear() !== nextLayer.getYear() &&
-        prevLayer.getLayer().isVisible()
-      ) {
-        prevLayer.getLayer().setVisible(false)
-      }
-    })
-  }
-
-  private hideAllLayers = (): void => {
-    this.layers.forEach((layer) => {
-      layer.getLayer().setVisible(false)
-    })
-  }
-
-  private removeAllLayers = (): void => {
-    this.layers.clear()
   }
 }

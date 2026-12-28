@@ -7,7 +7,6 @@ import GtkTileLayer from "./layer/GtkTileLayer"
 import HelsinkiTileLayer from "./layer/HelsinkiTileLayer"
 import MMLPohjakarttaTileLayer from "./layer/MMLPohjakarttaTileLayer"
 import MMLVanhatKartatTileLayer from "./layer/MMLVanhatKartatTileLayer"
-import MaannousuInfoGlacialTileLayerGroup from "./layer/MaannousuInfoGlacialTileLayerGroup"
 import MaannousuInfoTileLayerGroup from "./layer/MaannousuInfoTileLayerGroup"
 import MaisemanMuistiLayer from "./layer/MaisemanMuistiLayer"
 import ModelsLayer from "./layer/ModelsLayer"
@@ -29,13 +28,13 @@ export function createLayers(
   const ahvenanmaa = new AhvenanmaaTileLayer(settings, updateTileLoadingStatus)
   const onMapRenderCompleteOnce = (callback: () => void) =>
     map.once("rendercomplete", () => callback())
-  const maannousu = new MaannousuInfoTileLayerGroup({
-    settings,
+  const maannousu = new MaannousuInfoTileLayerGroup(settings, {
+    kind: "terrain",
     onMapRenderCompleteOnce,
     updateTileLoadingStatus
   })
-  const glacial = new MaannousuInfoGlacialTileLayerGroup({
-    settings,
+  const glacial = new MaannousuInfoTileLayerGroup(settings, {
+    kind: "ice",
     onMapRenderCompleteOnce
   })
   const museovirasto =
