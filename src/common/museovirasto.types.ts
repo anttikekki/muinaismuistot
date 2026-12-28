@@ -583,7 +583,7 @@ export const isLuonnonmuodostumaPisteFeature = (
 export const isLuonnonmuodostumaAlueFeature = (
   feature: Feature
 ): feature is LuonnonmuodostumaAlueFeature =>
-  feature.id?.toString().startsWith("rajapinta_luonnonmuodostuma_piste.") ??
+  feature.id?.toString().startsWith("rajapinta_luonnonmuodostuma_alue.") ??
   false
 
 export const isAlakohdePisteFeature = (
@@ -667,6 +667,7 @@ export type MuinaisjäännörekisteriAlueFeature =
   | LöytöpaikkaAlueFeature
   | MuuKohdeAlueFeature
   | LuonnonmuodostumaAlueFeature
+  | HavaintokohdeAlueFeature
   | MahdollinenMuinaisjäännösAlueFeature
   | PoistettuKiinteäMuijaisjäännösAlueFeature
 

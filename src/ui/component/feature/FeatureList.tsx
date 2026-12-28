@@ -28,11 +28,7 @@ import {
   isVarkAlueFeature,
   isVarkPisteFeature
 } from "../../../common/museovirasto.types"
-import {
-  getFeatureLayer,
-  getFeatureRegisterID,
-  getFeatureUniqueLayerID
-} from "../../../common/util/featureParser"
+import { getFeatureIdentity } from "../../../common/util/featureParser"
 import {
   isViabundusPlaceFeature,
   isViabundusRoadFeature,
@@ -68,11 +64,14 @@ interface FeatureWithMetaData {
 }
 
 const wrapFeatureWithMetadata = (feature: MapFeature): FeatureWithMetaData => {
+  const {
+    layer,
+    registerId: featureRegisterId,
+    uniqueId: featureUniqueLayerId
+  } = getFeatureIdentity(feature)
   const featureLayer = isModelFeature(feature)
     ? feature.properties.registryItem.type
-    : getFeatureLayer(feature)
-  const featureRegisterId = getFeatureRegisterID(feature)
-  const featureUniqueLayerId = getFeatureUniqueLayerID(feature)
+    : layer
   const panelId = `${featureLayer}-${featureRegisterId}-${featureUniqueLayerId}`
 
   return {

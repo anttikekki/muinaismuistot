@@ -19,10 +19,7 @@ import {
   MuseovirastoLayer
 } from "../../common/layers.types"
 import { MapFeature } from "../../common/mapFeature.types"
-import {
-  getFeatureLayer,
-  getFeatureRegisterID
-} from "../../common/util/featureParser"
+import { getFeatureIdentity } from "../../common/util/featureParser"
 import { Settings } from "../../store/storeTypes"
 
 export default class ModelsLayer {
@@ -107,12 +104,10 @@ export default class ModelsLayer {
   }
 
   public addModelsToFeature = <T extends MapFeature>(feature: T): T => {
+    const { registerId, layer } = getFeatureIdentity(feature)
     return {
       ...feature,
-      models: this.getFeaturesForFeatureRegisterId(
-        getFeatureRegisterID(feature),
-        getFeatureLayer(feature)
-      )
+      models: this.getFeaturesForFeatureRegisterId(registerId, layer)
     }
   }
 

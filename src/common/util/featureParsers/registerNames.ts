@@ -1,0 +1,67 @@
+import type { TFunction } from "i18next"
+import {
+  AhvenanmaaLayer,
+  type FeatureLayer,
+  HelsinkiLayer,
+  MaisemanMuistiLayer,
+  ModelLayer,
+  MuseovirastoLayer,
+  ViabundusLayer
+} from "../../layers.types"
+export const getLayerRegisterName = (
+  t: TFunction,
+  layer: FeatureLayer
+): string => {
+  switch (layer) {
+    case MuseovirastoLayer.Muinaisjaannokset_piste:
+    case MuseovirastoLayer.Muinaisjaannokset_alue:
+    case MuseovirastoLayer.Muu_kulttuuriperintokohde_piste:
+    case MuseovirastoLayer.Muu_kulttuuriperintokohde_alue:
+    case MuseovirastoLayer.Löytöpaikka_piste:
+    case MuseovirastoLayer.Löytöpaikka_alue:
+    case MuseovirastoLayer.Havaintokohde_piste:
+    case MuseovirastoLayer.Havaintokohde_alue:
+    case MuseovirastoLayer.Luonnonmuodostuma_piste:
+    case MuseovirastoLayer.Luonnonmuodostuma_alue:
+    case MuseovirastoLayer.Mahdollinen_muinaisjäännös_piste:
+    case MuseovirastoLayer.Mahdollinen_muinaisjäännös_alue:
+    case MuseovirastoLayer.Muu_kohde_piste:
+    case MuseovirastoLayer.Muu_kohde_alue:
+    case MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösPiste:
+    case MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösAlue:
+    case MuseovirastoLayer.Alakohde_piste:
+      return t(`data.register.name.Muinaisjäännösrekisteri`)
+    case MuseovirastoLayer.RKY_alue:
+    case MuseovirastoLayer.RKY_viiva:
+    case MuseovirastoLayer.RKY_piste:
+      return t(
+        `data.register.name.Valtakunnallisesti merkittävät rakennetut kulttuuriympäristöt`
+      )
+    case MuseovirastoLayer.Maailmanperinto_alue:
+    case MuseovirastoLayer.Maailmanperinto_piste:
+      return t(`data.register.name.Maailmanperintökohteet`)
+    case MuseovirastoLayer.Suojellut_rakennukset_alue:
+    case MuseovirastoLayer.Suojellut_rakennukset_piste:
+      return t(`data.register.name.Rakennusperintörekisteri`)
+    case MuseovirastoLayer.VARK_pisteet:
+    case MuseovirastoLayer.VARK_alueet:
+      return t(`data.register.name.vark`)
+    case AhvenanmaaLayer.Fornminnen:
+      return t(`data.register.name.Ahvenanmaan muinaisjäännösrekisteri`)
+    case AhvenanmaaLayer.MaritimaFornminnen:
+      return t(
+        `data.register.name.Ahvenanmaan merellinen kulttuuriperintörekisteri`
+      )
+    case ModelLayer.ModelLayer:
+      return t(`data.register.name.3Dmodels`)
+    case MaisemanMuistiLayer.MaisemanMuisti:
+      return t(`data.register.name.maisemanMuisti`)
+    case HelsinkiLayer.Maalinnoitus_kohteet:
+    case HelsinkiLayer.Maalinnoitus_rajaukset:
+    case HelsinkiLayer.Maalinnoitus_karttatekstit:
+    case HelsinkiLayer.Maalinnoitus_yksikot:
+      return t(`data.register.name.maalinnoitus`)
+    case ViabundusLayer.Viabundus:
+      return t(`data.register.name.viabundus`)
+  }
+}
