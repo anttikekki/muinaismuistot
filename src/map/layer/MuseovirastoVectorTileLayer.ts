@@ -1,5 +1,4 @@
 import { FeatureLike } from "ol/Feature"
-import { Geometry } from "geojson"
 import MVT from "ol/format/MVT"
 import LayerGroup from "ol/layer/Group"
 import VectorTileLayer from "ol/layer/VectorTile"
@@ -12,11 +11,16 @@ import Stroke from "ol/style/Stroke"
 import Style from "ol/style/Style"
 import { PMTilesVectorSource } from "ol-pmtiles"
 import { Settings } from "../../store/storeTypes"
+import type { MuseovirastoFeatureInfoResult } from "../../common/museovirasto.types"
 import {
-  MuseovirastoFeature,
-  MuseovirastoFeatureInfoResult
-} from "../../common/museovirasto.types"
-import { MuseovirastoLayer } from "../../common/layers.types"
+  featureKey,
+  fetchFeatureBatch,
+  findFeaturesByRegister,
+  searchFeatures,
+  type FeatureReference,
+  type RegisterReference
+} from "./museovirastoApi"
+import { MuseovirastoRendering } from "./museovirastoRendering"
 import { matchesArchaeologicalPoint } from "./archaeologicalPointFilter"
 import type { ShowLoadingAnimationFn } from "./MuseovirastoTileLayer"
 import layerMapping from "../../../infra/museovirasto-map-data/contract/layer-mapping.json"
@@ -28,32 +32,6 @@ interface LogicalLayer {
   filter?: { field: string; equals: string }
 }
 
-interface FeatureReference {
-  sourceLayer: string
-  featureId: string
-}
-
-interface FeatureBatchItem extends FeatureReference {
-  logicalLayerId: string
-  geometry: Geometry
-  properties: Record<string, unknown> & {
-    registryId: string | null
-    name: string | null
-    municipality: string | null
-  }
-  relatedArchaeologicalSites?: {
-    registryId: string
-    name: string | null
-  }[]
-}
-
-interface FeatureBatchResult {
-  features: FeatureBatchItem[]
-  missing: FeatureReference[]
-}
-
-const pointRenderingThreshold = 20_000
-const pointSamplingDivisors = [32, 32, 16, 8, 4, 2]
 const logicalLayers = layerMapping.logicalLayers as LogicalLayer[]
 const archaeologicalFilterSources = new Set(["muinaisjaannokset_piste"])
 const kindCodes = new Map(
@@ -86,16 +64,9 @@ logicalLayers.forEach((logicalLayer) => {
   layersByKind.set(kindCode, logicalLayer)
 })
 
-function pointSamplingDivisor(zoom: number | undefined): number {
-  const integerZoom = Math.max(0, Math.floor(zoom ?? 0))
-  return pointSamplingDivisors[integerZoom] ?? 1
-}
-
 export default class MuseovirastoVectorTileLayer {
   private readonly map: OlMap
-  private readonly featureBatchUrl: string
-  private readonly featuresByRegisterUrl: string
-  private readonly searchUrl: string
+  private readonly apiBase: string
   private readonly vectorLayer: VectorTileLayer
   private readonly layerGroup: LayerGroup
   private readonly enabledLogicalLayers = new Set<string>()
@@ -103,16 +74,7 @@ export default class MuseovirastoVectorTileLayer {
   private readonly pointStyles = new Map<string, Style>()
   private selectedTypeMask = 0
   private selectedDatingMask = 0
-  private activePointCount = 0
-  private samplingEnabled = false
-  private countingRender = false
-  private samplingDivisor: number
-  private pendingSettings?: Settings
-  private settingsUpdateFrame?: number
-  private settingsUpdateTimer?: number
-  private measurementFrame?: number
-  private measurementTimer?: number
-  private pendingTileLoads = 0
+  private readonly rendering: MuseovirastoRendering
 
   public constructor(
     map: OlMap,
@@ -121,16 +83,7 @@ export default class MuseovirastoVectorTileLayer {
     apiBase = window.location.origin
   ) {
     this.map = map
-    this.samplingDivisor = pointSamplingDivisor(map.getView().getZoom())
-    this.featureBatchUrl = new URL(
-      "/api/museovirasto/features/batch",
-      apiBase
-    ).href
-    this.featuresByRegisterUrl = new URL(
-      "/api/museovirasto/features/by-register",
-      apiBase
-    ).href
-    this.searchUrl = new URL("/api/museovirasto/search", apiBase).href
+    this.apiBase = apiBase
     logicalLayers.forEach((logicalLayer) => {
       this.styles.set(
         logicalLayer.id,
@@ -147,30 +100,26 @@ export default class MuseovirastoVectorTileLayer {
       attributions: ["Museovirasto"]
     })
     source.on("tileloadstart", () => {
-      this.pendingTileLoads += 1
+      this.rendering.tileLoadStarted()
       updateTileLoadingStatus(true)
     })
     source.on(["tileloadend", "tileloaderror"], () => {
-      this.pendingTileLoads = Math.max(0, this.pendingTileLoads - 1)
       updateTileLoadingStatus(false)
-      if (this.pendingTileLoads === 0) this.schedulePointMeasurement()
+      this.rendering.tileLoadFinished()
     })
     this.vectorLayer = new VectorTileLayer({
       source,
       declutter: false,
       style: this.styleFeature
     })
-    this.vectorLayer.on("postrender", () => {
-      this.finishPointMeasurement()
-    })
+    this.rendering = new MuseovirastoRendering(() => this.vectorLayer.changed())
+    this.vectorLayer.on("postrender", () => this.rendering.finishMeasurement())
     this.layerGroup = new LayerGroup({
       layers: [this.vectorLayer]
     })
-    this.map.getView().on("change:resolution", () => {
-      this.samplingDivisor = pointSamplingDivisor(
-        this.map.getView().getZoom()
-      )
-    })
+    const view = map.getView()
+    this.rendering.setZoom(view.getZoom())
+    view.on("change:resolution", () => this.rendering.setZoom(view.getZoom()))
     this.updateSettings(settings)
   }
 
@@ -178,7 +127,7 @@ export default class MuseovirastoVectorTileLayer {
     const logicalLayerId = this.activeLogicalLayerId(feature)
     if (!logicalLayerId) return undefined
     const isPoint = feature.getGeometry()?.getType() === "Point"
-    if (isPoint && !this.shouldRenderPoint(feature)) return undefined
+    if (isPoint && !this.rendering.shouldRenderPoint(feature)) return undefined
     return isPoint
       ? this.pointStyles.get(logicalLayerId)
       : this.styles.get(logicalLayerId)
@@ -205,54 +154,6 @@ export default class MuseovirastoVectorTileLayer {
     return logicalLayer.id
   }
 
-  private shouldRenderPoint = (feature: FeatureLike): boolean => {
-    if (this.countingRender) this.activePointCount += 1
-    if (
-      !this.samplingEnabled &&
-      (!this.countingRender || this.activePointCount <= pointRenderingThreshold)
-    )
-      return true
-    if (this.samplingDivisor === 1) return true
-    const featureId = Number(feature.getId())
-    return (
-      !Number.isSafeInteger(featureId) ||
-      featureId % this.samplingDivisor === 0
-    )
-  }
-
-  private beginPointMeasurement = (): void => {
-    this.activePointCount = 0
-    this.countingRender = true
-    this.vectorLayer.changed()
-  }
-
-  private finishPointMeasurement = (): void => {
-    if (!this.countingRender) return
-    this.countingRender = false
-    const samplingEnabled =
-      this.samplingDivisor > 1 &&
-      this.activePointCount > pointRenderingThreshold
-    const samplingChanged = samplingEnabled !== this.samplingEnabled
-    this.samplingEnabled = samplingEnabled
-    if (samplingChanged) this.vectorLayer.changed()
-  }
-
-  private schedulePointMeasurement = (): void => {
-    if (this.measurementFrame !== undefined) {
-      cancelAnimationFrame(this.measurementFrame)
-    }
-    if (this.measurementTimer !== undefined) {
-      window.clearTimeout(this.measurementTimer)
-    }
-    this.measurementFrame = requestAnimationFrame(() => {
-      this.measurementFrame = undefined
-      this.measurementTimer = window.setTimeout(() => {
-        this.measurementTimer = undefined
-        this.beginPointMeasurement()
-      }, 100)
-    })
-  }
-
   private updateSettings = (settings: Settings): void => {
     this.enabledLogicalLayers.clear()
     settings.museovirasto.selectedLayers.forEach((layer) =>
@@ -272,36 +173,18 @@ export default class MuseovirastoVectorTileLayer {
       settings.museovirasto.enabled && this.enabledLogicalLayers.size > 0
     )
     this.layerGroup?.setOpacity(settings.museovirasto.opacity)
-    this.beginPointMeasurement()
+    this.rendering.beginMeasurement()
   }
 
-  private scheduleSettingsUpdate = (settings: Settings): void => {
-    this.pendingSettings = settings
-    if (this.settingsUpdateFrame !== undefined) {
-      cancelAnimationFrame(this.settingsUpdateFrame)
-    }
-    if (this.settingsUpdateTimer !== undefined) {
-      window.clearTimeout(this.settingsUpdateTimer)
-    }
-    this.settingsUpdateFrame = requestAnimationFrame(() => {
-      this.settingsUpdateFrame = undefined
-      this.settingsUpdateTimer = window.setTimeout(() => {
-        this.settingsUpdateTimer = undefined
-        const pendingSettings = this.pendingSettings
-        this.pendingSettings = undefined
-        if (pendingSettings) this.updateSettings(pendingSettings)
-      }, 25)
-    })
+  private scheduleSettingsUpdate(settings: Settings): void {
+    this.rendering.scheduleSettingsUpdate(() => this.updateSettings(settings))
   }
 
   public identifyFeaturesAt = async (
     pixel: Pixel,
     signal?: AbortSignal
   ): Promise<MuseovirastoFeatureInfoResult> => {
-    const references = new Map<
-      string,
-      { reference: FeatureReference; feature: FeatureLike }
-    >()
+    const references = new Map<string, FeatureReference>()
     this.map
       .getFeaturesAtPixel(pixel, {
         layerFilter: (layer) => layer === this.vectorLayer,
@@ -315,90 +198,30 @@ export default class MuseovirastoVectorTileLayer {
         const featureId = feature.getId()
         if (featureId === undefined) return
         const reference = { sourceLayer, featureId: String(featureId) }
-        references.set(`${sourceLayer}:${featureId}`, { reference, feature })
+        references.set(featureKey(reference), reference)
       })
 
-    if (references.size === 0) {
-      return { type: "FeatureCollection", features: [] }
-    }
-    const response = await fetch(this.featureBatchUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        features: [...references.values()].map(({ reference }) => reference)
-      }),
-      signal
-    })
-    if (!response.ok) {
-      throw new Error(`Museovirasto feature batch failed: ${response.status}`)
-    }
-    const result = (await response.json()) as FeatureBatchResult
-    const features = result.features.flatMap((item): MuseovirastoFeature[] => {
-      const match = references.get(`${item.sourceLayer}:${item.featureId}`)
-      if (!match) return []
-      return [toMuseovirastoFeature(item)]
-    })
-    if (result.missing.length > 0) {
-      console.warn(
-        `Museovirasto details missing for ${result.missing.length} features`
-      )
-    }
-    return { type: "FeatureCollection", features }
+    return fetchFeatureBatch(this.apiBase, references, signal)
   }
 
-  public findFeatures = async (
+  public findFeatures = (
     searchText: string,
     settings: Settings,
     signal?: AbortSignal
-  ): Promise<MuseovirastoFeatureInfoResult> => {
-    if (!settings.museovirasto.enabled) {
-      return { type: "FeatureCollection", features: [] }
-    }
-    // Muinaisjäännösalueella on sama nimi kuin sitä edustavalla pääpisteellä.
-    // Nykyinen WMS-haku jättää alueet pois, jotta sanahaku ei näytä duplikaatteja.
-    const searchableLayers = settings.museovirasto.selectedLayers.filter(
-      (layer) => layer !== MuseovirastoLayer.Muinaisjaannokset_alue
+  ) => {
+    const { enabled, selectedLayers } = settings.museovirasto
+    return searchFeatures(
+      this.apiBase,
+      searchText,
+      enabled ? selectedLayers : [],
+      signal
     )
-    if (searchableLayers.length === 0) {
-      return { type: "FeatureCollection", features: [] }
-    }
-    const url = new URL(this.searchUrl)
-    url.searchParams.set("q", searchText.trim())
-    url.searchParams.set("layers", searchableLayers.join(","))
-    const response = await fetch(url, { signal })
-    if (!response.ok) {
-      throw new Error(`Museovirasto search failed: ${response.status}`)
-    }
-    const search = (await response.json()) as {
-      results: { logicalLayerId: string; registryId: string }[]
-    }
-    if (search.results.length === 0) {
-      return { type: "FeatureCollection", features: [] }
-    }
-    return this.findFeaturesByRegister(search.results, signal)
   }
 
-  public findFeaturesByRegister = async (
-    references: { logicalLayerId: string; registryId: string }[],
+  public findFeaturesByRegister = (
+    references: RegisterReference[],
     signal?: AbortSignal
-  ): Promise<MuseovirastoFeatureInfoResult> => {
-    const response = await fetch(this.featuresByRegisterUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ features: references }),
-      signal
-    })
-    if (!response.ok) {
-      throw new Error(
-        `Museovirasto register feature batch failed: ${response.status}`
-      )
-    }
-    const result = (await response.json()) as FeatureBatchResult
-    return {
-      type: "FeatureCollection",
-      features: result.features.map((item) => toMuseovirastoFeature(item))
-    }
-  }
+  ) => findFeaturesByRegister(this.apiBase, references, signal)
 
   public selectedFeatureLayersChanged = (settings: Settings): void =>
     this.scheduleSettingsUpdate(settings)
@@ -498,107 +321,4 @@ function createMuseovirastoAreaPattern(color: string): CanvasPattern {
   if (!pattern)
     throw new Error("Canvas pattern is required for Museovirasto area styles")
   return pattern
-}
-
-const archaeologicalKinds: Record<string, string> = {
-  kiintea_muinaisjaannos: "kiinteä muinaisjäännös",
-  muu_kulttuuriperintokohde: "muu kulttuuriperintökohde",
-  loytopaikka: "löytöpaikka",
-  havaintokohde: "havaintokohde",
-  luonnonmuodostuma: "luonnonmuodostuma",
-  mahdollinen_muinaisjaannos: "mahdollinen muinaisjäännös",
-  muu_kohde: "muu kohde",
-  poistettu_kiintea_muinaisjaannos:
-    "poistettu kiinteä muinaisjäännös (ei rauhoitettu)"
-}
-
-function toMuseovirastoFeature(
-  item: FeatureBatchItem,
-  geometry: Geometry = item.geometry
-): MuseovirastoFeature {
-  const shortLayerId = item.logicalLayerId.split(":").slice(-1)[0] ?? "unknown"
-  const properties = propertiesForLayer(item)
-  return {
-    type: "Feature",
-    id: `${shortLayerId}.${item.featureId}`,
-    geometry,
-    properties,
-    models: [],
-    maisemanMuisti: []
-  } as unknown as MuseovirastoFeature
-}
-
-function propertiesForLayer(item: FeatureBatchItem): Record<string, unknown> {
-  const source = item.properties
-  const objectId = Number(item.featureId)
-  const registryId = source.registryId ?? ""
-  const name = source.name ?? ""
-  const municipality = source.municipality ?? ""
-  const common = { OBJECTID: objectId }
-
-  if (item.sourceLayer.startsWith("muinaisjaannokset_") || item.sourceLayer === "alakohde_piste") {
-    const kind = String(source.laji_key ?? "")
-    return {
-      ...common,
-      mjtunnus: Number(registryId),
-      kohdenimi: name,
-      kunta: municipality,
-      Laji: archaeologicalKinds[kind] ?? kind,
-      tyyppi: source.types_raw ?? "",
-      alatyyppi: source.subtypes_raw ?? "",
-      ajoitus: source.datings_raw ?? "",
-      alakohdetunnus: Number(source.subsite_id ?? 0)
-    }
-  }
-
-  if (item.sourceLayer.startsWith("vark_")) {
-    const linkedMjRegistryId = String(
-      source.linked_mj_registry_id ?? registryId
-    )
-    return {
-      ...common,
-      VARK_ID: Number(registryId),
-      VARK_nimi: name,
-      Kunta: municipality,
-      Tyyppi: source.types_raw ?? "",
-      Alatyyppi: source.subtypes_raw ?? "",
-      Ajoitus: source.datings_raw ?? "",
-      relatedArchaeologicalSites: item.relatedArchaeologicalSites ?? [],
-      Linkki: `https://www.kyppi.fi/palveluikkuna/VARKL/asp/v_kohde_det.aspx?KOHDE_ID=${linkedMjRegistryId}`
-    }
-  }
-
-  if (item.sourceLayer.startsWith("rky_")) {
-    return {
-      ...common,
-      ID: registryId,
-      kohdenimi: name,
-      nimi: source.part_name ?? "",
-      url: `https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=${registryId}`
-    }
-  }
-
-  if (item.sourceLayer.startsWith("suojellut_rakennukset_")) {
-    return {
-      ...common,
-      KOHDEID: Number(registryId),
-      rakennusID: Number(source.building_id ?? 0),
-      kohdenimi: name,
-      rakennusnimi: source.building_name ?? "",
-      kunta: municipality,
-      suojeluryhmä: source.protection_groups_raw ?? "",
-      suojelun_tila: source.protection_status ?? ""
-    }
-  }
-
-  const worldHeritageUrl =
-    "https://www.museovirasto.fi/fi/tietoa-meista/kansainvalinen-toiminta/maailmanperintokohteet-suomessa"
-  return item.sourceLayer === "maailmanperinto_piste"
-    ? { ...common, nimi: name, url: worldHeritageUrl }
-    : {
-        ...common,
-        Nimi: name,
-        URL: worldHeritageUrl,
-        Alue: source.area_type ?? null
-      }
 }
