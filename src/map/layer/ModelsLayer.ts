@@ -19,11 +19,11 @@ import {
 import { MapFeature } from "../../common/mapFeature.types"
 import { getFeatureIdentity } from "../../common/util/featureParser"
 import { Settings } from "../../store/storeTypes"
-import { createGeoJSONLoader } from "./loadGeoJSON"
+import { createGeoJSONLoader, groupByRegisterId } from "./loadGeoJSON"
 
 export default class ModelsLayer {
   private readonly layer: VectorLayer<VectorSource<Feature<Geometry>>>
-  private readonly featuresForRegisterId = new Map<string, ModelFeature[]>()
+  private featuresForRegisterId = new Map<string, ModelFeature[]>()
 
   public constructor(settings: Settings) {
     this.layer = new VectorLayer({
@@ -34,12 +34,10 @@ export default class ModelsLayer {
     const load = createGeoJSONLoader<ModelFeature>(
       settings.models.url.geojson,
       (source, features) => {
-        for (const feature of features) {
-          const id = String(feature.properties.registryItem.id)
-          const entries = this.featuresForRegisterId.get(id)
-          if (entries) entries.push(feature)
-          else this.featuresForRegisterId.set(id, [feature])
-        }
+        this.featuresForRegisterId = groupByRegisterId(
+          features,
+          (feature) => feature.properties.registryItem.id
+        )
         this.layer.setSource(source)
       }
     )

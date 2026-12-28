@@ -10,15 +10,12 @@ import { MaisemanMuistiFeature } from "../../common/maisemanMuisti.types"
 import { MapFeature } from "../../common/mapFeature.types"
 import { getFeatureRegisterID } from "../../common/util/featureParser"
 import { Settings } from "../../store/storeTypes"
-import { createGeoJSONLoader } from "./loadGeoJSON"
+import { createGeoJSONLoader, groupByRegisterId } from "./loadGeoJSON"
 
 export default class MaisemanMuistiLayer {
   private readonly layer: VectorLayer<VectorSource<Feature<Geometry>>>
   private readonly style: Style
-  private readonly featuresForRegisterId = new Map<
-    string,
-    MaisemanMuistiFeature[]
-  >()
+  private featuresForRegisterId = new Map<string, MaisemanMuistiFeature[]>()
 
   public constructor(settings: Settings) {
     this.style = new Style({
@@ -43,12 +40,10 @@ export default class MaisemanMuistiLayer {
     const load = createGeoJSONLoader<MaisemanMuistiFeature>(
       settings.maisemanMuisti.url.geojson,
       (source, features) => {
-        for (const feature of features) {
-          const id = String(feature.properties.id)
-          const entries = this.featuresForRegisterId.get(id)
-          if (entries) entries.push(feature)
-          else this.featuresForRegisterId.set(id, [feature])
-        }
+        this.featuresForRegisterId = groupByRegisterId(
+          features,
+          (feature) => feature.properties.id
+        )
         this.layer.setSource(source)
       }
     )

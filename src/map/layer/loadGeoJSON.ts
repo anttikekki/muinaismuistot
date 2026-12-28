@@ -32,3 +32,18 @@ export function createGeoJSONLoader<T extends Feature>(
     return request
   }
 }
+
+// Registry IDs may be numbers or strings. Keep leading zeros in text IDs.
+export function groupByRegisterId<T>(
+  features: T[],
+  getId: (feature: T) => string | number
+) {
+  const groups = new Map<string, T[]>()
+  for (const feature of features) {
+    const id = String(getId(feature))
+    const group = groups.get(id)
+    if (group) group.push(feature)
+    else groups.set(id, [feature])
+  }
+  return groups
+}

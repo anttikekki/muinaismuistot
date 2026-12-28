@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test"
-import { createGeoJSONLoader } from "../src/map/layer/loadGeoJSON"
+import {
+  createGeoJSONLoader,
+  groupByRegisterId
+} from "../src/map/layer/loadGeoJSON"
 
 test("failed requests can be retried and an empty collection stays cached", async () => {
   const originalFetch = globalThis.fetch
@@ -26,4 +29,17 @@ test("failed requests can be retried and an empty collection stays cached", asyn
   } finally {
     globalThis.fetch = originalFetch
   }
+})
+
+test("registry groups preserve order and distinguish leading zeros", () => {
+  const first = { id: 42, name: "first" }
+  const padded = { id: "0042", name: "padded" }
+  const second = { id: "42", name: "second" }
+  const groups = groupByRegisterId(
+    [first, padded, second],
+    (feature) => feature.id
+  )
+  expect(groups.get("42")).toEqual([first, second])
+  expect(groups.get("0042")).toEqual([padded])
+  expect(groups.size).toBe(2)
 })
