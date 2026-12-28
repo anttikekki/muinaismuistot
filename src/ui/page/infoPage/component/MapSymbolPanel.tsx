@@ -1,6 +1,7 @@
-import React from "react"
+import type React from "react"
 import { Accordion } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
+import type fi from "../../../../common/translations/fi.json"
 import {
   LayerIcon,
   MaalinnoitusFeatureIcon,
@@ -8,6 +9,7 @@ import {
 } from "../../../component/feature/component/Icon"
 import {
   AhvenanmaaLayer,
+  type FeatureLayer,
   HelsinkiLayer,
   MaisemanMuistiLayer,
   ModelLayer,
@@ -23,403 +25,294 @@ import {
   ViabundusRoadType
 } from "../../../../common/viabundus.types"
 
+function SymbolGroup({
+  register,
+  children
+}: {
+  register: keyof typeof fi.data.register.nameWithLink
+  children: React.ReactNode
+}) {
+  return (
+    <>
+      <h6>
+        <Trans
+          i18nKey={`data.register.nameWithLink.${register}`}
+          components={{ a: <a /> }}
+        />
+      </h6>
+      <div className="mb-3">{children}</div>
+    </>
+  )
+}
+
+type SymbolRowProps = { label: string } & (
+  { layer: FeatureLayer } | { children: React.ReactElement }
+)
+
+function SymbolRow(props: SymbolRowProps) {
+  return (
+    <div className="ms-3">
+      {"layer" in props ? <LayerIcon layer={props.layer} /> : props.children}
+      <span>{props.label}</span>
+    </div>
+  )
+}
+
 export const MapSymbolPanel: React.FC = () => {
   const { t } = useTranslation()
   return (
     <Accordion.Item eventKey="info.symbols">
-      <Accordion.Header as="div">{t(`info.symbols`)}</Accordion.Header>
+      <Accordion.Header as="div">{t("info.symbols")}</Accordion.Header>
       <Accordion.Body>
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.Valtakunnallisesti merkittävät rakennetut kulttuuriympäristöt`}
-            components={{ a: <a /> }}
+        <SymbolGroup register="Valtakunnallisesti merkittävät rakennetut kulttuuriympäristöt">
+          <SymbolRow
+            layer={MuseovirastoLayer.RKY_piste}
+            label={t("common.features.Kohde")}
           />
-        </h6>
-
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.RKY_piste} />
-            <span>{t(`common.features.Kohde`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.RKY_viiva} />
-            <span>{t(`common.features.Viiva`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.RKY_alue} />
-            <span>{t(`common.features.Alue`)}</span>
-          </div>
-        </div>
-
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.Maailmanperintökohteet`}
-            components={{ a: <a /> }}
+          <SymbolRow
+            layer={MuseovirastoLayer.RKY_viiva}
+            label={t("common.features.Viiva")}
           />
-        </h6>
-
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Maailmanperinto_piste} />
-            <span>{t(`common.features.Kohde`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Maailmanperinto_alue} />
-            <span>{t(`common.features.Alue`)}</span>
-          </div>
-        </div>
-
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.Rakennusperintörekisteri`}
-            components={{ a: <a /> }}
+          <SymbolRow
+            layer={MuseovirastoLayer.RKY_alue}
+            label={t("common.features.Alue")}
           />
-        </h6>
+        </SymbolGroup>
 
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Suojellut_rakennukset_piste} />
-            <span>{t(`common.features.Rakennus`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Suojellut_rakennukset_alue} />
-            <span>{t(`common.features.Alue`)}</span>
-          </div>
-        </div>
-
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.Muinaisjäännösrekisteri`}
-            components={{ a: <a /> }}
+        <SymbolGroup register="Maailmanperintökohteet">
+          <SymbolRow
+            layer={MuseovirastoLayer.Maailmanperinto_piste}
+            label={t("common.features.Kohde")}
           />
-        </h6>
-
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Muinaisjaannokset_piste} />
-            <span>{t(`data.featureType.Kiinteä muinaisjäännös`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Muinaisjaannokset_alue} />
-            <span>{t(`data.featureType.Kiinteä muinaisjäännös (alue)`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon
-              layer={MuseovirastoLayer.Muu_kulttuuriperintokohde_piste}
-            />
-            <span>{t(`data.featureType.Muu kulttuuriperintökohde`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon
-              layer={MuseovirastoLayer.Muu_kulttuuriperintokohde_alue}
-            />
-            <span>
-              {t(`data.featureType.Muu kulttuuriperintökohde (alue)`)}
-            </span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Löytöpaikka_piste} />
-            <span>{t(`data.featureType.löytöpaikkaPiste`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Löytöpaikka_alue} />
-            <span>{t(`data.featureType.löytöpaikkaAlue`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Havaintokohde_piste} />
-            <span>{t(`data.featureType.havaintokohdePiste`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Havaintokohde_alue} />
-            <span>{t(`data.featureType.havaintokohdeAlue`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Luonnonmuodostuma_piste} />
-            <span>{t(`data.featureType.luonnonmuodostumaPiste`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Luonnonmuodostuma_alue} />
-            <span>{t(`data.featureType.luonnonmuodostumaAlue`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Muu_kohde_piste} />
-            <span>{t(`data.featureType.muuKohdePiste`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Muu_kohde_alue} />
-            <span>{t(`data.featureType.muuKohdeAlue`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon
-              layer={MuseovirastoLayer.Mahdollinen_muinaisjäännös_piste}
-            />
-            <span>{t(`data.featureType.mahdollinenMuinaisjäännösPiste`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon
-              layer={MuseovirastoLayer.Mahdollinen_muinaisjäännös_alue}
-            />
-            <span>{t(`data.featureType.mahdollinenMuinaisjäännösAlue`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon
-              layer={MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösPiste}
-            />
-            <span>
-              {t(`data.featureType.poistettuKiinteäMuijaisjäännösPiste`)}
-            </span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon
-              layer={MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösAlue}
-            />
-            <span>
-              {t(`data.featureType.poistettuKiinteäMuijaisjäännösAlue`)}
-            </span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.Alakohde_piste} />
-            <span>{t(`data.featureType.alakohdePiste`)}</span>
-          </div>
-        </div>
-
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.vark`}
-            components={{ a: <a /> }}
+          <SymbolRow
+            layer={MuseovirastoLayer.Maailmanperinto_alue}
+            label={t("common.features.Alue")}
           />
-        </h6>
+        </SymbolGroup>
 
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.VARK_pisteet} />
-            <span>{t(`common.features.keskipisteet`)}</span>
-          </div>
-
-          <div className="ms-3">
-            <LayerIcon layer={MuseovirastoLayer.VARK_alueet} />
-            <span>{t(`common.features.aluerajaukset`)}</span>
-          </div>
-        </div>
-
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.Ahvenanmaan muinaisjäännösrekisteri`}
-            components={{ a: <a /> }}
+        <SymbolGroup register="Rakennusperintörekisteri">
+          <SymbolRow
+            layer={MuseovirastoLayer.Suojellut_rakennukset_piste}
+            label={t("common.features.Rakennus")}
           />
-        </h6>
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={AhvenanmaaLayer.Fornminnen} />
-            <span>{t(`common.features.Kohde`)}</span>
-          </div>
-        </div>
-
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.Ahvenanmaan merellinen kulttuuriperintörekisteri`}
-            components={{ a: <a /> }}
+          <SymbolRow
+            layer={MuseovirastoLayer.Suojellut_rakennukset_alue}
+            label={t("common.features.Alue")}
           />
-        </h6>
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={AhvenanmaaLayer.MaritimaFornminnen} />
-            <span>{t(`common.features.Kohde`)}</span>
-          </div>
-        </div>
+        </SymbolGroup>
 
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.maalinnoitus`}
-            components={{ a: <a /> }}
+        <SymbolGroup register="Muinaisjäännösrekisteri">
+          <SymbolRow
+            layer={MuseovirastoLayer.Muinaisjaannokset_piste}
+            label={t("data.featureType.Kiinteä muinaisjäännös")}
           />
-        </h6>
-        <div className="mb-3">
-          <div className="ms-3">
+          <SymbolRow
+            layer={MuseovirastoLayer.Muinaisjaannokset_alue}
+            label={t("data.featureType.Kiinteä muinaisjäännös (alue)")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Muu_kulttuuriperintokohde_piste}
+            label={t("data.featureType.Muu kulttuuriperintökohde")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Muu_kulttuuriperintokohde_alue}
+            label={t("data.featureType.Muu kulttuuriperintökohde (alue)")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Löytöpaikka_piste}
+            label={t("data.featureType.löytöpaikkaPiste")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Löytöpaikka_alue}
+            label={t("data.featureType.löytöpaikkaAlue")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Havaintokohde_piste}
+            label={t("data.featureType.havaintokohdePiste")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Havaintokohde_alue}
+            label={t("data.featureType.havaintokohdeAlue")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Luonnonmuodostuma_piste}
+            label={t("data.featureType.luonnonmuodostumaPiste")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Luonnonmuodostuma_alue}
+            label={t("data.featureType.luonnonmuodostumaAlue")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Muu_kohde_piste}
+            label={t("data.featureType.muuKohdePiste")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Muu_kohde_alue}
+            label={t("data.featureType.muuKohdeAlue")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Mahdollinen_muinaisjäännös_piste}
+            label={t("data.featureType.mahdollinenMuinaisjäännösPiste")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Mahdollinen_muinaisjäännös_alue}
+            label={t("data.featureType.mahdollinenMuinaisjäännösAlue")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösPiste}
+            label={t("data.featureType.poistettuKiinteäMuijaisjäännösPiste")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.PoistettuKiinteäMuijaisjäännösAlue}
+            label={t("data.featureType.poistettuKiinteäMuijaisjäännösAlue")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.Alakohde_piste}
+            label={t("data.featureType.alakohdePiste")}
+          />
+        </SymbolGroup>
+
+        <SymbolGroup register="vark">
+          <SymbolRow
+            layer={MuseovirastoLayer.VARK_pisteet}
+            label={t("common.features.keskipisteet")}
+          />
+          <SymbolRow
+            layer={MuseovirastoLayer.VARK_alueet}
+            label={t("common.features.aluerajaukset")}
+          />
+        </SymbolGroup>
+
+        <SymbolGroup register="Ahvenanmaan muinaisjäännösrekisteri">
+          <SymbolRow
+            layer={AhvenanmaaLayer.Fornminnen}
+            label={t("common.features.Kohde")}
+          />
+        </SymbolGroup>
+
+        <SymbolGroup register="Ahvenanmaan merellinen kulttuuriperintörekisteri">
+          <SymbolRow
+            layer={AhvenanmaaLayer.MaritimaFornminnen}
+            label={t("common.features.Kohde")}
+          />
+        </SymbolGroup>
+
+        <SymbolGroup register="maalinnoitus">
+          <SymbolRow label={t("data.helsinki.feature.asema")}>
             <MaalinnoitusFeatureIcon
               layer={HelsinkiLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Asema}
             />
-            <span>{t(`data.helsinki.feature.asema`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.helsinki.feature.luola")}>
             <MaalinnoitusFeatureIcon
               layer={HelsinkiLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Luola}
             />
-            <span>{t(`data.helsinki.feature.luola`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.helsinki.feature.tykkitie")}>
             <MaalinnoitusFeatureIcon
               layer={HelsinkiLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Tykkitie}
             />
-            <span>{t(`data.helsinki.feature.tykkitie`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.helsinki.feature.tykkipatteri")}>
             <MaalinnoitusFeatureIcon
               layer={HelsinkiLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Tykkipatteri}
             />
-            <span>{t(`data.helsinki.feature.tykkipatteri`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.helsinki.feature.puolustusasemanRaja")}>
             <MaalinnoitusFeatureIcon
               layer={HelsinkiLayer.Maalinnoitus_rajaukset}
               type={MaalinnoitusRajaustyyppi.Tukikohta}
             />
-            <span>{t(`data.helsinki.feature.puolustusasemanRaja`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.helsinki.feature.tukikohdanRaja")}>
             <MaalinnoitusFeatureIcon
               layer={HelsinkiLayer.Maalinnoitus_rajaukset}
               type={MaalinnoitusRajaustyyppi.Puolustusasema}
             />
-            <span>{t(`data.helsinki.feature.tukikohdanRaja`)}</span>
-          </div>
-        </div>
+          </SymbolRow>
+        </SymbolGroup>
 
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.viabundus`}
-            components={{ a: <a /> }}
-          />
-        </h6>
-        <div className="mb-3">
-          <div className="ms-3">
+        <SymbolGroup register="viabundus">
+          <SymbolRow label={t("data.viabundus.place.town")}>
+            <ViabundusFeatureIcon type={ViabundusFeatureType.place} Is_Town />
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.place.settlement")}>
             <ViabundusFeatureIcon
               type={ViabundusFeatureType.place}
-              Is_Town={true}
+              Is_Settlement
             />
-            <span>{t(`data.viabundus.place.town`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.place.bridge")}>
+            <ViabundusFeatureIcon type={ViabundusFeatureType.place} Is_Bridge />
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.place.harbour")}>
             <ViabundusFeatureIcon
               type={ViabundusFeatureType.place}
-              Is_Settlement={true}
+              Is_Harbour
             />
-            <span>{t(`data.viabundus.place.settlement`)}</span>
-          </div>
-          <div className="ms-3">
-            <ViabundusFeatureIcon
-              type={ViabundusFeatureType.place}
-              Is_Bridge={true}
-            />
-            <span>{t(`data.viabundus.place.bridge`)}</span>
-          </div>
-          <div className="ms-3">
-            <ViabundusFeatureIcon
-              type={ViabundusFeatureType.place}
-              Is_Harbour={true}
-            />
-            <span>{t(`data.viabundus.place.harbour`)}</span>
-          </div>
-          <div className="ms-3">
-            <ViabundusFeatureIcon
-              type={ViabundusFeatureType.place}
-              Is_Ferry={true}
-            />
-            <span>{t(`data.viabundus.place.ferry`)}</span>
-          </div>
-          <div className="ms-3">
-            <ViabundusFeatureIcon
-              type={ViabundusFeatureType.place}
-              Is_Toll={true}
-            />
-            <span>{t(`data.viabundus.place.toll`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.place.ferry")}>
+            <ViabundusFeatureIcon type={ViabundusFeatureType.place} Is_Ferry />
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.place.toll")}>
+            <ViabundusFeatureIcon type={ViabundusFeatureType.place} Is_Toll />
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.road.land")}>
             <ViabundusFeatureIcon
               type={ViabundusFeatureType.road}
               roadType={ViabundusRoadType.land}
             />
-            <span>{t(`data.viabundus.road.land`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.road.landUncertain")}>
             <ViabundusFeatureIcon
               type={ViabundusFeatureType.road}
               roadType={ViabundusRoadType.land}
               certainty={ViabundusRoadCertainty.Uncertain}
             />
-            <span>{t(`data.viabundus.road.landUncertain`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.road.winter")}>
             <ViabundusFeatureIcon
               type={ViabundusFeatureType.road}
               roadType={ViabundusRoadType.winter}
             />
-            <span>{t(`data.viabundus.road.winter`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.road.coast")}>
             <ViabundusFeatureIcon
               type={ViabundusFeatureType.road}
               roadType={ViabundusRoadType.coast}
             />
-            <span>{t(`data.viabundus.road.coast`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.road.coastUncertain")}>
             <ViabundusFeatureIcon
               type={ViabundusFeatureType.road}
               roadType={ViabundusRoadType.coast}
               certainty={ViabundusRoadCertainty.Uncertain}
             />
-            <span>{t(`data.viabundus.road.coastUncertain`)}</span>
-          </div>
-          <div className="ms-3">
+          </SymbolRow>
+          <SymbolRow label={t("data.viabundus.townOutline")}>
             <ViabundusFeatureIcon type={ViabundusFeatureType.townOutline} />
-            <span>{t(`data.viabundus.townOutline`)}</span>
-          </div>
-        </div>
+          </SymbolRow>
+        </SymbolGroup>
 
-        <h6>
-          <Trans
-            i18nKey="data.register.nameWithLink.3Dmodels"
-            components={{ a: <a /> }}
+        <SymbolGroup register="3Dmodels">
+          <SymbolRow
+            layer={ModelLayer.ModelLayer}
+            label={t("common.features.3D-malli")}
           />
-        </h6>
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={ModelLayer.ModelLayer} />
-            <span>{t(`common.features.3D-malli`)}</span>
-          </div>
-        </div>
+        </SymbolGroup>
 
-        <h6>
-          <Trans
-            i18nKey="data.register.nameWithLink.maisemanMuisti"
-            components={{ a: <a /> }}
+        <SymbolGroup register="maisemanMuisti">
+          <SymbolRow
+            layer={MaisemanMuistiLayer.MaisemanMuisti}
+            label={t(
+              "common.features.Valtakunnallisesti merkittävä muinaisjäännös"
+            )}
           />
-        </h6>
-        <div className="mb-3">
-          <div className="ms-3">
-            <LayerIcon layer={MaisemanMuistiLayer.MaisemanMuisti} />
-            <span>
-              {t(
-                `common.features.Valtakunnallisesti merkittävä muinaisjäännös`
-              )}
-            </span>
-          </div>
-        </div>
+        </SymbolGroup>
       </Accordion.Body>
     </Accordion.Item>
   )
