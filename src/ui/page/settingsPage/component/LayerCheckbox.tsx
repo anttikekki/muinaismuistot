@@ -31,7 +31,7 @@ export const LayerCheckbox = <T extends FeatureLayer>(
     <Form.Check
       type="checkbox"
       className="ms-3"
-      id={label}
+      id={`layer-${layer}`}
       onChange={() => onSelectLayer(layer)}
       checked={isSelected}
       disabled={disabled}

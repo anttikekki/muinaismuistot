@@ -1,4 +1,4 @@
-import React, { useMemo } from "react"
+import React, { useId } from "react"
 import { Form } from "react-bootstrap"
 
 interface ToggleAllCheckboxProps<T> {
@@ -10,17 +10,14 @@ interface ToggleAllCheckboxProps<T> {
 }
 
 export const ToggleAllCheckbox = <T,>({
-  allValues: allValues,
+  allValues,
   selectedValues,
   onSelectValues,
   disabled,
   children
 }: ToggleAllCheckboxProps<T>): React.ReactElement => {
-  const id = useMemo(() => allValues.join("-"), [allValues])
-  const isAllSelected = useMemo(
-    () => allValues.every((layer) => selectedValues.includes(layer)),
-    [allValues, selectedValues]
-  )
+  const id = useId()
+  const isAllSelected = allValues.every((value) => selectedValues.includes(value))
   return (
     <Form.Check
       type="checkbox"
@@ -29,7 +26,7 @@ export const ToggleAllCheckbox = <T,>({
         onSelectValues(
           isAllSelected
             ? selectedValues.filter((v) => !allValues.includes(v))
-            : [...selectedValues, ...allValues]
+            : [...new Set([...selectedValues, ...allValues])]
         )
       }
       checked={isAllSelected}

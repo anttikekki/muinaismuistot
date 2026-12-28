@@ -1,5 +1,5 @@
 import React, { useCallback } from "react"
-import { Accordion, Alert, Form } from "react-bootstrap"
+import { Alert, Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import {
@@ -9,22 +9,13 @@ import {
 import { isWebGLSupported } from "../../../../common/util/webGLUtils"
 import { ActionTypeEnum } from "../../../../store/actionTypes"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
+import { LayerPanel } from "./LayerPanel"
 
 export const MaannousuInfoLayerSettingsPanel: React.FC = () => {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
   const { enabled, opacity, placement } = useAppSelector(
     (settings) => settings.maannousuInfo
-  )
-
-  const onSwitchChange = useCallback(
-    (enabled: boolean) =>
-      dispatch({
-        type: ActionTypeEnum.ENABLE_LAYER_GROUP,
-        layerGroup: LayerGroup.MaannousuInfo,
-        enabled
-      }),
-    [dispatch]
   )
 
   const onPlacementSwitchChange = useCallback(
@@ -40,72 +31,64 @@ export const MaannousuInfoLayerSettingsPanel: React.FC = () => {
   const webGLSupported = isWebGLSupported()
 
   return (
-    <Accordion.Item eventKey={LayerGroup.MaannousuInfo}>
-      <Accordion.Header as="div">
-        <Form.Check
-          type="switch"
-          id={title}
-          checked={enabled}
-          onClick={(event) => event.stopPropagation()}
-          onChange={() => onSwitchChange(!enabled)}
-          disabled={!webGLSupported}
-        />
-        {title}
-      </Accordion.Header>
-      <Accordion.Body>
-        {!webGLSupported && (
-          <Alert variant="danger">
-            <Trans i18nKey={`settings.maannousuInfo.webGLError`} />
-          </Alert>
-        )}
-        <Form>
-          <h6>
-            <Trans
-              i18nKey={`data.register.nameWithLink.MaannousuInfo`}
-              components={{ a: <a /> }}
-            />
-          </h6>
-
-          <p>
-            <Trans
-              i18nKey={`settings.maannousuInfo.info`}
-              components={{ a: <a /> }}
-            />
-          </p>
-
-          <p>
-            <Trans i18nKey={`settings.maannousuInfo.info2`} />
-          </p>
-
-          <Form.Group className="mb-3">
-            <Form.Switch
-              checked={placement === MaannousuInfoLayerIndex.Top}
-              onChange={() =>
-                onPlacementSwitchChange(
-                  placement === MaannousuInfoLayerIndex.Bottom
-                    ? MaannousuInfoLayerIndex.Top
-                    : MaannousuInfoLayerIndex.Bottom
-                )
-              }
-              disabled={!enabled || !webGLSupported}
-              label={t("settings.maannousuInfo.placementSwitch")}
-            />
-          </Form.Group>
-
-          <LayerTransparencyInput
-            opacity={opacity}
-            layerGroup={LayerGroup.MaannousuInfo}
-            disabled={!enabled || !webGLSupported}
+    <LayerPanel
+      layerGroup={LayerGroup.MaannousuInfo}
+      title={title}
+      enabled={enabled}
+      disabled={!webGLSupported}
+    >
+      {!webGLSupported && (
+        <Alert variant="danger">
+          <Trans i18nKey={`settings.maannousuInfo.webGLError`} />
+        </Alert>
+      )}
+      <Form>
+        <h6>
+          <Trans
+            i18nKey={`data.register.nameWithLink.MaannousuInfo`}
+            components={{ a: <a /> }}
           />
+        </h6>
 
-          <Form.Text>
-            <Trans
-              i18nKey="settings.maannousuInfo.licence"
-              components={{ a: <a /> }}
-            />
-          </Form.Text>
-        </Form>
-      </Accordion.Body>
-    </Accordion.Item>
+        <p>
+          <Trans
+            i18nKey={`settings.maannousuInfo.info`}
+            components={{ a: <a /> }}
+          />
+        </p>
+
+        <p>
+          <Trans i18nKey={`settings.maannousuInfo.info2`} />
+        </p>
+
+        <Form.Group className="mb-3">
+          <Form.Switch
+            checked={placement === MaannousuInfoLayerIndex.Top}
+            onChange={() =>
+              onPlacementSwitchChange(
+                placement === MaannousuInfoLayerIndex.Bottom
+                  ? MaannousuInfoLayerIndex.Top
+                  : MaannousuInfoLayerIndex.Bottom
+              )
+            }
+            disabled={!enabled || !webGLSupported}
+            label={t("settings.maannousuInfo.placementSwitch")}
+          />
+        </Form.Group>
+
+        <LayerTransparencyInput
+          opacity={opacity}
+          layerGroup={LayerGroup.MaannousuInfo}
+          disabled={!enabled || !webGLSupported}
+        />
+
+        <Form.Text>
+          <Trans
+            i18nKey="settings.maannousuInfo.licence"
+            components={{ a: <a /> }}
+          />
+        </Form.Text>
+      </Form>
+    </LayerPanel>
   )
 }

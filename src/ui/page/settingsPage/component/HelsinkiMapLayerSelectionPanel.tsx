@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from "react"
-import { Accordion, Form } from "react-bootstrap"
+import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { HelsinkiLayer, LayerGroup } from "../../../../common/layers.types"
@@ -13,6 +13,7 @@ import {
   MaalinnoitusKohdetyyppi,
   MaalinnoitusRajaustyyppi
 } from "../../../../common/maalinnoitusHelsinki.types"
+import { LayerPanel } from "./LayerPanel"
 
 const FeatureLabelsForLayer: React.FC<{ layer: HelsinkiLayer }> = ({
   layer
@@ -92,15 +93,6 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
     },
     [dispatch, selectedLayers]
   )
-  const onSwitchChange = useCallback(
-    (enabled: boolean) =>
-      dispatch({
-        type: ActionTypeEnum.ENABLE_LAYER_GROUP,
-        layerGroup: LayerGroup.Helsinki,
-        enabled
-      }),
-    [dispatch]
-  )
   const onToggleAllLayers = useCallback(
     (layers: HelsinkiLayer[]) =>
       dispatch({
@@ -137,48 +129,40 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
   const title = t(`settings.helsinki.title`)
 
   return (
-    <Accordion.Item eventKey={LayerGroup.Helsinki}>
-      <Accordion.Header as="div">
-        <Form.Check
-          type="switch"
-          id={title}
-          checked={enabled}
-          onClick={(event) => event.stopPropagation()}
-          onChange={() => onSwitchChange(!enabled)}
-        />
-        {title}
-      </Accordion.Header>
-      <Accordion.Body>
-        <Form>
-          <h6>
-            <ToggleAllCheckbox
-              allValues={Object.values(HelsinkiLayer)}
-              selectedValues={selectedLayers}
-              onSelectValues={onToggleAllLayers}
-              disabled={!enabled}
-            >
-              <Trans
-                i18nKey={`data.register.nameWithLink.maalinnoitus`}
-                components={{ a: <a /> }}
-              />
-            </ToggleAllCheckbox>
-          </h6>
-          <Form.Group className="mb-3">{checkboxes}</Form.Group>
-
-          <LayerTransparencyInput
-            opacity={opacity}
-            layerGroup={LayerGroup.Helsinki}
+    <LayerPanel
+      layerGroup={LayerGroup.Helsinki}
+      title={title}
+      enabled={enabled}
+    >
+      <Form>
+        <h6>
+          <ToggleAllCheckbox
+            allValues={Object.values(HelsinkiLayer)}
+            selectedValues={selectedLayers}
+            onSelectValues={onToggleAllLayers}
             disabled={!enabled}
-          />
-
-          <Form.Text>
+          >
             <Trans
-              i18nKey="settings.helsinki.licence"
+              i18nKey={`data.register.nameWithLink.maalinnoitus`}
               components={{ a: <a /> }}
             />
-          </Form.Text>
-        </Form>
-      </Accordion.Body>
-    </Accordion.Item>
+          </ToggleAllCheckbox>
+        </h6>
+        <Form.Group className="mb-3">{checkboxes}</Form.Group>
+
+        <LayerTransparencyInput
+          opacity={opacity}
+          layerGroup={LayerGroup.Helsinki}
+          disabled={!enabled}
+        />
+
+        <Form.Text>
+          <Trans
+            i18nKey="settings.helsinki.licence"
+            components={{ a: <a /> }}
+          />
+        </Form.Text>
+      </Form>
+    </LayerPanel>
   )
 }

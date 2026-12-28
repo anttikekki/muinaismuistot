@@ -1,5 +1,5 @@
 import React, { useCallback } from "react"
-import { Accordion, Form } from "react-bootstrap"
+import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { LayerGroup } from "../../../../common/layers.types"
@@ -11,6 +11,7 @@ import {
   ViabundusRoadCertainty,
   ViabundusRoadType
 } from "../../../../common/viabundus.types"
+import { LayerPanel } from "./LayerPanel"
 
 export const ViabundusMapLayerSelectionPanel: React.FC = () => {
   const { t } = useTranslation()
@@ -19,15 +20,6 @@ export const ViabundusMapLayerSelectionPanel: React.FC = () => {
     (settings) => settings.viabundus
   )
 
-  const onSwitchChange = useCallback(
-    (enabled: boolean) =>
-      dispatch({
-        type: ActionTypeEnum.ENABLE_LAYER_GROUP,
-        layerGroup: LayerGroup.Viabundus,
-        enabled
-      }),
-    [dispatch]
-  )
   const onYearChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const year = Number(e.target.value)
@@ -42,141 +34,133 @@ export const ViabundusMapLayerSelectionPanel: React.FC = () => {
   const title = t(`settings.viabundus.title`)
 
   return (
-    <Accordion.Item eventKey={LayerGroup.Viabundus}>
-      <Accordion.Header as="div">
-        <Form.Check
-          type="switch"
-          id={title}
-          checked={enabled}
-          onClick={(event) => event.stopPropagation()}
-          onChange={() => onSwitchChange(!enabled)}
+    <LayerPanel
+      layerGroup={LayerGroup.Viabundus}
+      title={title}
+      enabled={enabled}
+    >
+      <Form>
+        <h6>
+          <Trans
+            i18nKey={`data.register.nameWithLink.viabundus`}
+            components={{ a: <a /> }}
+          />
+        </h6>
+
+        <Form.Group className="mb-4">
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.place}
+              Is_Town={true}
+            />
+            <span>{t(`data.viabundus.place.town`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.place}
+              Is_Settlement={true}
+            />
+            <span>{t(`data.viabundus.place.settlement`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.place}
+              Is_Bridge={true}
+            />
+            <span>{t(`data.viabundus.place.bridge`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.place}
+              Is_Harbour={true}
+            />
+            <span>{t(`data.viabundus.place.harbour`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.place}
+              Is_Ferry={true}
+            />
+            <span>{t(`data.viabundus.place.ferry`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.place}
+              Is_Toll={true}
+            />
+            <span>{t(`data.viabundus.place.toll`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.road}
+              roadType={ViabundusRoadType.land}
+            />
+            <span>{t(`data.viabundus.road.land`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.road}
+              roadType={ViabundusRoadType.land}
+              certainty={ViabundusRoadCertainty.Uncertain}
+            />
+            <span>{t(`data.viabundus.road.landUncertain`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.road}
+              roadType={ViabundusRoadType.winter}
+            />
+            <span>{t(`data.viabundus.road.winter`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.road}
+              roadType={ViabundusRoadType.coast}
+            />
+            <span>{t(`data.viabundus.road.coast`)}</span>
+          </div>
+          <div className="ms-3">
+            <ViabundusFeatureIcon
+              type={ViabundusFeatureType.road}
+              roadType={ViabundusRoadType.coast}
+              certainty={ViabundusRoadCertainty.Uncertain}
+            />
+            <span>{t(`data.viabundus.road.coastUncertain`)}</span>
+          </div>
+
+          <div className="ms-3">
+            <ViabundusFeatureIcon type={ViabundusFeatureType.townOutline} />
+            <span>{t(`data.viabundus.townOutline`)}</span>
+          </div>
+        </Form.Group>
+
+        <h6>
+          <Trans
+            i18nKey={`settings.viabundus.year`}
+            values={{ selectedYear }}
+          />
+        </h6>
+        <Form.Range
+          min="1350"
+          max="1650"
+          disabled={!enabled}
+          onChange={onYearChange}
+          value={selectedYear}
         />
-        {title}
-      </Accordion.Header>
-      <Accordion.Body>
-        <Form>
-          <h6>
-            <Trans
-              i18nKey={`data.register.nameWithLink.viabundus`}
-              components={{ a: <a /> }}
-            />
-          </h6>
 
-          <Form.Group className="mb-4">
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.place}
-                Is_Town={true}
-              />
-              <span>{t(`data.viabundus.place.town`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.place}
-                Is_Settlement={true}
-              />
-              <span>{t(`data.viabundus.place.settlement`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.place}
-                Is_Bridge={true}
-              />
-              <span>{t(`data.viabundus.place.bridge`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.place}
-                Is_Harbour={true}
-              />
-              <span>{t(`data.viabundus.place.harbour`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.place}
-                Is_Ferry={true}
-              />
-              <span>{t(`data.viabundus.place.ferry`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.place}
-                Is_Toll={true}
-              />
-              <span>{t(`data.viabundus.place.toll`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.road}
-                roadType={ViabundusRoadType.land}
-              />
-              <span>{t(`data.viabundus.road.land`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.road}
-                roadType={ViabundusRoadType.land}
-                certainty={ViabundusRoadCertainty.Uncertain}
-              />
-              <span>{t(`data.viabundus.road.landUncertain`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.road}
-                roadType={ViabundusRoadType.winter}
-              />
-              <span>{t(`data.viabundus.road.winter`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.road}
-                roadType={ViabundusRoadType.coast}
-              />
-              <span>{t(`data.viabundus.road.coast`)}</span>
-            </div>
-            <div className="ms-3">
-              <ViabundusFeatureIcon
-                type={ViabundusFeatureType.road}
-                roadType={ViabundusRoadType.coast}
-                certainty={ViabundusRoadCertainty.Uncertain}
-              />
-              <span>{t(`data.viabundus.road.coastUncertain`)}</span>
-            </div>
+        <LayerTransparencyInput
+          opacity={opacity}
+          layerGroup={LayerGroup.Viabundus}
+          disabled={!enabled}
+        />
 
-            <div className="ms-3">
-              <ViabundusFeatureIcon type={ViabundusFeatureType.townOutline} />
-              <span>{t(`data.viabundus.townOutline`)}</span>
-            </div>
-          </Form.Group>
-
-          <h6>
-            <Trans
-              i18nKey={`settings.viabundus.year`}
-              values={{ selectedYear }}
-            />
-          </h6>
-          <Form.Range
-            min="1350"
-            max="1650"
-            disabled={!enabled}
-            onChange={onYearChange}
-            value={selectedYear}
+        <Form.Text>
+          <Trans
+            i18nKey="settings.viabundus.licence"
+            components={{ a: <a /> }}
           />
-
-          <LayerTransparencyInput
-            opacity={opacity}
-            layerGroup={LayerGroup.Viabundus}
-            disabled={!enabled}
-          />
-
-          <Form.Text>
-            <Trans
-              i18nKey="settings.viabundus.licence"
-              components={{ a: <a /> }}
-            />
-          </Form.Text>
-        </Form>
-      </Accordion.Body>
-    </Accordion.Item>
+        </Form.Text>
+      </Form>
+    </LayerPanel>
   )
 }
