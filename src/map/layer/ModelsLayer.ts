@@ -1,9 +1,7 @@
-import { FeatureCollection, Point } from "geojson"
 import Feature, { FeatureLike } from "ol/Feature"
-import GeoJSON from "ol/format/GeoJSON"
 import Geometry from "ol/geom/Geometry"
 import VectorLayer from "ol/layer/Vector"
-import VectorSource from "ol/source/Vector"
+import type VectorSource from "ol/source/Vector"
 import Circle from "ol/style/Circle"
 import Fill from "ol/style/Fill"
 import RegularShape from "ol/style/RegularShape"
@@ -21,33 +19,31 @@ import {
 import { MapFeature } from "../../common/mapFeature.types"
 import { getFeatureIdentity } from "../../common/util/featureParser"
 import { Settings } from "../../store/storeTypes"
+import { createGeoJSONLoader } from "./loadGeoJSON"
 
 export default class ModelsLayer {
   private readonly layer: VectorLayer<VectorSource<Feature<Geometry>>>
-  private source?: VectorSource<Feature<Geometry>>
   private readonly featuresForRegisterId = new Map<string, ModelFeature[]>()
 
   public constructor(settings: Settings) {
-    this.source = new VectorSource({
-      features: []
-    })
     this.layer = new VectorLayer({
-      source: this.source,
       visible: settings.models.enabled,
       style: this.styleForFeature
     })
 
-    // Do not wait
-    this.updateLayerSource(settings)
-  }
-
-  private fetchGeoJson = async (
-    settings: Settings
-  ): Promise<FeatureCollection<Point, ModelFeatureProperties>> => {
-    const response = await fetch(settings.models.url.geojson)
-    const data = await response.json()
-
-    return data as FeatureCollection<Point, ModelFeatureProperties>
+    const load = createGeoJSONLoader<ModelFeature>(
+      settings.models.url.geojson,
+      (source, features) => {
+        for (const feature of features) {
+          const id = String(feature.properties.registryItem.id)
+          const entries = this.featuresForRegisterId.get(id)
+          if (entries) entries.push(feature)
+          else this.featuresForRegisterId.set(id, [feature])
+        }
+        this.layer.setSource(source)
+      }
+    )
+    void load()
   }
 
   private styleForFeature = (feature: FeatureLike) => {
@@ -66,26 +62,6 @@ export default class ModelsLayer {
       default:
         return undefined
     }
-  }
-
-  private updateLayerSource = async (settings: Settings) => {
-    const geojsonObject = await this.fetchGeoJson(settings)
-
-    geojsonObject.features.forEach((f) => {
-      const id = f.properties.registryItem.id.toString()
-      const modelsForFeature = this.featuresForRegisterId.get(id)
-
-      if (modelsForFeature) {
-        modelsForFeature.push(f)
-      } else {
-        this.featuresForRegisterId.set(id, [f])
-      }
-    })
-
-    this.source = new VectorSource({
-      features: new GeoJSON().readFeatures(geojsonObject)
-    })
-    this.layer.setSource(this.source)
   }
 
   public updateLayerVisibility = (settings: Settings) => {

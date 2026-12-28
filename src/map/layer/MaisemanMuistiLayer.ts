@@ -1,24 +1,19 @@
-import { FeatureCollection, Point } from "geojson"
 import Feature from "ol/Feature"
-import GeoJSON from "ol/format/GeoJSON"
 import Geometry from "ol/geom/Geometry"
 import VectorLayer from "ol/layer/Vector"
-import VectorSource from "ol/source/Vector"
+import type VectorSource from "ol/source/Vector"
 import Fill from "ol/style/Fill"
 import RegularShape from "ol/style/RegularShape"
 import Stroke from "ol/style/Stroke"
 import Style from "ol/style/Style"
-import {
-  MaisemanMuistiFeature,
-  MaisemanMuistiFeatureProperties
-} from "../../common/maisemanMuisti.types"
+import { MaisemanMuistiFeature } from "../../common/maisemanMuisti.types"
 import { MapFeature } from "../../common/mapFeature.types"
 import { getFeatureRegisterID } from "../../common/util/featureParser"
 import { Settings } from "../../store/storeTypes"
+import { createGeoJSONLoader } from "./loadGeoJSON"
 
 export default class MaisemanMuistiLayer {
   private readonly layer: VectorLayer<VectorSource<Feature<Geometry>>>
-  private source?: VectorSource<Feature<Geometry>>
   private readonly style: Style
   private readonly featuresForRegisterId = new Map<
     string,
@@ -40,47 +35,24 @@ export default class MaisemanMuistiLayer {
       })
     })
 
-    this.source = new VectorSource({
-      features: []
-    })
-
     this.layer = new VectorLayer({
-      source: this.source,
       style: this.style,
       visible: settings.maisemanMuisti.enabled
     })
 
-    // Do not wait
-    this.updateLayerSource(settings)
-  }
-
-  private fetchGeoJson = async (
-    settings: Settings
-  ): Promise<FeatureCollection<Point, MaisemanMuistiFeatureProperties>> => {
-    const response = await fetch(settings.maisemanMuisti.url.geojson)
-    const data = await response.json()
-
-    return data as FeatureCollection<Point, MaisemanMuistiFeatureProperties>
-  }
-
-  private updateLayerSource = async (settings: Settings) => {
-    const geojsonObject = await this.fetchGeoJson(settings)
-
-    geojsonObject.features.forEach((f) => {
-      const id = f.properties.id.toString()
-      const modelsForFeature = this.featuresForRegisterId.get(id)
-
-      if (modelsForFeature) {
-        modelsForFeature.push(f)
-      } else {
-        this.featuresForRegisterId.set(id, [f])
+    const load = createGeoJSONLoader<MaisemanMuistiFeature>(
+      settings.maisemanMuisti.url.geojson,
+      (source, features) => {
+        for (const feature of features) {
+          const id = String(feature.properties.id)
+          const entries = this.featuresForRegisterId.get(id)
+          if (entries) entries.push(feature)
+          else this.featuresForRegisterId.set(id, [feature])
+        }
+        this.layer.setSource(source)
       }
-    })
-
-    this.source = new VectorSource({
-      features: new GeoJSON().readFeatures(geojsonObject)
-    })
-    this.layer.setSource(this.source)
+    )
+    void load()
   }
 
   public updateLayerVisibility = (settings: Settings) => {

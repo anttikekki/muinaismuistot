@@ -1,10 +1,9 @@
 import debounce from "debounce"
-import { FeatureCollection, Geometry as GeoJSONGeometry } from "geojson"
 import Feature, { FeatureLike } from "ol/Feature"
 import GeoJSON from "ol/format/GeoJSON"
 import Geometry from "ol/geom/Geometry"
 import VectorLayer from "ol/layer/Vector"
-import VectorSource from "ol/source/Vector"
+import type VectorSource from "ol/source/Vector"
 import Fill from "ol/style/Fill"
 import Icon from "ol/style/Icon"
 import Stroke from "ol/style/Stroke"
@@ -19,74 +18,34 @@ import {
   ViabundusRoadType
 } from "../../common/viabundus.types"
 import { Settings } from "../../store/storeTypes"
+import { createGeoJSONLoader } from "./loadGeoJSON"
 
 type ShowLoadingAnimationFn = (show: boolean) => void
 
 export default class ViabundusLayer {
   private readonly layer: VectorLayer<VectorSource<Feature<Geometry>>>
-  private readonly updateGeoJsonLoadingStatus: ShowLoadingAnimationFn
-  private source?: VectorSource<Feature<Geometry>>
+  private readonly ensureLoaded: () => Promise<void>
 
   public constructor(
     settings: Settings,
     updateGeoJsonLoadingStatus: ShowLoadingAnimationFn
   ) {
-    this.updateGeoJsonLoadingStatus = updateGeoJsonLoadingStatus
-
-    this.source = new VectorSource({
-      features: []
-    })
-
     this.layer = new VectorLayer({
-      source: this.source,
       style: styleFunction(settings.viabundus.selectedYear),
-      visible: false,
+      visible: settings.viabundus.enabled,
       opacity: settings.viabundus.opacity
     })
-    this.updateLayerVisibility(settings)
-  }
-
-  private updateLayerSource = async (settings: Settings) => {
-    this.updateGeoJsonLoadingStatus(true)
-    try {
-      const geojsonObject = await this.fetchGeoJson(settings)
-
-      this.source = new VectorSource({
-        features: new GeoJSON().readFeatures(geojsonObject)
-      })
-      this.layer.setSource(this.source)
-    } catch (error: unknown) {
-      console.error("Viabundus data loading failed", error)
-    } finally {
-      this.updateGeoJsonLoadingStatus(false)
-    }
-  }
-
-  private fetchGeoJson = async (
-    settings: Settings
-  ): Promise<
-    FeatureCollection<GeoJSONGeometry, ViabundusFeatureProperties>
-  > => {
-    const response = await fetch(settings.viabundus.url.geojson)
-    const data = await response.json()
-
-    return data as FeatureCollection<
-      GeoJSONGeometry,
-      ViabundusFeatureProperties
-    >
+    this.ensureLoaded = createGeoJSONLoader(
+      settings.viabundus.url.geojson,
+      (source) => this.layer.setSource(source),
+      updateGeoJsonLoadingStatus
+    )
+    if (settings.viabundus.enabled) void this.ensureLoaded()
   }
 
   public updateLayerVisibility = (settings: Settings) => {
-    const {
-      viabundus: { enabled }
-    } = settings
-
-    this.layer.setVisible(enabled)
-
-    if (enabled && this.source?.getFeatures().length === 0) {
-      // Do not await
-      this.updateLayerSource(settings)
-    }
+    this.layer.setVisible(settings.viabundus.enabled)
+    if (settings.viabundus.enabled) void this.ensureLoaded()
   }
 
   public opacityChanged = (settings: Settings) => {
@@ -110,7 +69,8 @@ export default class ViabundusLayer {
     const geoJsonParser = new GeoJSON()
     const searchTextLowerCase = searchText.toLowerCase()
     const result =
-      this.source
+      this.layer
+        .getSource()
         ?.getFeatures()
         .filter(
           (f) =>
