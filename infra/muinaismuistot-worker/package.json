@@ -16,11 +16,11 @@
     "check-updates": "npx npm-check-updates"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "1.11.3",
+    "@cloudflare/vitest-plugin": "1.13.2",
     "npm-check-updates": "23.1.1",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2",
-    "wrangler": "4.173.1"
+    "wrangler": "4.177.0"
   },
   "engines": {
     "node": "^22.19.0 || ^24.0.0 || >=26.0.0"
