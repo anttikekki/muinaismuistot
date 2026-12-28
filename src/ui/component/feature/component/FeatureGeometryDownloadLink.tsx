@@ -33,17 +33,14 @@ export const FeatureGeometryDownloadLink: React.FC<Props> = ({ feature }) => {
       features: [cleanAndConvertFeatureJSON(feature)]
     }
 
-    // Convert JSON to Blob
     const geoJSONString = JSON.stringify(geoJSON, null, 2)
     const blob = new Blob([geoJSONString], { type: "application/geo+json" })
 
-    // Create URL for blob
     const url = URL.createObjectURL(blob)
     setDownloadUrl(url)
 
-    // Cleanup: revoke URL when component unmounts
     return () => URL.revokeObjectURL(url)
-  }, [])
+  }, [feature])
 
   const fileName = `${getFeatureName(t, feature)}-${getFeatureRegisterID(feature)}.geojson`
 

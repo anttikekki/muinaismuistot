@@ -92,6 +92,35 @@ test("search and map click identify an archaeological point", async ({ page }) =
   }).toPass({ timeout: 30_000 })
 })
 
+test("GeoJSON export follows updated geometry for the same linked feature", async ({ page }) => {
+  const logicalLayerId = "rajapinta_suojellut:muinaisjaannos_piste"
+  const registryId = "123"
+  const feature = {
+    sourceLayer: "muinaisjaannokset_piste",
+    featureId: "42",
+    logicalLayerId,
+    geometry: { type: "Point", coordinates: [400000, 6700000] },
+    properties: { registryId, name: "Linna", municipality: "Turku", laji_key: "kiintea_muinaisjaannos" }
+  }
+  await page.route("**/api/museovirasto/features/by-register", route =>
+    route.fulfill({ json: { features: [feature], missing: [] } })
+  )
+  const hash = new URLSearchParams({
+    x: "400000", y: "6700000", linkedFeatureLayer: logicalLayerId,
+    linkedFeatureId: registryId, linkedFeatureName: "Linna", ahvenanmaaEnabled: "false"
+  })
+  await page.goto(`/#${hash}`)
+  await openLinkedFeatureDetails(page)
+  expect((await exportedFeature(page)).geometry).toEqual(feature.geometry)
+
+  // Keep the panel open and the React key unchanged while refreshing its data.
+  feature.geometry.coordinates = [400050, 6700000]
+  feature.properties.name = "Linnavuori"
+  await openLinkedFeatureDetails(page)
+  await expect(page.locator("a[download]").first()).toHaveAttribute("download", /Linnavuori/)
+  await expect.poll(async () => (await exportedFeature(page)).geometry).toEqual(feature.geometry)
+})
+
 test("Viabundus shows local and general sources and translates town and fair descriptions", async ({ page }) => {
   // The data is a static asset. Other searchable sources are not needed here.
   await page.goto("/#lang=fi&viabundusEnabled=true&museovirastoEnabled=false&ahvenanmaaEnabled=false")
