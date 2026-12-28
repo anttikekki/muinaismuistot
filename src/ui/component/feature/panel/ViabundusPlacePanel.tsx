@@ -217,7 +217,7 @@ const Fair: React.FC<{ feature: ViabundusPlaceFeature }> = ({ feature }) => {
                 <p>
                   {getDescription(
                     i18n.language,
-                    Fair_DescriptionFI,
+                    fair.descriptionFI,
                     fair.descriptionEN
                   )}
                 </p>
