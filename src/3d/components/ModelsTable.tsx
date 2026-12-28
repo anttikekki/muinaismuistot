@@ -6,7 +6,7 @@ import {
   getGeoJSONFeatureLocation,
   getLayerRegisterName
 } from "../../common/util/featureParser"
-import { createLocationHash } from "../../common/util/URLHashHelper"
+import { createLinkedFeatureUrl } from "../../common/util/URLHashHelper"
 
 type SortDirection = "asc" | "desc"
 
@@ -143,28 +143,33 @@ export const ModelsTable: React.FC<Props> = ({ models }) => {
         <tbody>
           {sortedModels.map((feature, i) => {
             const { properties } = feature
+            const { registryItem } = properties
+            const [x, y] = getGeoJSONFeatureLocation(feature)
             return (
               <tr key={properties.model.url}>
                 <td>{i + 1}</td>
                 <td>
-                  <a href={properties.registryItem.url} target="_blank">
-                    {properties.registryItem.name}
+                  <a href={registryItem.url} target="_blank">
+                    {registryItem.name}
                   </a>
                 </td>
                 <td>
                   [
                   <a
-                    href={`../${createLocationHash(
-                      getGeoJSONFeatureLocation(feature)
-                    )}`}
+                    href={`../${createLinkedFeatureUrl({
+                      coordinates: [x, y],
+                      layer: registryItem.type,
+                      id: String(registryItem.id),
+                      name: registryItem.name
+                    })}`}
                     target="_blank"
                   >
                     kartta
                   </a>
                   ]
                 </td>
-                <td>{properties.registryItem.municipality}</td>
-                <td>{getLayerRegisterName(t, properties.registryItem.type)}</td>
+                <td>{registryItem.municipality}</td>
+                <td>{getLayerRegisterName(t, registryItem.type)}</td>
                 <td>
                   <a href={properties.model.url} target="_blank">
                     {properties.model.name}

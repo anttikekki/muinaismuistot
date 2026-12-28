@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react"
 import { Table } from "react-bootstrap"
+import { MuseovirastoLayer } from "../../common/layers.types"
 import { MaisemanMuistiFeature } from "../../common/maisemanMuisti.types"
 import { getGeoJSONFeatureLocation } from "../../common/util/featureParser"
-import { createLocationHash } from "../../common/util/URLHashHelper"
+import { createLinkedFeatureUrl } from "../../common/util/URLHashHelper"
 
 type SortDirection = "asc" | "desc"
 
@@ -166,6 +167,7 @@ export const FeatureTable: React.FC<Props> = ({ features }) => {
               municipality,
               region
             } = feature.properties
+            const [x, y] = getGeoJSONFeatureLocation(feature)
             return (
               <tr key={id}>
                 <td>{number}</td>
@@ -181,9 +183,12 @@ export const FeatureTable: React.FC<Props> = ({ features }) => {
                 <td>
                   [
                   <a
-                    href={`../${createLocationHash(
-                      getGeoJSONFeatureLocation(feature)
-                    )}`}
+                    href={`../${createLinkedFeatureUrl({
+                      coordinates: [x, y],
+                      layer: MuseovirastoLayer.Muinaisjaannokset_piste,
+                      id: String(id),
+                      name: registerName
+                    })}`}
                     target="_blank"
                   >
                     kartta
