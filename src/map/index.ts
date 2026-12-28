@@ -28,6 +28,7 @@ import {
 import { isMaisemanMuistiFeature } from "../common/maisemanMuisti.types"
 import { MapFeature, isGeoJSONFeature } from "../common/mapFeature.types"
 import { isMuinaisjaannosPisteFeature } from "../common/museovirasto.types"
+import { standaloneModels } from "../common/util/standaloneModels"
 import { isViabundusFeature } from "../common/viabundus.types"
 import { StoreListener } from "../store"
 import { ActionTypeEnum, ActionTypes } from "../store/actionTypes"
@@ -509,7 +510,11 @@ export default class MuinaismuistotMap {
           type: ActionTypeEnum.MAP_FEATURE_IDENTIFICATION_COMPLETE,
           identifiedMapFeatures: {
             requestTimestamp,
-            features: [...features, ...maisemanMuistiFeatures],
+            features: [
+              ...features,
+              ...maisemanMuistiFeatures,
+              ...standaloneModels(modelsResult, features, maisemanMuistiFeatures)
+            ],
             models: modelsResult
           }
         })

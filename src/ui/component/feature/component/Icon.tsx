@@ -1,4 +1,5 @@
 import React from "react"
+import { isModelFeature } from "../../../../common/3dModels.types"
 import {
   isGeoJSONFeature,
   MapFeature
@@ -553,6 +554,15 @@ export const FeatureIcon: React.FC<FeatureIconParams> = ({
   feature,
   uniqueFeatureId
 }) => {
+  if (isModelFeature(feature)) {
+    return (
+      <LayerIcon
+        layer={feature.properties.registryItem.type}
+        uniqueId={uniqueFeatureId}
+        has3dModels
+      />
+    )
+  }
   const has3dModels = "models" in feature ? feature.models.length > 0 : false
 
   if (isGeoJSONFeature(feature)) {

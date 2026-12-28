@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { Accordion } from "react-bootstrap"
 import { useSelector } from "react-redux"
-import { ModelFeature } from "../../../common/3dModels.types"
+import { isModelFeature, ModelFeature } from "../../../common/3dModels.types"
 import { isAhvenanmaaFeature } from "../../../common/ahvenanmaa.types"
 import {
   AhvenanmaaLayer,
@@ -54,6 +54,7 @@ import {
 import { MaalinnoitusKohdePanel } from "./panel/MaalinnoitusKohdePanel"
 import { MaalinnoitusRajausPanel } from "./panel/MaalinnoitusRajausPanel"
 import { MaalinnoitusYksikkoPanel } from "./panel/MaalinnoitusYksikkoPanel"
+import { ModelPanel } from "./panel/ModelPanel"
 import { VarkPanel } from "./panel/VarkPanel"
 import { ViabundusPlacePanel } from "./panel/ViabundusPlacePanel"
 import { ViabundusRoadPanel } from "./panel/ViabundusRoadPanel"
@@ -68,7 +69,9 @@ interface FeatureWithMetaData {
 }
 
 const wrapFeatureWithMetadata = (feature: MapFeature): FeatureWithMetaData => {
-  const featureLayer = getFeatureLayer(feature)
+  const featureLayer = isModelFeature(feature)
+    ? feature.properties.registryItem.type
+    : getFeatureLayer(feature)
   const featureRegisterId = getFeatureRegisterID(feature)
   const featureUniqueLayerId = getFeatureUniqueLayerID(feature)
   const panelId = `${featureLayer}-${featureRegisterId}-${featureUniqueLayerId}`
@@ -126,7 +129,7 @@ export const FeatureList: React.FC<FeatureListProps> = ({
       const { panelId } = wrapFeatureWithMetadata(features[0])
       setOpenPanelId(panelId)
     }
-  }, [linkedFeatureWithMetadata])
+  }, [linkedFeatureWithMetadata, features])
 
   const getCommonProps = ({
     featureLayer,
@@ -155,6 +158,19 @@ export const FeatureList: React.FC<FeatureListProps> = ({
         
 
         if (isGeoJSONFeature(feature)) {
+          if (isModelFeature(feature)) {
+            return (
+              <ModelPanel
+                key={panelId}
+                feature={feature}
+                models={models.filter(({ properties }) =>
+                  properties.registryItem.type === params.featureLayer &&
+                  String(properties.registryItem.id) === params.featureRegisterId
+                )}
+                {...params}
+              />
+            )
+          }
           if (isMuinaisjäännörekisteriPisteFeature(feature)) {
             return <MuinaisjaannosPistePanel key={panelId} feature={feature} {...params} />
           }
@@ -208,8 +224,8 @@ export const FeatureList: React.FC<FeatureListProps> = ({
                         )
                         .filter(
                           (model) =>
-                            model.properties.registryItem.id ===
-                            feature.properties.id
+                            String(model.properties.registryItem.id) ===
+                            String(feature.properties.id)
                         )
                     : []
                 }

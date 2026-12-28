@@ -71,6 +71,7 @@ import { convertFeatureFromEsriJSONtoGeoJSON } from "./esriToGeoJSONConverter"
 
 export const getFeatureName = (t: TFunction, feature: MapFeature): string => {
   if (isGeoJSONFeature(feature)) {
+    if (isModelFeature(feature)) return feature.properties.registryItem.name
     if (isMaailmanperintoPisteFeature(feature)) {
       return trim(feature.properties.nimi)
     }
@@ -158,6 +159,7 @@ export const getFeatureTypeName = (
   feature: MapFeature
 ): string => {
   if (isGeoJSONFeature(feature)) {
+    if (isModelFeature(feature)) return t("details.3d.title")
     if (isMuinaisjaannosPisteFeature(feature)) {
       const tyypit = splitMuinaisjaannosTyyppi(feature)
       return [
@@ -322,6 +324,8 @@ export const getFeatureTypeName = (
  */
 export const getFeatureRegisterID = (feature: MapFeature): string => {
   if (isGeoJSONFeature(feature)) {
+    if (isModelFeature(feature))
+      return String(feature.properties.registryItem.id)
     if (isMuinaisjäännörekisteriFeature(feature)) {
       return String(feature.properties.mjtunnus)
     }
@@ -378,6 +382,10 @@ export const getFeatureRegisterID = (feature: MapFeature): string => {
 
 export const getFeatureUniqueLayerID = (feature: MapFeature): string => {
   if (isGeoJSONFeature(feature)) {
+    if (isModelFeature(feature)) {
+      const { url } = feature.properties.model
+      return url.slice(url.lastIndexOf("/") + 1)
+    }
     if (
       isMuinaisjäännörekisteriFeature(feature) ||
       isRKYAlueFeature(feature) ||
@@ -724,6 +732,8 @@ export const getFeatureMunicipality = (
   feature: MapFeature
 ): string | undefined => {
   if (isGeoJSONFeature(feature)) {
+    if (isModelFeature(feature))
+      return feature.properties.registryItem.municipality
     if (isMuinaisjäännörekisteriFeature(feature)) {
       return feature.properties.kunta
     }

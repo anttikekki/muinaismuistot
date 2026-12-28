@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { isModelFeature } from "../../../../common/3dModels.types"
 import { isMaisemanMuistiFeature } from "../../../../common/maisemanMuisti.types"
 import {
   isEsriJSONFeature,
@@ -69,7 +70,7 @@ const cleanAndConvertFeatureJSON = (feature: MapFeature) => {
   if (isEsriJSONFeature(feature)) {
     return convertFeatureFromEsriJSONtoGeoJSON(feature)
   }
-  if (isMaisemanMuistiFeature(feature)) {
+  if (isMaisemanMuistiFeature(feature) || isModelFeature(feature)) {
     return feature
   }
   if (isViabundusFeature(feature)) {

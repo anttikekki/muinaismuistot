@@ -110,3 +110,19 @@ test("Viabundus fairs show their own Finnish descriptions", async ({ page }) => 
   await expect(fair("Rauma winter fair:")).toContainText("Rauman kynttilänpäivän markkinat mainitaan 1585 ja 1598")
   await expect(fair("Rauma summer fair:")).toContainText("Rauman vuotuiseksi markkinapäiväksi kesällä vahvistettiin 1607 juhannus")
 })
+
+test("3D models open together without registry layers", async ({ page }) => {
+  await page.route("https://sketchfab.com/**", route => route.fulfill({ body: "" }))
+  const models = page.waitForResponse("**/3d/3d.json")
+  await page.goto(
+    "#center=240975%2C6820677&zoom=14&modelsEnabled=1&museovirastoEnabled=0&ahvenanmaaEnabled=0&maisemanMuistiEnabled=0&viabundusEnabled=0&helsinkiEnabled=0"
+  )
+  await models
+  const panel = page.locator(".accordion-item").filter({ hasText: "Kotasaarensuo" })
+  await expect(async () => {
+    await clickMapCenter(page)
+    await expect(panel).toBeVisible({ timeout: 2_000 })
+  }).toPass({ timeout: 15_000 })
+  await expect(panel.locator('iframe[src^="https://sketchfab.com/models/"][src$="/embed"]')).toHaveCount(3)
+  await expect(panel.locator('a[href*="linkedFeatureId=1000031723"]')).toBeVisible()
+})
