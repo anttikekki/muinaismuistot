@@ -22,14 +22,14 @@ const records = parse(csvText, {
 const features = []
 
 for (const row of records) {
-  if (!row.wkt) continue
+  if (!row.geometry) continue
   const nodeId = parseInt(row.nodesid, 10)
 
   if (!validNodeIds.has(nodeId)) {
     continue // skip if not in nodes
   }
 
-  const geometry = wellknown(row.wkt) // convert WKT → GeoJSON geometry
+  const geometry = wellknown(row.geometry) // convert WKT → GeoJSON geometry
   if (!geometry) continue
 
   const properties = {

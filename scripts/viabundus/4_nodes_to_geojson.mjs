@@ -1,6 +1,6 @@
 import { parse } from "csv-parse/sync"
 import fs from "fs"
-import he from "he"
+import * as he from "he"
 import path from "path"
 
 const INPUT_CSV = path.join("source-data", "viabundus_csv", "nodes.csv")

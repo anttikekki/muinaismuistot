@@ -1,5 +1,5 @@
 import { parse } from "csv-parse/sync"
-import he from "he"
+import * as he from "he"
 import fs from "node:fs"
 import path from "node:path"
 import { stripHtml } from "string-strip-html"

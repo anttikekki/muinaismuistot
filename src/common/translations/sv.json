@@ -80,7 +80,7 @@
       "ahvenanmaa": "I realtid",
       "gtk": "I realtid",
       "helsinki": "I realtid",
-      "viabundus": "Manuellt. Den nuvarande versionen av datamängden är version 2, publicerad 25.4.2025",
+      "viabundus": "Manuellt. Den nuvarande versionen av datamängden är version 2.1, publicerad 1.12.2026",
       "Maannousu.info": "I realtid"
     },
     "symbols": "Teckenförklaring",
@@ -113,7 +113,7 @@
       "maisemanmuisti": "Platsdata från boken Maiseman muisti - Valtakunnallisesti merkittävät muinaisjäännökset hämtas från <a href='./maisemanmuisti/' target='_blank'>en databas</a> som sammanställer samtliga 205 objekt i boken. Upphovsrätten till boken tillhör Museiverket, som har godkänt att informationen används.",
       "3DModels": "3D-modeller hämtas från öppen <a href='./3d/' target='_blank'>databas</a>, som sammanställer modeller från privata och offentliga aktörer (museer, Museiverket, Ålands landskapsregering). Licensuppgifter över modellerna har sammanställts enligt respektive modell i databasen.",
       "sourceCode": "Denna webbplats använder <a href='https://github.com/anttikekki/muinaismuistot' target='_blank'>öppen källkod</a> av licensen <a href='https://github.com/anttikekki/muinaismuistot/blob/master/LICENSE' target='_blank'>MIT</a>.",
-      "viabundus": "Materialet från Viabundus-projektet om det medeltida vägnätet och bosättningen har hämtats från <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=eng' target='_blank'>projektets webbplats</a>, har bearbetats och är version 2 av materialet. Det ursprungliga och det bearbetade geodata-materialet är publicerat under licensen <a href='https://creativecommons.org/licenses/by-sa/4.0/deed.sv' target='_blank'>CC BY-SA 4.0</a>. Det bearbetade materialet kan laddas ner i GeoJSON-format från <a href='./viabundus/Viabundus-finland.geojson' target='_blank'>muinaismuistot.info/viabundus/Viabundus-finland.geojson</a>."
+      "viabundus": "Materialet från Viabundus-projektet om det medeltida vägnätet och bosättningen har hämtats från <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=eng' target='_blank'>projektets webbplats</a>, har bearbetats och är version 2.1 av materialet. Det ursprungliga och det bearbetade geodata-materialet är publicerat under licensen <a href='https://creativecommons.org/licenses/by-sa/4.0/deed.sv' target='_blank'>CC BY-SA 4.0</a>. Det bearbetade materialet kan laddas ner i GeoJSON-format från <a href='./viabundus/Viabundus-finland.geojson' target='_blank'>muinaismuistot.info/viabundus/Viabundus-finland.geojson</a>."
     },
     "versionHistory": {
       "title": "Versionshistorik",

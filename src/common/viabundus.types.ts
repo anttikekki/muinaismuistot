@@ -37,7 +37,6 @@ export interface ViabundusPlaceFeatureProperties {
   name: string
   Node_Literature: string[] | undefined
   population: ViabunduPopulation[] | undefined
-  Gregorian_Calendar: string | undefined
 
   Is_Settlement: true | undefined
   Settlement_From: number | undefined

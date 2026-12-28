@@ -18,14 +18,14 @@ fi
 rm -f "$TEMP_FILE" "$OUTPUT_FILE"
 
 echo "Reprojecting $INPUT_FILE to EPSG:3067..."
-ogr2ogr \
+./ogr2ogr.sh \
   -f GeoJSON \
   -t_srs EPSG:3067 \
   "$TEMP_FILE" \
   "$INPUT_FILE"
 
 echo "Clipping to Finland bounding box..."
-ogr2ogr \
+./ogr2ogr.sh \
   -f GeoJSON \
   -spat $BBOX \
   "$OUTPUT_FILE" \

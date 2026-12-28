@@ -2,11 +2,11 @@
 set -euo pipefail
 
 # URLs and filenames
-URL="https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/data/Viabundus-2-edges.geojson"
+URL="https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/data/Viabundus-2.1-edges.geojson"
 SRC_DIR="source-data"
 RES_DIR="results"
 
-INPUT_FILE="$SRC_DIR/Viabundus-2-edges.geojson"
+INPUT_FILE="$SRC_DIR/Viabundus-2.1-edges.geojson"
 FILTERED_FILE="temp_filtered.geojson"
 REPROJECTED_FILE="temp_reprojected.geojson"
 OUTPUT_FILE="$RES_DIR/1_Viabundus-edges.geojson"
@@ -24,7 +24,7 @@ fi
 
 # Step 2: Filter features by section == 'FIN'
 echo "Filtering features where section == 'FIN'..."
-ogr2ogr \
+./ogr2ogr.sh \
   -f GeoJSON \
   -where "section = 'FIN'" \
   "$FILTERED_FILE" \
@@ -32,19 +32,19 @@ ogr2ogr \
 
 # Step 3: Reproject to EPSG:3067
 echo "Reprojecting to EPSG:3067..."
-ogr2ogr \
+./ogr2ogr.sh \
   -f GeoJSON \
   -t_srs EPSG:3067 \
   "$REPROJECTED_FILE" \
   "$FILTERED_FILE"
 
 # Step 4: Drop selected properties (requires jq) and compact JSON
-echo "Dropping properties: length, fromnode, tonode, slopemultiplier, section..."
+echo "Dropping properties: length, fromnode, tonode, slopemultiplierfw, slopemultiplierbw, section..."
 if ! command -v jq >/dev/null 2>&1; then
   echo "Error: 'jq' is required to drop fields but was not found. Please install jq and re-run." >&2
   exit 1
 fi
-jq -c '.features[].properties |= del(.length, .fromnode, .tonode, .slopemultiplier, .section)' \
+jq -c '.features[].properties |= del(.length, .fromnode, .tonode, .slopemultiplierfw, .slopemultiplierbw, .section)' \
   "$REPROJECTED_FILE" > "$OUTPUT_FILE"
 
 # Step 5: Clean up temp files

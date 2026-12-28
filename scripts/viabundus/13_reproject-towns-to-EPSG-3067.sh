@@ -12,7 +12,7 @@ if [ ! -f "$INPUT_FILE" ]; then
 fi
 
 echo "Reprojecting $INPUT_FILE to EPSG:3067..."
-ogr2ogr \
+./ogr2ogr.sh \
   -f GeoJSON \
   -t_srs EPSG:3067 \
   "$OUTPUT_FILE" \
