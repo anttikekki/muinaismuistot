@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react"
+import React, { useCallback, useRef, useState } from "react"
 import { Alert, Button, Col, Form, InputGroup, Row } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../store/hooks"
@@ -50,14 +50,6 @@ export const SearchPage: React.FC = () => {
   const [showSearchTextError, setShowSearchTextError] = useState(false)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const searchResult = useAppSelector((settings) => settings.search)
-  const visiblePage = useAppSelector((settings) => settings.visiblePage)
-
-  useEffect(() => {
-    if (visiblePage === PageId.Search) {
-      setTimeout(() => inputRef.current?.focus(), 500)
-    }
-  }, [visiblePage])
-
   const onSearchClick = useCallback(
     (event: React.FormEvent<HTMLFormElement>) => {
       event.stopPropagation()
@@ -77,7 +69,11 @@ export const SearchPage: React.FC = () => {
   )
 
   return (
-    <Page title={t(`search.title`)} pageId={PageId.Search}>
+    <Page
+      title={t(`search.title`)}
+      pageId={PageId.Search}
+      onEntered={() => inputRef.current?.focus()}
+    >
       <Row>
         <Col>
           <Form onSubmit={onSearchClick}>

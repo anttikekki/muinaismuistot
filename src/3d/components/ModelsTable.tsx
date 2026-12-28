@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react"
+import React from "react"
+import { useTableSort } from "../../common/useTableSort"
 import { Table } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { ModelFeature } from "../../common/3dModels.types"
@@ -8,40 +9,18 @@ import {
 } from "../../common/util/featureParser"
 import { createLinkedFeatureUrl } from "../../common/util/URLHashHelper"
 
-type SortDirection = "asc" | "desc"
-
 interface Props {
   models: ModelFeature[]
 }
 
 export const ModelsTable: React.FC<Props> = ({ models }) => {
   const { t } = useTranslation()
-  const [sortedModels, setSortedModels] = useState<ModelFeature[]>([])
-  const [sortColumn, setSortColumn] = useState<string>("Lisätty")
-  const [sortDirection, setSortDirection] = useState<SortDirection>("desc")
-
-  useEffect(() => setSortedModels(models), [models])
-
-  const onSortClick = (
-    event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
-    newSortColumn: string,
-    compareFn: (a: ModelFeature, b: ModelFeature) => number
-  ) => {
-    event.preventDefault()
-
-    let newSortDirection = sortDirection
-    if (newSortColumn === sortColumn) {
-      newSortDirection = sortDirection === "asc" ? "desc" : "asc"
-    } else {
-      setSortColumn(newSortColumn)
-      newSortDirection = "asc"
-    }
-    setSortDirection(newSortDirection)
-
-    let sortResult = [...sortedModels].sort(compareFn)
-    sortResult = newSortDirection === "desc" ? sortResult.reverse() : sortResult
-    setSortedModels(sortResult)
-  }
+  const {
+    sortedRows: sortedModels,
+    sortColumn,
+    sortDirection,
+    onSortClick
+  } = useTableSort(models, "Lisätty")
 
   const ColumnHeader: React.FC<{
     name: string

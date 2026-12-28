@@ -1,14 +1,8 @@
-import React, { useEffect, useRef, useState } from "react"
+import React, { useEffect, useState } from "react"
 import { Spinner } from "react-bootstrap"
 import { useAppSelector } from "../../store/hooks"
 
 export const LoadingAnimation: React.FC = () => {
-  const [loadingAnimationTimeoutID, setLoadingAnimationTimeoutID] = useState<
-    number | undefined
-  >()
-  const loadingAnimationTimeoutIDRef = useRef(loadingAnimationTimeoutID)
-  loadingAnimationTimeoutIDRef.current = loadingAnimationTimeoutID
-
   const [renderLoadingAnimation, setRenderLoadingAnimation] =
     useState<boolean>(false)
   const showLoadingAnimation = useAppSelector(
@@ -19,25 +13,16 @@ export const LoadingAnimation: React.FC = () => {
   )
 
   useEffect(() => {
-    if (showLoadingAnimation) {
-      const id = window.setTimeout(() => {
-        if (loadingAnimationTimeoutIDRef.current) {
-          // Pending loading animation is still valid, render spinner
-          setRenderLoadingAnimation(true)
-        }
-      }, 300)
-      setLoadingAnimationTimeoutID(id)
-    } else {
-      // Cancel pending loading animation and hide spinner
-      window.clearTimeout(loadingAnimationTimeoutIDRef.current)
-      setLoadingAnimationTimeoutID(undefined)
+    if (!showLoadingAnimation) {
       setRenderLoadingAnimation(false)
+      return
     }
+
+    const timer = window.setTimeout(() => setRenderLoadingAnimation(true), 300)
+    return () => window.clearTimeout(timer)
   }, [showLoadingAnimation])
 
-  if (!renderLoadingAnimation) {
-    return <></>
-  }
+  if (!renderLoadingAnimation) return null
 
   return (
     <Spinner

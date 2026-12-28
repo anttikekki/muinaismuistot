@@ -29,7 +29,9 @@ i18n.use(initReactI18next).init({
 
 export const Content: React.FC = () => {
   const [models, setModels] = useState<ModelFeature[]>([])
-  const [latestUpdateDate, setLatestUpdateDate] = useState<Date>()
+  const latestUpdateDate = models.length
+    ? getGeoJSONDataLatestUpdateDate(models)
+    : undefined
 
   useEffect(() => {
     fetch("3d.json")
@@ -39,10 +41,6 @@ export const Content: React.FC = () => {
       )
       .then((data) => setModels(data.features))
   }, [])
-
-  useEffect(() => {
-    setLatestUpdateDate(getGeoJSONDataLatestUpdateDate(models))
-  }, [models])
 
   return (
     <>

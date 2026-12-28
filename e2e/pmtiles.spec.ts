@@ -148,6 +148,7 @@ test("search validates short input and updates translations when language change
   await page.goto("/#lang=fi&museovirastoEnabled=false&ahvenanmaaEnabled=false")
   const search = page.locator("#map-button-search button")
   await search.click()
+  await expect(page.getByRole("textbox")).toBeFocused()
   await page.getByRole("textbox").fill(" ab ")
   await page.getByRole("button", { name: "Hae", exact: true }).click()
   await expect(page.getByRole("alert")).toContainText("vähintään kolme merkkiä")
@@ -156,8 +157,31 @@ test("search validates short input and updates translations when language change
   await page.getByText("på svenska (SV)", { exact: true }).click()
   await expect(page.getByRole("heading", { name: "Sök objekt" })).toBeVisible()
   await expect(page).toHaveURL(/[&#]lang=sv(?:&|$)/)
-  await page.keyboard.press("Escape")
+  await page.getByRole("textbox").press("Escape")
   await expect(page.getByRole("textbox")).toBeHidden()
   await search.click()
   await expect(page.getByRole("button", { name: "Sök", exact: true })).toBeVisible()
 })
+
+for (const path of ["/3d/", "/maisemanmuisti/"]) {
+  test(`${path} sorts municipalities in both directions`, async ({ page }) => {
+    await page.goto(path)
+    const header = page.locator('th a[href="#Kunta"]')
+    const table = page.locator("table").filter({ has: header })
+    const column = await header.evaluate(link => {
+      const cell = link.closest("th")
+      if (!cell) throw new Error("Missing municipality column")
+      return cell.cellIndex + 1
+    })
+    const cells = table.locator(`tbody td:nth-child(${column})`)
+    await expect(cells.first()).toBeVisible()
+    const sorted = await cells.evaluateAll(items =>
+      items.map(item => item.textContent ?? "").sort((a, b) => a.localeCompare(b))
+    )
+    expect(sorted[0]).not.toBe(sorted.at(-1))
+    await header.click()
+    await expect(cells).toHaveText(sorted)
+    await header.click()
+    await expect(cells).toHaveText(sorted.reverse())
+  })
+}

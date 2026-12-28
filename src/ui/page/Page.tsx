@@ -1,4 +1,4 @@
-import React, { ReactNode, useCallback, useEffect, useState } from "react"
+import React, { ReactNode, useCallback } from "react"
 import { Container, Offcanvas } from "react-bootstrap"
 import { useAppDispatch, useAppSelector } from "../../store/hooks"
 import { ActionTypeEnum } from "../../store/actionTypes"
@@ -8,17 +8,20 @@ import { PageHeader } from "./PageHeader"
 interface Props {
   title: string
   pageId: PageId
+  onEntered?: () => void
   children: ReactNode
 }
 
-export const Page: React.FC<Props> = ({ title, pageId, children }) => {
+export const Page: React.FC<Props> = ({
+  title,
+  pageId,
+  onEntered,
+  children
+}) => {
   const dispatch = useAppDispatch()
-  const visiblePage = useAppSelector((settings) => settings.visiblePage)
-  const [isPageVisible, setPageVisibility] = useState<boolean>(false)
-
-  useEffect(() => {
-    setPageVisibility(visiblePage === pageId)
-  }, [visiblePage, isPageVisible])
+  const isPageVisible = useAppSelector(
+    (settings) => settings.visiblePage === pageId
+  )
 
   const onHidePage = useCallback(() => {
     dispatch({
@@ -31,6 +34,7 @@ export const Page: React.FC<Props> = ({ title, pageId, children }) => {
     <Offcanvas
       placement="end"
       show={isPageVisible}
+      onEntered={onEntered}
       onHide={onHidePage}
       scroll={true}
       backdrop={false}

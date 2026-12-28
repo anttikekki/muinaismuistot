@@ -1,15 +1,14 @@
-import React, { useEffect, useState } from "react"
+import React from "react"
+import { useTableSort, type SortDirection } from "../../common/useTableSort"
 import { Table } from "react-bootstrap"
 import { MuseovirastoLayer } from "../../common/layers.types"
 import { MaisemanMuistiFeature } from "../../common/maisemanMuisti.types"
 import { getGeoJSONFeatureLocation } from "../../common/util/featureParser"
 import { createLinkedFeatureUrl } from "../../common/util/URLHashHelper"
 
-type SortDirection = "asc" | "desc"
-
 const ColumnHeader: React.FC<{
   name: string
-  sortColumn: string
+  sortColumn?: string
   sortDirection: SortDirection
   onClick: (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void
 }> = ({ name, sortColumn, sortDirection, onClick }) => {
@@ -33,34 +32,12 @@ interface Props {
 }
 
 export const FeatureTable: React.FC<Props> = ({ features }) => {
-  const [sortedFeatures, setSortedFeatures] = useState<MaisemanMuistiFeature[]>(
-    []
-  )
-  const [sortColumn, setSortColumn] = useState<string>("Lisätty")
-  const [sortDirection, setSortDirection] = useState<SortDirection>("desc")
-
-  useEffect(() => setSortedFeatures(features), [features])
-
-  const onSortClick = (
-    event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
-    newSortColumn: string,
-    compareFn: (a: MaisemanMuistiFeature, b: MaisemanMuistiFeature) => number
-  ) => {
-    event.preventDefault()
-
-    let newSortDirection = sortDirection
-    if (newSortColumn === sortColumn) {
-      newSortDirection = sortDirection === "asc" ? "desc" : "asc"
-    } else {
-      setSortColumn(newSortColumn)
-      newSortDirection = "asc"
-    }
-    setSortDirection(newSortDirection)
-
-    let sortResult = [...sortedFeatures].sort(compareFn)
-    sortResult = newSortDirection === "desc" ? sortResult.reverse() : sortResult
-    setSortedFeatures(sortResult)
-  }
+  const {
+    sortedRows: sortedFeatures,
+    sortColumn,
+    sortDirection,
+    onSortClick
+  } = useTableSort(features)
 
   const StringColumnHeader: React.FC<{
     name: string
