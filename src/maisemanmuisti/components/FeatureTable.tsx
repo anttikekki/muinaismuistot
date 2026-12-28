@@ -1,69 +1,18 @@
 import React from "react"
-import { useTableSort, type SortDirection } from "../../common/useTableSort"
+import { SortableColumnHeader } from "../../common/SortableColumnHeader"
+import { useTableSort } from "../../common/useTableSort"
 import { Table } from "react-bootstrap"
 import { MuseovirastoLayer } from "../../common/layers.types"
 import { MaisemanMuistiFeature } from "../../common/maisemanMuisti.types"
 import { getGeoJSONFeatureLocation } from "../../common/util/featureParser"
 import { createLinkedFeatureUrl } from "../../common/util/URLHashHelper"
 
-const ColumnHeader: React.FC<{
-  name: string
-  sortColumn?: string
-  sortDirection: SortDirection
-  onClick: (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void
-}> = ({ name, sortColumn, sortDirection, onClick }) => {
-  return (
-    <th>
-      <a href={`#${name}`} onClick={onClick} style={{ whiteSpace: "nowrap" }}>
-        <span>{name} </span>
-        {name === sortColumn &&
-          (sortDirection === "desc" ? (
-            <i className="bi bi-caret-down-fill"></i>
-          ) : (
-            <i className="bi bi-caret-up-fill"></i>
-          ))}
-      </a>
-    </th>
-  )
-}
-
 interface Props {
   features: MaisemanMuistiFeature[]
 }
 
 export const FeatureTable: React.FC<Props> = ({ features }) => {
-  const {
-    sortedRows: sortedFeatures,
-    sortColumn,
-    sortDirection,
-    onSortClick
-  } = useTableSort(features)
-
-  const StringColumnHeader: React.FC<{
-    name: string
-    valueFn: (v: MaisemanMuistiFeature) => string
-  }> = ({ name, valueFn }) => (
-    <ColumnHeader
-      name={name}
-      sortColumn={sortColumn}
-      sortDirection={sortDirection}
-      onClick={(e) =>
-        onSortClick(e, name, (a, b) => valueFn(a).localeCompare(valueFn(b)))
-      }
-    />
-  )
-
-  const NumberColumnHeader: React.FC<{
-    name: string
-    valueFn: (v: MaisemanMuistiFeature) => number
-  }> = ({ name, valueFn }) => (
-    <ColumnHeader
-      name={name}
-      sortColumn={sortColumn}
-      sortDirection={sortDirection}
-      onClick={(e) => onSortClick(e, name, (a, b) => valueFn(a) - valueFn(b))}
-    />
-  )
+  const { sortedRows: sortedFeatures, ...sort } = useTableSort(features)
 
   return (
     <>
@@ -106,28 +55,34 @@ export const FeatureTable: React.FC<Props> = ({ features }) => {
       <Table striped bordered hover>
         <thead>
           <tr>
-            <NumberColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Numero kirjassa"
               valueFn={(v) => v.properties.number}
             />
-            <StringColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Nimi"
               valueFn={(v) => v.properties.name}
             />
-            <StringColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Nimi rekisterissä"
               valueFn={(v) => v.properties.registerName}
             />
             <th></th>
-            <StringColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Tyyppi"
               valueFn={(v) => v.properties.type}
             />
-            <StringColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Kunta"
               valueFn={(v) => v.properties.municipality}
             />
-            <StringColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Maakunta"
               valueFn={(v) => v.properties.region}
             />

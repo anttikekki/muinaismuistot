@@ -1,4 +1,5 @@
 import React from "react"
+import { SortableColumnHeader } from "../../common/SortableColumnHeader"
 import { useTableSort } from "../../common/useTableSort"
 import { Table } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
@@ -15,37 +16,7 @@ interface Props {
 
 export const ModelsTable: React.FC<Props> = ({ models }) => {
   const { t } = useTranslation()
-  const {
-    sortedRows: sortedModels,
-    sortColumn,
-    sortDirection,
-    onSortClick
-  } = useTableSort(models, "Lisätty")
-
-  const ColumnHeader: React.FC<{
-    name: string
-    valueFn: (v: ModelFeature) => string
-  }> = ({ name, valueFn }) => {
-    return (
-      <th>
-        <a
-          href={`#${name}`}
-          onClick={(e) =>
-            onSortClick(e, name, (a, b) => valueFn(a).localeCompare(valueFn(b)))
-          }
-          style={{ whiteSpace: "nowrap" }}
-        >
-          <span>{name} </span>
-          {name === sortColumn &&
-            (sortDirection === "desc" ? (
-              <i className="bi bi-caret-down-fill"></i>
-            ) : (
-              <i className="bi bi-caret-up-fill"></i>
-            ))}
-        </a>
-      </th>
-    )
-  }
+  const { sortedRows: sortedModels, ...sort } = useTableSort(models, "Lisätty")
 
   return (
     <>
@@ -88,32 +59,39 @@ export const ModelsTable: React.FC<Props> = ({ models }) => {
         <thead>
           <tr>
             <th>#</th>
-            <ColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Kohde"
               valueFn={(v) => v.properties.registryItem.name}
             />
             <th></th>
-            <ColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Kunta"
               valueFn={(v) => v.properties.registryItem.municipality}
             />
-            <ColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Rekisteri"
               valueFn={(v) => v.properties.registryItem.type}
             />
-            <ColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Mallin nimi"
               valueFn={(v) => v.properties.model.name}
             />
-            <ColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Lisätty"
               valueFn={(v) => v.properties.createdDate}
             />
-            <ColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Tekijä/Jukaisija"
               valueFn={(v) => v.properties.author}
             />
-            <ColumnHeader
+            <SortableColumnHeader
+              {...sort}
               name="Lisenssi"
               valueFn={(v) => v.properties.licence}
             />

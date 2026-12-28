@@ -166,7 +166,7 @@ test("search validates short input and updates translations when language change
 for (const path of ["/3d/", "/maisemanmuisti/"]) {
   test(`${path} sorts municipalities in both directions`, async ({ page }) => {
     await page.goto(path)
-    const header = page.locator('th a[href="#Kunta"]')
+    const header = page.getByRole("button", { name: "Kunta", exact: true })
     const table = page.locator("table").filter({ has: header })
     const column = await header.evaluate(link => {
       const cell = link.closest("th")
@@ -181,10 +181,25 @@ for (const path of ["/3d/", "/maisemanmuisti/"]) {
     expect(sorted[0]).not.toBe(sorted.at(-1))
     await header.click()
     await expect(cells).toHaveText(sorted)
+    await expect(table.locator("th[aria-sort]")).toHaveAttribute("aria-sort", "ascending")
+    await expect(header).toBeFocused()
     await header.click()
     await expect(cells).toHaveText(sorted.reverse())
+    await expect(table.locator("th[aria-sort]")).toHaveAttribute("aria-sort", "descending")
   })
 }
+
+test("Maiseman muisti sorts book numbers numerically", async ({ page }) => {
+  await page.goto("/maisemanmuisti/")
+  const header = page.getByRole("button", { name: "Numero kirjassa" })
+  const cells = page.locator("table").filter({ has: header }).locator("tbody td:first-child")
+  await expect(cells.first()).toBeVisible()
+  const sorted = (await cells.allTextContents()).sort((a, b) => Number(a) - Number(b))
+  await header.press("Enter")
+  await expect(cells).toHaveText(sorted)
+  await header.press("Space")
+  await expect(cells).toHaveText(sorted.reverse())
+})
 
 test("a new search cancels the previous request and keeps the latest results", async ({ page }) => {
   await page.goto("/#lang=fi&ahvenanmaaEnabled=false&viabundusEnabled=false")

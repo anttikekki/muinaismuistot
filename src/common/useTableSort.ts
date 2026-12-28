@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from "react"
+import { useMemo, useState } from "react"
 
 export type SortDirection = "asc" | "desc"
 
@@ -19,15 +19,10 @@ export function useTableSort<T>(rows: T[], initialColumn?: string) {
     return sort.direction === "desc" ? sorted.reverse() : sorted
   }, [rows, sort])
 
-  function onSortClick(
-    event: MouseEvent<HTMLAnchorElement>,
-    column: string,
-    compare: Sort<T>["compare"]
-  ) {
-    event.preventDefault()
+  function onSort(column: string, compare: Sort<T>["compare"]) {
     const descending = column === sortColumn && sortDirection === "asc"
     setSort({ column, compare, direction: descending ? "desc" : "asc" })
   }
 
-  return { sortedRows, sortColumn, sortDirection, onSortClick }
+  return { sortedRows, sortColumn, sortDirection, onSort }
 }
