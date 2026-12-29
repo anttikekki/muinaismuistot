@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 import {
   AhvenanmaaLayer,
   VantaaHistoricalMap,
+  TurkuHistoricalMap,
   HelsinkiHistoricalMap,
   Language,
   MaannousuInfoLayer,
@@ -450,4 +451,22 @@ test("Helsinki map selection and visibility each update the shared URL", async (
     .poll(() => getSettingsFromURL().helsinki.historicalMapEnabled)
     .toBe(true)
   expect(getSettingsFromURL().helsinki.historicalMap).toBe(photo)
+})
+
+test("Turku historical maps round-trip with their WMS names and independent settings", () => {
+  for (const selectedLayer of Object.values(TurkuHistoricalMap)) {
+    const turku = {
+      ...initialSettings.turku,
+      selectedLayer,
+      enabled: true,
+      opacity: 0.6
+    }
+    updateSettingsToURL(initialSettings, { ...initialSettings, turku })
+    expect(getSettingsFromURL()).toEqual({ ...initialSettings, turku })
+  }
+  location.hash = "#turkuHistoricalMap=unknown&turkuEnabled=true"
+  expect(getSettingsFromURL().turku).toEqual({
+    ...initialSettings.turku,
+    enabled: true
+  })
 })

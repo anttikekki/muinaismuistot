@@ -13,6 +13,7 @@ export enum LayerGroup {
   Ahvenanmaa = "Ahvenanmaa",
   Helsinki = "Helsinki",
   Vantaa = "Vantaa",
+  Turku = "Turku",
   Models = "Models",
   MaisemanMuisti = "MaisemanMuisti",
   Viabundus = "Viabundus"
@@ -189,6 +190,34 @@ export enum MaisemanMuistiLayer {
 export enum GtkLayer {
   muinaisrannat = "muinaisrannat",
   maapera_200k_maalaji = "maapera_200k_maalaji"
+}
+
+export enum TurkuHistoricalMap {
+  address_1945 = "Turun Osoitekartta 1945",
+  address_1950 = "Turun Osoitekartta 1950",
+  address_1954 = "Turun Osoitekartta 1954",
+  address_1958 = "Turun Osoitekartta 1958",
+  address_1962 = "Turun Osoitekartta 1962",
+  address_1968 = "Turun Osoitekartta 1968",
+  address_1972 = "Turun Osoitekartta 1972",
+  address_1974 = "Turun Osoitekartta 1974",
+  address_1977 = "Turun Osoitekartta 1977",
+  address_1979 = "Turun Osoitekartta 1979",
+  address_1984 = "Turun Osoitekartta 1984",
+  office_1950_54 = "Virastokartta 1950-54",
+  office_1958_61 = "Virastokartta 1958-61",
+  office_1980_89 = "Virastokartta 1980-89",
+  master_1951 = "Vanha yleiskaava Turku 1951",
+  master_1976 = "Vanha yleiskaava Turku 1976",
+  aerial_1939 = "Turku ilmakuva 1939",
+  aerial_1948 = "Turku ilmakuva 1948",
+  aerial_1956 = "Turku ilmakuva 1956",
+  aerial_1958 = "Turku ilmakuva 1958",
+  aerial_1967 = "Turku ilmakuva 1967",
+  aerial_1973 = "Turku ilmakuva 1973",
+  aerial_1976 = "Turku ilmakuva 1976",
+  aerial_1986 = "Turku ilmakuva 1986",
+  aerial_1998 = "Turku ilmakuva 1998"
 }
 
 export enum VantaaHistoricalMap {

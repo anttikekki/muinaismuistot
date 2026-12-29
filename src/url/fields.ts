@@ -162,6 +162,14 @@ export const fields = [
   field("vantaaEnabled", (s) => s.vantaa.enabled, enable(LayerGroup.Vantaa)),
   field("vantaaOpacity", (s) => s.vantaa.opacity, opacity(LayerGroup.Vantaa)),
   field(
+    "turkuHistoricalMap",
+    (s) => s.turku.selectedLayer,
+    (layer) =>
+      actions.selectVisibleLayers({ layerGroup: LayerGroup.Turku, layer })
+  ),
+  field("turkuEnabled", (s) => s.turku.enabled, enable(LayerGroup.Turku)),
+  field("turkuOpacity", (s) => s.turku.opacity, opacity(LayerGroup.Turku)),
+  field(
     "helsinkiHistoricalMapEnabled",
     (s) => s.helsinki.historicalMapEnabled,
     actions.enableHelsinkiHistoricalMap

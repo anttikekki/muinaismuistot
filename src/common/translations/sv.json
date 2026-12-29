@@ -42,6 +42,7 @@
       "Geologian tutkimuskeskus": "Geologiska forskningscentralen",
       "Helsingin kaupunki": "Helsingfors stad",
       "Vantaan kaupunki": "Vanda stad",
+      "Turun kaupunki": "Åbo stad",
       "Maannousu.info": "Maannousu.info",
       "viabundus": "Viabundus-projektet"
     }
@@ -63,6 +64,7 @@
       "gtk": "© Geologiska forskningscentralen",
       "helsinki": "© Helsingfors stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "vantaa": "© Vanda stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
+      "turku": "© Åbo stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "maannousuInfo": "Maannousu.info (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "viabundus": "© Viabundus-projektet (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.sv'>CC BY-SA 4.0</a>)",
       "models": "3D-modeller av kulturarv (modellspecifika licenser)",
@@ -83,6 +85,7 @@
       "gtk": "I realtid",
       "helsinki": "I realtid",
       "vantaa": "I realtid",
+      "turku": "I realtid",
       "viabundus": "Manuellt. Den nuvarande versionen av datamängden är version 2.1, publicerad 1.12.2026",
       "Maannousu.info": "I realtid"
     },
@@ -113,6 +116,7 @@
       "gtk": "Materialet över fornstränder och jordarter hämtas från Geologiska forskningscentralens <a href='https://www.gtk.fi/palvelut/aineistot-ja-verkkopalvelut/rajapintapalvelut/maapera-karttatasot-wms-rajapinnassa/' target='_blank'>öppet WMS-gränssnitt</a>. Platsdata över fornstränder har publicerats med <a href='https://www.gtk.fi/sv/grundlicens/' target='_blank'>grundlicens</a> (tillstånd för användning av materialet beviljades 15.1.2021). Jordartsdata har publicerats med <a href='https://www.gtk.fi/sv/oppen-licens/' target='_blank'>öppen licens</a> (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>Creative Commons CC BY 4.0</a>).",
       "helsinki": "Helsingfors stad erbjuder <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>landbefästningar från första världskriget</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-kartat' target='_blank'>historiska kartor</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-opaskartat' target='_blank'>guidekartor</a> och <a href='https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat' target='_blank'>ortofoton</a> via sin öppna WMS-tjänst. Materialet har publicerats under <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>licensen CC BY 4.0</a>.",
       "vantaa": "Vanda stad tillhandahåller <a href='https://hri.fi/data/fi/dataset/vantaan-historialliset-kartat' target='_blank'>sina historiska kartor</a> och <a href='https://hri.fi/data/fi/dataset/vantaan-ortoilmakuvat' target='_blank'>ortofotot från 1954</a> via sin öppna WMS-tjänst. Materialet har publicerats under <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>licensen CC BY 4.0</a>.",
+      "turku": "Historiska kartor och flygbilder över Åbo hämtas från <a href='https://www.turku.fi/tietoa-turusta/kartat-ja-paikkatieto' target='_blank'>Åbo stads WMS-tjänst</a>. © Åbo stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "maannousuInfo": "Kartan som beskriver landhöjningen på webbplatsen Maannousu.info via <a href='https://maannousu.info/integration' target='_blank'>ett öppet GeoTIFF-gränssnitt</a> (platsdata har publicerats med licensen <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>Creative Commons CC By 4.0</a>).",
       "maisemanmuisti": "Platsdata från boken Maiseman muisti - Valtakunnallisesti merkittävät muinaisjäännökset hämtas från <a href='./maisemanmuisti/' target='_blank'>en databas</a> som sammanställer samtliga 205 objekt i boken. Upphovsrätten till boken tillhör Museiverket, som har godkänt att informationen används.",
       "3DModels": "3D-modeller hämtas från öppen <a href='./3d/' target='_blank'>databas</a>, som sammanställer modeller från privata och offentliga aktörer (museer, Museiverket, Ålands landskapsregering). Licensuppgifter över modellerna har sammanställts enligt respektive modell i databasen.",
@@ -121,7 +125,7 @@
     },
     "versionHistory": {
       "title": "Versionshistorik",
-      "2026-12": "<p>Historiska kartor över Helsingfors från 1749–1999 och ortofoton från 1932–1998 har lagts till.</p><p>Historiska kartor från Vanda stad har lagts till, bland annat Konungens kartverk och senatskartan.</p>",
+      "2026-12": "<p>Historiska kartor över Helsingfors från 1749–1999 och ortofoton från 1932–1998 har lagts till.</p><p>Historiska kartor från Vanda stad har lagts till, bland annat Konungens kartverk och senatskartan.</p><p>Historiska kartor och flygbilder över Åbo från 1939–1998 har lagts till.</p>",
       "2026-08": "<p>Museiverkets kartmaterial hämtas nu från tjänstens egen kopia av materialet, som uppdateras en gång per dygn. Ändringen gör kartan, sökningen och objektinformationen snabbare.</p>",
       "2026-05": "<p>Lagt till en länk till webbplatsen <a href='https://finna.fi' target='_blank'>Finna.fi</a>, om det finns bilder på fornlämningen i Finna.</p><p>Förbättrat markeringen av 3D-modellfoton/ikoner genom att lägga till en tjockare svart kant.</p>",
       "2025-10": "<p>Material från <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>Viabundus-projektet</a> har lagts till.</p><p>Tillagt fyndplatser, observationsplatser, möjliga fornlämningar, naturformationer, borttagna lämningar, övriga objekt och delobjekt från Museiverkets fornminnesregister.</p><p>Det länkade objektet på kartan markeras nu i objektlistan. En separat kontrollknapp har också lagts till på kartans vänstra sida.</p><p>En engelskspråkig översättning av webbplatsen har lagts till.</p>",
@@ -224,6 +228,14 @@
     "ahvenanmaa": {
       "title": "Ålands landskapsregerings registerdata",
       "licence": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)"
+    },
+    "turku": {
+      "title": "Åbo stads material",
+      "address": "Adresskartor",
+      "office": "Ämbetskartor",
+      "master": "Generalplaner",
+      "aerial": "Flygbilder",
+      "coverage": "Täckningen varierar från år till år. Bilderna från 1956 och 1967 täcker inte centrum."
     },
     "vantaa": {
       "title": "Vanda stads material",

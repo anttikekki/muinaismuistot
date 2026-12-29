@@ -12,7 +12,7 @@ import MaisemanMuistiLayer from "./layer/MaisemanMuistiLayer"
 import ModelsLayer from "./layer/ModelsLayer"
 import MuseovirastoTileLayer from "./layer/MuseovirastoTileLayer"
 import MuseovirastoVectorTileLayer from "./layer/MuseovirastoVectorTileLayer"
-import VantaaTileLayer from "./layer/VantaaTileLayer"
+import CityHistoricalMapLayer from "./layer/CityHistoricalMapLayer"
 import ViabundusLayer from "./layer/ViabundusLayer"
 
 export function createLayers(
@@ -47,7 +47,16 @@ export function createLayers(
           settings.museovirasto.url.worker
         )
       : new MuseovirastoTileLayer(settings, updateTileLoadingStatus)
-  const vantaa = new VantaaTileLayer(settings, updateTileLoadingStatus)
+  const vantaa = new CityHistoricalMapLayer(
+    "vantaa",
+    settings,
+    updateTileLoadingStatus
+  )
+  const turku = new CityHistoricalMapLayer(
+    "turku",
+    settings,
+    updateTileLoadingStatus
+  )
   const helsinki = new HelsinkiTileLayer(settings, updateTileLoadingStatus)
   const maisemanMuisti = new MaisemanMuistiLayer(settings)
   const models = new ModelsLayer(settings)
@@ -60,6 +69,7 @@ export function createLayers(
     gtk,
     historical,
     vantaa,
+    turku,
     ahvenanmaa,
     museovirasto,
     helsinki,
@@ -88,6 +98,7 @@ export function createLayers(
     gtk,
     historical,
     vantaa,
+    turku,
     ahvenanmaa,
     museovirasto,
     helsinki,

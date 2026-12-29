@@ -48,6 +48,10 @@ export const DataAndLicencesPanel: React.FC = () => {
         <p>
           <Trans i18nKey="info.licences.vantaa" components={{ a: <a /> }} />
         </p>
+        <h6>{t(`common.organization.Turun kaupunki`)}</h6>
+        <p>
+          <Trans i18nKey="info.licences.turku" components={{ a: <a /> }} />
+        </p>
 
         <h6>{t(`common.organization.viabundus`)}</h6>
         <p>

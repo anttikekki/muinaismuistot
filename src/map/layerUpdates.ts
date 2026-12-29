@@ -27,6 +27,7 @@ export function registerLayerListeners(
     [LayerGroup.Museovirasto]: [museovirasto],
     [LayerGroup.Ahvenanmaa]: [ahvenanmaa],
     [LayerGroup.Vantaa]: [layers.vantaa],
+    [LayerGroup.Turku]: [layers.turku],
     [LayerGroup.Helsinki]: [helsinki],
     [LayerGroup.Models]: [layers.models],
     [LayerGroup.MaisemanMuisti]: [layers.maisemanMuisti],
@@ -44,6 +45,9 @@ export function registerLayerListeners(
         break
       case LayerGroup.Vantaa:
         layers.vantaa.selectedLayerChanged(settings)
+        break
+      case LayerGroup.Turku:
+        layers.turku.selectedLayerChanged(settings)
         break
       case LayerGroup.GTK:
         gtk.selectedGTKLayersChanged(settings)

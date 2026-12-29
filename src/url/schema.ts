@@ -4,6 +4,7 @@ import {
   FeatureLayer,
   GtkLayer,
   VantaaHistoricalMap,
+  TurkuHistoricalMap,
   HelsinkiHistoricalMap,
   HelsinkiFortificationLayer,
   isFeatureLayer,
@@ -117,6 +118,9 @@ export const urlSettingsSchema = z.object({
   vantaaHistoricalMap: optionalParam(z.enum(VantaaHistoricalMap)),
   vantaaEnabled: enabled,
   vantaaOpacity: opacity,
+  turkuHistoricalMap: optionalParam(z.enum(TurkuHistoricalMap)),
+  turkuEnabled: enabled,
+  turkuOpacity: opacity,
   helsinkiHistoricalMapEnabled: enabled,
   helsinkiHistoricalMap: optionalParam(z.enum(HelsinkiHistoricalMap)),
   helsinkiLayer: selection(HelsinkiFortificationLayer), // Legacy links

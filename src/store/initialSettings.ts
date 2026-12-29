@@ -2,6 +2,7 @@ import {
   AhvenanmaaLayer,
   GtkLayer,
   VantaaHistoricalMap,
+  TurkuHistoricalMap,
   HelsinkiHistoricalMap,
   HelsinkiFortificationLayer,
   Language,
@@ -138,6 +139,12 @@ export const initialSettings: Settings = {
         "https://gtkdata.gtk.fi/arcgis/rest/services/Rajapinnat/GTK_Maapera_WMS/MapServer"
     },
     opacity: 0.7,
+    enabled: false
+  },
+  turku: {
+    selectedLayer: TurkuHistoricalMap.aerial_1939,
+    url: { wms: "https://turku.asiointi.fi/TeklaOGCWeb/WMS.ashx" },
+    opacity: 0.8,
     enabled: false
   },
   vantaa: {

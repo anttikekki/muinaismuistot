@@ -4,6 +4,7 @@ import {
   FeatureLayer,
   GtkLayer,
   VantaaHistoricalMap,
+  TurkuHistoricalMap,
   HelsinkiHistoricalMap,
   HelsinkiFortificationLayer,
   Language,
@@ -143,6 +144,12 @@ export interface Settings {
   }
   vantaa: {
     selectedLayer: VantaaHistoricalMap
+    url: { wms: string }
+    opacity: number
+    enabled: boolean
+  }
+  turku: {
+    selectedLayer: TurkuHistoricalMap
     url: { wms: string }
     opacity: number
     enabled: boolean
