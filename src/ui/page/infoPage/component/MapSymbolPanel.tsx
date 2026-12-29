@@ -10,7 +10,7 @@ import {
 import {
   AhvenanmaaLayer,
   type FeatureLayer,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   MaisemanMuistiLayer,
   ModelLayer,
   MuseovirastoLayer
@@ -200,37 +200,37 @@ export const MapSymbolPanel: React.FC = () => {
         <SymbolGroup register="maalinnoitus">
           <SymbolRow label={t("data.helsinki.feature.asema")}>
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_kohteet}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Asema}
             />
           </SymbolRow>
           <SymbolRow label={t("data.helsinki.feature.luola")}>
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_kohteet}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Luola}
             />
           </SymbolRow>
           <SymbolRow label={t("data.helsinki.feature.tykkitie")}>
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_kohteet}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Tykkitie}
             />
           </SymbolRow>
           <SymbolRow label={t("data.helsinki.feature.tykkipatteri")}>
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_kohteet}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Tykkipatteri}
             />
           </SymbolRow>
           <SymbolRow label={t("data.helsinki.feature.puolustusasemanRaja")}>
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_rajaukset}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_rajaukset}
               type={MaalinnoitusRajaustyyppi.Tukikohta}
             />
           </SymbolRow>
           <SymbolRow label={t("data.helsinki.feature.tukikohdanRaja")}>
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_rajaukset}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_rajaukset}
               type={MaalinnoitusRajaustyyppi.Puolustusasema}
             />
           </SymbolRow>

@@ -5,7 +5,7 @@ import {
   GtkLayer,
   VantaaHistoricalMap,
   HelsinkiHistoricalMap,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   Language,
   MMLPohjakarttaLayer,
   MMLVanhatKartatLayer,
@@ -150,7 +150,7 @@ export interface Settings {
   helsinki: {
     historicalMap: HelsinkiHistoricalMap
     historicalMapEnabled: boolean
-    selectedLayers: HelsinkiLayer[]
+    selectedLayers: HelsinkiFortificationLayer[]
     url: {
       wms: string
     }

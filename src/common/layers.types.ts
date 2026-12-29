@@ -212,10 +212,52 @@ export enum HelsinkiHistoricalMap {
   Asemakaavakartta_1820 = "Asemakaavakartta_1820",
   Asemakaavakartta_1838 = "Asemakaavakartta_1838",
   Senaatinkartta_1870 = "Senaatinkartta_1870",
-  Asemakaavakartta_1878 = "Asemakaavakartta_1878"
+  Asemakaavakartta_1878 = "Asemakaavakartta_1878",
+  Plan_af_Helsingfors_1900 = "Plan_af_Helsingfors_1900",
+  Kartta_Helsingin_kaupungista_ja_sen_alueista_1909 = "Kartta_Helsingin_kaupungista_ja_sen_alueista_1909",
+  Helsingin_kaupunki_1917_1918 = "Helsingin_kaupunki_1917_1918",
+  Helsingin_kaupungin_kartta_1925 = "Helsingin_kaupungin_kartta_1925",
+  Helsinki_1940 = "Helsinki_1940",
+  Helsingin_matkailijakartta_1952 = "Helsingin_matkailijakartta_1952",
+  Helsingin_keskustan_kartta_1962 = "Helsingin_keskustan_kartta_1962",
+  Helsingfors_generalplan_for_stor_helsingfors_1923 = "Helsingfors_generalplan_for_stor_helsingfors_1923",
+  Helsingin_kaupungin_keskiosien_yleiskaavaehdotus_1932 = "Helsingin_kaupungin_keskiosien_yleiskaavaehdotus_1932",
+  Helsingin_yleiskaavaehdotus_1960 = "Helsingin_yleiskaavaehdotus_1960",
+  Tarkistettu_maankaytto_v_1980_1972 = "Tarkistettu_maankaytto_v_1980_1972",
+  Helsingin_yleiskaava_1992 = "Helsingin_yleiskaava_1992",
+  Opaskartta_1965 = "Opaskartta_1965",
+  Opaskartta_1966 = "Opaskartta_1966",
+  Opaskartta_1971 = "Opaskartta_1971",
+  Opaskartta_1975 = "Opaskartta_1975",
+  Opaskartta_1977 = "Opaskartta_1977",
+  Opaskartta_1979 = "Opaskartta_1979",
+  Opaskartta_1983 = "Opaskartta_1983",
+  Opaskartta_1985 = "Opaskartta_1985",
+  Opaskartta_1987 = "Opaskartta_1987",
+  Opaskartta_1989 = "Opaskartta_1989",
+  Opaskartta_1991 = "Opaskartta_1991",
+  Opaskartta_1999 = "Opaskartta_1999",
+  Ortoilmakuva_1932 = "Ortoilmakuva_1932",
+  Ortoilmakuva_1943 = "Ortoilmakuva_1943",
+  Ortoilmakuva_1950 = "Ortoilmakuva_1950",
+  Ortoilmakuva_1954 = "Ortoilmakuva_1954",
+  Ortoilmakuva_1956 = "Ortoilmakuva_1956",
+  Ortoilmakuva_1961 = "Ortoilmakuva_1961",
+  Ortoilmakuva_1964 = "Ortoilmakuva_1964",
+  Ortoilmakuva_1969 = "Ortoilmakuva_1969",
+  Ortoilmakuva_1972 = "Ortoilmakuva_1972",
+  Ortoilmakuva_1976 = "Ortoilmakuva_1976",
+  Ortoilmakuva_1987 = "Ortoilmakuva_1987",
+  Ortoilmakuva_1988 = "Ortoilmakuva_1988",
+  Ortoilmakuva_1991 = "Ortoilmakuva_1991",
+  Ortoilmakuva_1993 = "Ortoilmakuva_1993",
+  Ortoilmakuva_1995 = "Ortoilmakuva_1995",
+  Ortoilmakuva_1996 = "Ortoilmakuva_1996",
+  Ortoilmakuva_1997 = "Ortoilmakuva_1997",
+  Ortoilmakuva_1998 = "Ortoilmakuva_1998"
 }
 
-export enum HelsinkiLayer {
+export enum HelsinkiFortificationLayer {
   Maalinnoitus_yksikot = "Maalinnoitus_yksikot",
   Maalinnoitus_kohteet = "Maalinnoitus_kohteet",
   Maalinnoitus_rajaukset = "Maalinnoitus_rajaukset",
@@ -231,7 +273,7 @@ export type FeatureLayer =
   | AhvenanmaaLayer
   | ModelLayer
   | MaisemanMuistiLayer
-  | HelsinkiLayer
+  | HelsinkiFortificationLayer
   | ViabundusLayer
 
 const allFeatureLayers = [
@@ -239,7 +281,7 @@ const allFeatureLayers = [
   Object.values(AhvenanmaaLayer),
   Object.values(ModelLayer),
   Object.values(MaisemanMuistiLayer),
-  Object.values(HelsinkiLayer),
+  Object.values(HelsinkiFortificationLayer),
   Object.values(ViabundusLayer)
 ].flat()
 

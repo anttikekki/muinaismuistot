@@ -3,7 +3,7 @@ import {
   GtkLayer,
   VantaaHistoricalMap,
   HelsinkiHistoricalMap,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   Language,
   MMLPohjakarttaLayer,
   MMLVanhatKartatLayer,
@@ -150,9 +150,9 @@ export const initialSettings: Settings = {
     historicalMap: HelsinkiHistoricalMap.Pitajakuvauskartta_1749,
     historicalMapEnabled: false,
     selectedLayers: Object.values([
-      HelsinkiLayer.Maalinnoitus_karttatekstit,
-      HelsinkiLayer.Maalinnoitus_kohteet,
-      HelsinkiLayer.Maalinnoitus_yksikot
+      HelsinkiFortificationLayer.Maalinnoitus_karttatekstit,
+      HelsinkiFortificationLayer.Maalinnoitus_kohteet,
+      HelsinkiFortificationLayer.Maalinnoitus_yksikot
     ]),
     url: {
       wms: "https://kartta.hel.fi/ws/geoserver/avoindata/wms"

@@ -2,7 +2,7 @@ import type { TFunction } from "i18next"
 import {
   AhvenanmaaLayer,
   type FeatureLayer,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   MaisemanMuistiLayer,
   ModelLayer,
   MuseovirastoLayer,
@@ -56,10 +56,10 @@ export const getLayerRegisterName = (
       return t(`data.register.name.3Dmodels`)
     case MaisemanMuistiLayer.MaisemanMuisti:
       return t(`data.register.name.maisemanMuisti`)
-    case HelsinkiLayer.Maalinnoitus_kohteet:
-    case HelsinkiLayer.Maalinnoitus_rajaukset:
-    case HelsinkiLayer.Maalinnoitus_karttatekstit:
-    case HelsinkiLayer.Maalinnoitus_yksikot:
+    case HelsinkiFortificationLayer.Maalinnoitus_kohteet:
+    case HelsinkiFortificationLayer.Maalinnoitus_rajaukset:
+    case HelsinkiFortificationLayer.Maalinnoitus_karttatekstit:
+    case HelsinkiFortificationLayer.Maalinnoitus_yksikot:
       return t(`data.register.name.maalinnoitus`)
     case ViabundusLayer.Viabundus:
       return t(`data.register.name.viabundus`)

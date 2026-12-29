@@ -4,7 +4,7 @@ import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import {
   HelsinkiHistoricalMap,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   LayerGroup
 } from "../../../../common/layers.types"
 import { actions } from "../../../../store/settingsSlice"
@@ -18,57 +18,77 @@ import {
 } from "../../../../common/maalinnoitusHelsinki.types"
 import { LayerPanel } from "./LayerPanel"
 
-const FeatureLabelsForLayer: React.FC<{ layer: HelsinkiLayer }> = ({
-  layer
-}) => {
+const historicalMaps = Object.values(HelsinkiHistoricalMap)
+const plans = [
+  HelsinkiHistoricalMap.Helsingfors_generalplan_for_stor_helsingfors_1923,
+  HelsinkiHistoricalMap.Helsingin_kaupungin_keskiosien_yleiskaavaehdotus_1932,
+  HelsinkiHistoricalMap.Helsingin_yleiskaavaehdotus_1960,
+  HelsinkiHistoricalMap.Tarkistettu_maankaytto_v_1980_1972,
+  HelsinkiHistoricalMap.Helsingin_yleiskaava_1992
+]
+const guides = historicalMaps.filter((map) => map.startsWith("Opaskartta_"))
+const photos = historicalMaps.filter((map) => map.startsWith("Ortoilmakuva_"))
+const mapGroups = {
+  maps: historicalMaps.filter(
+    (map) =>
+      !plans.includes(map) && !guides.includes(map) && !photos.includes(map)
+  ),
+  plans,
+  guides,
+  photos
+}
+
+const FeatureLabelsForLayer: React.FC<{
+  layer: HelsinkiFortificationLayer
+}> = ({ layer }) => {
   const { t } = useTranslation()
   switch (layer) {
-    case HelsinkiLayer.Maalinnoitus_kohteet:
+    case HelsinkiFortificationLayer.Maalinnoitus_kohteet:
       return (
         <>
           <div className="ms-3">
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_kohteet}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Asema}
             />
             <span>{t(`data.helsinki.feature.asema`)}</span>
           </div>
           <div className="ms-3">
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_kohteet}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Luola}
             />
             <span>{t(`data.helsinki.feature.luola`)}</span>
           </div>
           <div className="ms-3">
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_kohteet}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Tykkitie}
             />
             <span>{t(`data.helsinki.feature.tykkitie`)}</span>
           </div>
           <div className="ms-3">
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_kohteet}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
               type={MaalinnoitusKohdetyyppi.Tykkipatteri}
             />
             <span>{t(`data.helsinki.feature.tykkipatteri`)}</span>
           </div>
         </>
       )
-    case HelsinkiLayer.Maalinnoitus_rajaukset:
+    case HelsinkiFortificationLayer.Maalinnoitus_rajaukset:
       return (
         <>
           <div className="ms-3">
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_rajaukset}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_rajaukset}
               type={MaalinnoitusRajaustyyppi.Tukikohta}
             />
             <span>{t(`data.helsinki.feature.puolustusasemanRaja`)}</span>
           </div>
           <div className="ms-3">
             <MaalinnoitusFeatureIcon
-              layer={HelsinkiLayer.Maalinnoitus_rajaukset}
+              layer={HelsinkiFortificationLayer.Maalinnoitus_rajaukset}
               type={MaalinnoitusRajaustyyppi.Puolustusasema}
             />
             <span>{t(`data.helsinki.feature.tukikohdanRaja`)}</span>
@@ -91,7 +111,7 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
     opacity
   } = useAppSelector((settings) => settings.helsinki)
   const onSelectLayer = useCallback(
-    (layer: HelsinkiLayer) => {
+    (layer: HelsinkiFortificationLayer) => {
       dispatch(
         actions.selectVisibleLayers({
           layerGroup: LayerGroup.Helsinki,
@@ -103,7 +123,7 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
   )
   const checkboxes = useMemo(
     () =>
-      Object.values(HelsinkiLayer)
+      Object.values(HelsinkiFortificationLayer)
         .sort((a, b) =>
           t(`data.helsinki.layer.${a}`).localeCompare(
             t(`data.helsinki.layer.${b}`)
@@ -144,7 +164,7 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
                 actions.selectVisibleLayers({
                   layerGroup: LayerGroup.Helsinki,
                   layers: event.target.checked
-                    ? Object.values(HelsinkiLayer)
+                    ? Object.values(HelsinkiFortificationLayer)
                     : []
                 })
               )
@@ -173,21 +193,40 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
               }
             />
           </legend>
-          {Object.values(HelsinkiHistoricalMap).map((map) => (
-            <Form.Check
-              key={map}
-              className="ms-3"
-              type="radio"
-              name="helsinkiHistoricalMap"
-              id={`helsinkiHistoricalMap-${map}`}
-              checked={historicalMap === map}
-              disabled={!enabled || !historicalMapEnabled}
-              onChange={() =>
-                dispatch(actions.selectHelsinkiHistoricalMap(map))
-              }
-              label={t(`data.helsinki.historicalMap.${map}`)}
-            />
-          ))}
+          {Object.entries(mapGroups).map(([group, maps]) => {
+            const yearsOnly = group === "guides" || group === "photos"
+            return (
+              <fieldset key={group} className="ms-3 mt-2">
+                <legend className="h6">
+                  {t(`settings.helsinki.${group}`)}
+                </legend>
+                <div className={yearsOnly ? "row row-cols-3 g-1" : undefined}>
+                  {maps.map((map) => (
+                    <div key={map}>
+                      <Form.Check
+                        type="radio"
+                        name="helsinkiHistoricalMap"
+                        id={`helsinkiHistoricalMap-${map}`}
+                        checked={historicalMap === map}
+                        disabled={!enabled || !historicalMapEnabled}
+                        onChange={() =>
+                          dispatch(actions.selectHelsinkiHistoricalMap(map))
+                        }
+                        label={
+                          yearsOnly
+                            ? map.slice(-4)
+                            : t(`data.helsinki.historicalMap.${map}`)
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+                {group === "photos" && (
+                  <Form.Text>{t("settings.helsinki.coverage")}</Form.Text>
+                )}
+              </fieldset>
+            )
+          })}
         </fieldset>
 
         <LayerTransparencyInput

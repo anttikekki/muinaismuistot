@@ -12,7 +12,7 @@ import {
 } from "../../../../common/maalinnoitusHelsinki.types"
 import {
   FeatureLayer,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   MaisemanMuistiLayer,
   ModelLayer,
   MuseovirastoLayer,
@@ -103,7 +103,7 @@ export const FeatureIcon: React.FC<FeatureIconParams> = ({
     if (isMaalinnoitusKohdeFeature(feature)) {
       return (
         <MaalinnoitusFeatureIcon
-          layer={HelsinkiLayer.Maalinnoitus_kohteet}
+          layer={HelsinkiFortificationLayer.Maalinnoitus_kohteet}
           type={feature.properties.kohdetyyppi}
           uniqueId={uniqueFeatureId}
         />
@@ -115,7 +115,7 @@ export const FeatureIcon: React.FC<FeatureIconParams> = ({
     ) {
       return (
         <MaalinnoitusFeatureIcon
-          layer={HelsinkiLayer.Maalinnoitus_rajaukset}
+          layer={HelsinkiFortificationLayer.Maalinnoitus_rajaukset}
           type={feature.properties.rajaustyyppi}
           uniqueId={uniqueFeatureId}
         />
@@ -178,12 +178,12 @@ export const FeatureIcon: React.FC<FeatureIconParams> = ({
 
 type MaalinnoitusFeatureIconParams =
   | {
-      layer: HelsinkiLayer.Maalinnoitus_kohteet
+      layer: HelsinkiFortificationLayer.Maalinnoitus_kohteet
       type: MaalinnoitusKohdetyyppi
       uniqueId?: string
     }
   | {
-      layer: HelsinkiLayer.Maalinnoitus_rajaukset
+      layer: HelsinkiFortificationLayer.Maalinnoitus_rajaukset
       type: MaalinnoitusRajaustyyppi
       uniqueId?: string
     }
@@ -192,7 +192,7 @@ export const MaalinnoitusFeatureIcon: React.FC<
   MaalinnoitusFeatureIconParams
 > = ({ layer, type, uniqueId = `${layer}-${type}` }) => {
   switch (layer) {
-    case HelsinkiLayer.Maalinnoitus_kohteet:
+    case HelsinkiFortificationLayer.Maalinnoitus_kohteet:
       switch (type) {
         case MaalinnoitusKohdetyyppi.Asema:
           return (
@@ -213,7 +213,7 @@ export const MaalinnoitusFeatureIcon: React.FC<
         default:
           return null
       }
-    case HelsinkiLayer.Maalinnoitus_rajaukset:
+    case HelsinkiFortificationLayer.Maalinnoitus_rajaukset:
       if (
         type === MaalinnoitusRajaustyyppi.Tukikohta ||
         type === MaalinnoitusRajaustyyppi.Puolustusasema

@@ -1,7 +1,7 @@
 import {
   AhvenanmaaLayer,
   FeatureLayer,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   MaisemanMuistiLayer,
   ModelLayer,
   MuseovirastoLayer,
@@ -74,11 +74,11 @@ export const layerIconStyles: Record<SvgLayer, IconStyle | null> = {
     fillColor: "#f1615b",
     strokeColor: "#f1615b"
   },
-  [HelsinkiLayer.Maalinnoitus_yksikot]: circle("#000000"),
-  [HelsinkiLayer.Maalinnoitus_kohteet]: {
+  [HelsinkiFortificationLayer.Maalinnoitus_yksikot]: circle("#000000"),
+  [HelsinkiFortificationLayer.Maalinnoitus_kohteet]: {
     type: "line",
     strokeColor: "#934539"
   },
-  [HelsinkiLayer.Maalinnoitus_rajaukset]: square("#eeecea"),
-  [HelsinkiLayer.Maalinnoitus_karttatekstit]: null
+  [HelsinkiFortificationLayer.Maalinnoitus_rajaukset]: square("#eeecea"),
+  [HelsinkiFortificationLayer.Maalinnoitus_karttatekstit]: null
 }

@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next"
-import { HelsinkiLayer } from "../../layers.types"
+import { HelsinkiFortificationLayer } from "../../layers.types"
 import {
   isMaalinnoitusKohdeFeature,
   isMaalinnoitusRajausFeature,
@@ -17,7 +17,7 @@ export function parseHelsinki(
   if (isMaalinnoitusYksikkoFeature(feature)) {
     const { id, laji, lajinumero, yksikko } = feature.properties
     return {
-      layer: HelsinkiLayer.Maalinnoitus_yksikot,
+      layer: HelsinkiFortificationLayer.Maalinnoitus_yksikot,
       registerId: String(id),
       uniqueId: String(id),
       typeName: typeName("yksikkö"),
@@ -32,7 +32,7 @@ export function parseHelsinki(
   if (isMaalinnoitusKohdeFeature(feature)) {
     const { id, tukikohtanumero, kohdetyyppi } = feature.properties
     return {
-      layer: HelsinkiLayer.Maalinnoitus_kohteet,
+      layer: HelsinkiFortificationLayer.Maalinnoitus_kohteet,
       registerId: String(id),
       uniqueId: String(id),
       typeName: typeName("kohde"),
@@ -43,7 +43,7 @@ export function parseHelsinki(
   if (isMaalinnoitusRajausFeature(feature)) {
     const { id, tukikohtanumero, lajinumero, rajaustyyppi } = feature.properties
     return {
-      layer: HelsinkiLayer.Maalinnoitus_rajaukset,
+      layer: HelsinkiFortificationLayer.Maalinnoitus_rajaukset,
       registerId: String(id),
       uniqueId: String(id),
       typeName: typeName("rajaus"),

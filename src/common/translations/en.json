@@ -112,7 +112,7 @@
       "maanmittauslaitosPaituli": "<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>Old maps</a> and the NLS elevation model are retrieved via CSC’s (IT Centre for Science) Paituli service <a href='https://paituli.csc.fi/webservices.html' target='_blank'>open WMS and WMTS interfaces</a> (datasets published under a <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC BY 4.0 licence</a>).",
       "gtk": "Shoreline displacement and soil data are retrieved via the Geological Survey of Finland’s <a href='https://www.gtk.fi/palvelut/aineistot-ja-verkkopalvelut/rajapintapalvelut/maapera-karttatasot-wms-rajapinnassa/' target='_blank'>open WMS interface</a>. The ancient shoreline dataset is published under a <a href='https://www.gtk.fi/peruslisenssi/' target='_blank'>basic licence</a> (special permission for use granted 15 January 2021). The soil dataset is published under an <a href='https://www.gtk.fi/avoin-lisenssi/' target='_blank'>open licence</a> (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC BY 4.0</a>).",
       "maannousuInfo": "The Maannousu.info shoreline displacement map is retrieved via an <a href='https://maannousu.info/integration' target='_blank'>open GeoTIFF interface</a> (data published under a <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC BY 4.0 licence</a>).",
-      "helsinki": "The First World War fortifications dataset is retrieved via the City of Helsinki’s <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>open WMS interface</a> (data published under a <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC BY 4.0 licence</a>). The historical maps come from the same City of Helsinki WMS service.",
+      "helsinki": "The City of Helsinki provides <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>First World War fortifications</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-kartat' target='_blank'>historical maps</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-opaskartat' target='_blank'>guide maps</a> and <a href='https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat' target='_blank'>orthophotos</a> through its open WMS service. These datasets are available under the <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank'>CC BY 4.0 licence</a>.",
       "vantaa": "The City of Vantaa provides <a href='https://hri.fi/data/fi/dataset/vantaan-historialliset-kartat' target='_blank'>its historical maps</a> and <a href='https://hri.fi/data/fi/dataset/vantaan-ortoilmakuvat' target='_blank'>the 1954 orthophoto</a> through its open WMS service. These datasets are available under the <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank'>CC BY 4.0 licence</a>.",
       "viabundus": "The Viabundus project dataset of medieval roads and settlements was downloaded from the <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>project website</a> (version 2.1) and edited. Both the original and modified spatial datasets are published under a <a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi' target='_blank'>CC BY-SA 4.0 licence</a>. The modified dataset can be downloaded in GeoJSON format at <a href='./viabundus/Viabundus-finland.geojson' target='_blank'>muinaismuistot.info/viabundus/Viabundus-finland.geojson</a>.",
       "maisemanmuisti": "The spatial data for the book *Memory of the Landscape – Nationally Significant Ancient Monuments* is available from the <a href='./maisemanmuisti/' target='_blank'>database</a> compiling the 205 sites listed in the book. Copyright for the book’s content belongs to the Finnish Heritage Agency, which has granted permission for the dataset’s use.",
@@ -121,7 +121,7 @@
     },
     "versionHistory": {
       "title": "Version history",
-      "2026-12": "<p>Added seven historical maps of Helsinki dating from 1749 to 1878. Find them in the settings under City of Helsinki datasets → Historical maps.</p><p>Added historical maps from the City of Vantaa, including the King’s Atlas and the Senate map.</p>",
+      "2026-12": "<p>Added historical maps of Helsinki from 1749–1999 and orthophotos from 1932–1998.</p><p>Added historical maps from the City of Vantaa, including the King’s Atlas and the Senate map.</p>",
       "2026-08": "<p>The Finnish Heritage Agency's map data is now retrieved from the service's own copy, which is updated once a day. This makes the map, search and site details faster to use.</p>",
       "2026-05": "<p>Added a link to the <a href='https://finna.fi' target='_blank'>Finna.fi</a> website, if there are images of the archaeological site/relic on Finna.</p><p>Improved the highlighting of 3D model icons by adding a thicker black border.</p>",
       "2025-10": "<p>Added dataset from the <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>Viabundus project</a>.</p><p>Added find spots, observation sites, potential ancient monuments, natural formations, removed monuments, other sites and subsites from the Finnish Heritage Agency’s Ancient Monument Register.</p><p>The linked feature on the map is now highlighted in the site list. A dedicated control button for it has also been added to the left side of the map.</p><p>Added English translation of the website.</p>",
@@ -242,9 +242,14 @@
       }
     },
     "helsinki": {
-      "historicalMap": "Historical maps",
+      "historicalMap": "Historical maps and aerial photos",
       "title": "City of Helsinki datasets",
-      "licence": "© City of Helsinki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
+      "licence": "© City of Helsinki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
+      "maps": "Historical maps",
+      "plans": "Master plans and proposals",
+      "guides": "Guide maps",
+      "photos": "Orthophotos",
+      "coverage": "Coverage varies by year. The 1954 image covers the northern part and the 1961 image covers only a small area in the northeast."
     },
     "viabundus": {
       "title": "Viabundus project datasets",
@@ -439,7 +444,19 @@
         "Asemakaavakartta_1820": "Town plan 1820",
         "Asemakaavakartta_1838": "Town plan 1838",
         "Senaatinkartta_1870": "Senate map 1870",
-        "Asemakaavakartta_1878": "Town plan 1878"
+        "Asemakaavakartta_1878": "Town plan 1878",
+        "Plan_af_Helsingfors_1900": "Helsinki guide map 1900",
+        "Kartta_Helsingin_kaupungista_ja_sen_alueista_1909": "Helsinki and its surroundings 1909",
+        "Helsingin_kaupunki_1917_1918": "Helsinki 1917–1918",
+        "Helsingin_kaupungin_kartta_1925": "Helsinki city map 1925",
+        "Helsinki_1940": "Helsinki tourist map 1940",
+        "Helsingin_matkailijakartta_1952": "Helsinki tourist map 1952",
+        "Helsingin_keskustan_kartta_1962": "Central Helsinki map 1962",
+        "Helsingfors_generalplan_for_stor_helsingfors_1923": "Greater Helsinki master plan 1923",
+        "Helsingin_kaupungin_keskiosien_yleiskaavaehdotus_1932": "Central Helsinki draft master plan 1932",
+        "Helsingin_yleiskaavaehdotus_1960": "Draft master plan 1960",
+        "Tarkistettu_maankaytto_v_1980_1972": "Revised land use for 1980 (1972)",
+        "Helsingin_yleiskaava_1992": "Master plan 1992"
       },
       "layer": {
         "Maalinnoitus_karttatekstit": "Unit names",

@@ -3,7 +3,7 @@ import { isModelFeature } from "../3dModels.types"
 import { isAhvenanmaaFeature } from "../ahvenanmaa.types"
 import {
   type FeatureLayer,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   type Language
 } from "../layers.types"
 import { isMaalinnoitusKarttatekstiFeature } from "../maalinnoitusHelsinki.types"
@@ -53,7 +53,7 @@ export function getFeatureIdentity(feature: MapFeature) {
 export function getFeatureLayer(feature: MapFeature): FeatureLayer {
   // Map labels have a layer but no register entry.
   if (isGeoJSONFeature(feature) && isMaalinnoitusKarttatekstiFeature(feature)) {
-    return HelsinkiLayer.Maalinnoitus_karttatekstit
+    return HelsinkiFortificationLayer.Maalinnoitus_karttatekstit
   }
   return getFeatureIdentity(feature).layer
 }

@@ -5,7 +5,7 @@ import sv from "../src/common/translations/sv.json"
 import en from "../src/common/translations/en.json"
 import {
   AhvenanmaaLayer,
-  HelsinkiLayer,
+  HelsinkiFortificationLayer,
   Language,
   MuseovirastoLayer,
   ViabundusLayer
@@ -161,7 +161,9 @@ test("Ahvenanmaa uses ESRI attributes and omits Null names", () => {
 
 test("Helsinki, Viabundus and Maiseman muisti keep distinct identifiers", () => {
   const unit = point("Maalinnoitus_yksikot.1", { id: 20 })
-  expect(getFeatureLayer(unit)).toBe(HelsinkiLayer.Maalinnoitus_yksikot)
+  expect(getFeatureLayer(unit)).toBe(
+    HelsinkiFortificationLayer.Maalinnoitus_yksikot
+  )
   expect(getFeatureRegisterID(unit)).toBe("20")
   const town = point("1", { type: "townOutline", nodesid: 123, name: "Rauma" })
   expect(getFeatureLayer(town)).toBe(ViabundusLayer.Viabundus)
@@ -206,7 +208,9 @@ test("maritime sites use MfornID and do not invent municipality or registry link
 
 test("Helsinki map labels have a layer but no register identity", () => {
   const label = point("Maalinnoitus_karttatekstit.123", { id: 123 })
-  expect(getFeatureLayer(label)).toBe(HelsinkiLayer.Maalinnoitus_karttatekstit)
+  expect(getFeatureLayer(label)).toBe(
+    HelsinkiFortificationLayer.Maalinnoitus_karttatekstit
+  )
   expect(() => getFeatureRegisterID(label)).toThrow("Tuntematon feature")
   expect(getFeatureName(i18n.t, label)).toBe("")
 })

@@ -4,7 +4,7 @@ import { containsCoordinate } from "ol/extent"
 import TileLayer from "ol/layer/Tile"
 import Projection from "ol/proj/Projection"
 import TileWMS, { Options } from "ol/source/TileWMS"
-import { HelsinkiLayer } from "../../common/layers.types"
+import { HelsinkiFortificationLayer } from "../../common/layers.types"
 import {
   MaalinnoitusFeature,
   MaalinnoitusFeatureInfoResult,
@@ -93,7 +93,8 @@ export default class HelsinkiTileLayer {
      */
     const selectedLayersWithoutTextLayer =
       settings.helsinki.selectedLayers.filter(
-        (layer) => layer !== HelsinkiLayer.Maalinnoitus_karttatekstit
+        (layer) =>
+          layer !== HelsinkiFortificationLayer.Maalinnoitus_karttatekstit
       )
 
     if (

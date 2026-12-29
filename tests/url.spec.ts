@@ -24,7 +24,7 @@ const location = { origin: "https://muinaismuistot.test", search: "", hash: "" }
 
 test.beforeAll(async () => {
   Object.defineProperty(globalThis, "window", {
-    value: { location },
+    value: { location, setTimeout },
     configurable: true
   })
   Object.defineProperty(globalThis, "navigator", {
@@ -429,4 +429,25 @@ test("Vantaa maps round-trip independently of Helsinki", () => {
     ...initialSettings.vantaa,
     enabled: true
   })
+})
+
+test("Helsinki map selection and visibility each update the shared URL", async () => {
+  const { createStore } = await import("../src/store")
+  const { actions } = await import("../src/store/settingsSlice")
+  const { registerURLListener } = await import("../src/url")
+  const store = createStore(initialSettings)
+  registerURLListener(store.startListening)
+
+  const photo = HelsinkiHistoricalMap.Ortoilmakuva_1932
+  store.dispatch(actions.selectHelsinkiHistoricalMap(photo))
+  await expect
+    .poll(() => getSettingsFromURL().helsinki.historicalMap)
+    .toBe(photo)
+  expect(getSettingsFromURL().helsinki.historicalMapEnabled).toBe(false)
+
+  store.dispatch(actions.enableHelsinkiHistoricalMap(true))
+  await expect
+    .poll(() => getSettingsFromURL().helsinki.historicalMapEnabled)
+    .toBe(true)
+  expect(getSettingsFromURL().helsinki.historicalMap).toBe(photo)
 })
