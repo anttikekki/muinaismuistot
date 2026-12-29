@@ -38,6 +38,7 @@ test("layer visibility changes only the requested group", () => {
     [LayerGroup.MaannousuInfo]: (s: Settings) => s.maannousuInfo,
     [LayerGroup.Museovirasto]: (s: Settings) => s.museovirasto,
     [LayerGroup.Ahvenanmaa]: (s: Settings) => s.ahvenanmaa,
+    [LayerGroup.Vantaa]: (s: Settings) => s.vantaa,
     [LayerGroup.Helsinki]: (s: Settings) => s.helsinki,
     [LayerGroup.Viabundus]: (s: Settings) => s.viabundus,
     [LayerGroup.Models]: (s: Settings) => s.models,

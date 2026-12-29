@@ -3,6 +3,7 @@ import {
   AhvenanmaaLayer,
   FeatureLayer,
   GtkLayer,
+  VantaaHistoricalMap,
   HelsinkiHistoricalMap,
   HelsinkiLayer,
   Language,
@@ -137,6 +138,12 @@ export interface Settings {
     url: {
       export: string
     }
+    opacity: number
+    enabled: boolean
+  }
+  vantaa: {
+    selectedLayer: VantaaHistoricalMap
+    url: { wms: string }
     opacity: number
     enabled: boolean
   }

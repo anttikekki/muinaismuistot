@@ -11,6 +11,7 @@ import { MaisemanMuistiLayerSelectionPanel } from "./component/MaisemanMuistiLay
 import { MMLMapLayerSelectionPanel } from "./component/MMLMapLayerSelectionPanel"
 import { ModelsLayerSelectionPanel } from "./component/ModelsLayerSelectionPanel"
 import { MuseovirastoLayerSelectionPanel } from "./component/MuseovirastoLayerSelectionPanel"
+import { VantaaMapLayerSelectionPanel } from "./component/VantaaMapLayerSelectionPanel"
 import { ViabundusMapLayerSelectionPanel } from "./component/ViabundusMapLayerSelectionPanel"
 
 export const SettingsPage: React.FC = () => {
@@ -24,6 +25,7 @@ export const SettingsPage: React.FC = () => {
         <MuseovirastoLayerSelectionPanel />
         <AhvenanmaaLayerSelectionPanel />
         <HelsinkiMapLayerSelectionPanel />
+        <VantaaMapLayerSelectionPanel />
         <ViabundusMapLayerSelectionPanel />
         <ModelsLayerSelectionPanel />
         <MaisemanMuistiLayerSelectionPanel />

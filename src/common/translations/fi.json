@@ -41,6 +41,7 @@
       "Ahvenanmaan paikallishallinto": "Ahvenanmaan paikallishallinto",
       "Geologian tutkimuskeskus": "Geologian tutkimuskeskus",
       "Helsingin kaupunki": "Helsingin kaupunki",
+      "Vantaan kaupunki": "Vantaan kaupunki",
       "viabundus": "Viabundus-projekti",
       "Maannousu.info": "Maannousu.info"
     }
@@ -61,6 +62,7 @@
       "ahvenanmaa": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "gtk": "© Geologian tutkimuskeskus",
       "helsinki": "© Helsingin kaupunki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
+      "vantaa": "© Vantaan kaupunki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "maannousuInfo": "Maannousu.info (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "viabundus": "© Viabundus-projekti (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)",
       "models": "Kulttuuriperinnön 3D-mallit (mallikohtaiset lisenssit)",
@@ -80,6 +82,7 @@
       "ahvenanmaa": "Realiaikaisesti",
       "gtk": "Realiaikaisesti",
       "helsinki": "Realiaikaisesti",
+      "vantaa": "Realiaikaisesti",
       "viabundus": "Manuaalisesti. Nyt käytössä on aineiston versio 2.1, joka on julkaistu 1.12.2026",
       "Maannousu.info": "Realiaikaisesti"
     },
@@ -110,6 +113,7 @@
       "gtk": "Muinaisrantojen ja maaperän aineistot haetaan Geologian tutkimuskeskuksen <a href='https://www.gtk.fi/palvelut/aineistot-ja-verkkopalvelut/rajapintapalvelut/maapera-karttatasot-wms-rajapinnassa/' target='_blank'>avoimen WMS-rajapinnan</a> kautta. Muinaisrantojen paikkatietoaineisto on julkaistu <a href='https://www.gtk.fi/peruslisenssi/' target='_blank'>peruslisenssillä</a> (erillislupa aineiston käyttöön saatu 15.1.2021). Maaperän  paikkatietoaineisto on julkaistu <a href='https://www.gtk.fi/avoin-lisenssi/' target='_blank'>avoimella lisenssillä</a> (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC By 4.0</a>).",
       "maannousuInfo": "Maannousu.info sivuston maannousua kuvaava kartta <a href='https://maannousu.info/integration' target='_blank'>avoimen GeoTIFF-rajapinnan</a> kautta (paikkatietoaineisto on julkaistu <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC By 4.0 -lisenssillä</a>).",
       "helsinki": "Helsingin ensimmäisen maailmansodan aikaisten maalinnoitusten aineisto haetaan Helsingin kaupungin <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>avoimen WMS-rajapinnan</a> kautta (paikkatietoaineisto on julkaistu <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC By 4.0 -lisenssillä</a>). Historialliset kartat haetaan samasta Helsingin kaupungin WMS-palvelusta.",
+      "vantaa": "Vantaan kaupunki tarjoaa <a href='https://hri.fi/data/fi/dataset/vantaan-historialliset-kartat' target='_blank'>historialliset karttansa</a> ja <a href='https://hri.fi/data/fi/dataset/vantaan-ortoilmakuvat' target='_blank'>vuoden 1954 ortoilmakuvan</a> avoimen WMS-rajapintansa kautta. Aineistot on julkaistu <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>CC BY 4.0 -lisenssillä</a>.",
       "viabundus": "Viabundus-projektin aineisto keskiaikaisesta tieverkosta ja asutuksesta on ladattu <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>projektin sivustolta</a> (versio 2.1) ja sitä muokattu. Alkuperäinen ja muokattu paikkatietoaineisto on julkaistu <a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi' target='_blank'>CC BY-SA 4.0 -lisenssillä</a>. Muokatun aineiston voi ladata GeoJSON-muodossa osoitteesta <a href='./viabundus/Viabundus-finland.geojson' target='_blank'>muinaismuistot.info/viabundus/Viabundus-finland.geojson</a>.",
       "maisemanmuisti": "Maiseman muisti - Valtakunnallisesti merkittävät muinaisjäännökset -kirjan paikkatieto on <a href='./maisemanmuisti/' target='_blank'>tietokannasta</a> johon on koottu kirjan listaamat 205 kohdetta. Kirjan sisällön tekijanoikeus on Museovirastolla, jolta on kysytty lupa aineiston käyttöön.",
       "3DModels": "3D-mallit ovat avoimesta <a href='./3d/' target='_blank'>tietokannasta</a>, joka listaa harrastajien sekä virallisen toimijoiden (museot, Museovirasto, Ahvenanmaan paikallioshallinto) tekemiä 3D-mallinnuksia. Mallien lisenssit on listattu tietokannassa mallikohtaisesti.",
@@ -117,7 +121,7 @@
     },
     "versionHistory": {
       "title": "Versiohistoria",
-      "2026-12": "<p>Lisätty seitsemän historiallista karttaa Helsingistä vuosilta 1749–1878. Löydät kartat asetuksista kohdasta Helsingin kaupungin aineistot → Historialliset kartat.</p>",
+      "2026-12": "<p>Lisätty seitsemän historiallista karttaa Helsingistä vuosilta 1749–1878. Löydät kartat asetuksista kohdasta Helsingin kaupungin aineistot → Historialliset kartat.</p><p>Lisätty Vantaan kaupungin historiallisia karttoja, kuten Kuninkaan kartasto ja Senaatin kartta.</p>",
       "2026-08": "<p>Museoviraston kartta-aineisto haetaan nyt palvelun omasta aineistokopiosta, joka päivitetään kerran vuorokaudessa. Muutos nopeuttaa kartan, haun ja kohdetietojen käyttöä.</p>",
       "2026-05": "<p>Lisätty linkki <a href='https://finna.fi' target='_blank'>Finna.fi</a> sivustolle, jos muinaisjäännöksestä on kuvia Finnassa.</p><p>Parannettu 3D-mallien ikonien korostusta lisäämällä paksumpi musta kehys.</p>",
       "2025-10": "<p>Lisätty <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>Viabundus-hankkeen</a> aineisto.</p><p>Lisätty Museoviraston muinaisjäännösrekisterin löytöpaikat, havaintokohteet, mahdolliset muinaisjäännökset, luonnonmuodostumat, poistetut muinaisjäännökset, muut kohteet ja alakohteet.</p><p>Kartalla linkitetty kohde näkyy korostettuna kohdelistauksessa. Sille on myös erillinen kontrollipainike kartan vasemmassa reunassa.</p><p>Lisätty sivustolle englanninkielinen käännös.</p>",
@@ -219,6 +223,23 @@
     "ahvenanmaa": {
       "title": "Ahvenanmaan paikallishallinnon aineistot",
       "licence": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
+    },
+    "vantaa": {
+      "title": "Vantaan kaupungin aineistot",
+      "historicalMap": "Historialliset kartat",
+      "layer": {
+        "pitajankartta_1749": "Pitäjänkartta 1749",
+        "kuninkaankartta": "Kuninkaan kartasto 1776–1805",
+        "senaattikartta_1872": "Senaatin kartta 1872",
+        "pitajankartta_1933": "Pitäjänkartta 1933",
+        "Tikkurila_1950_rakennussuunnitelma": "Tikkurilan rakennussuunnitelma 1950",
+        "orto_1954": "Ortoilmakuva 1954",
+        "osoitekartta1958": "Osoitekartta 1958",
+        "peruskartta_1958": "Peruskartta 1958",
+        "peruskartta_1967": "Peruskartta 1967",
+        "maalajikartta_mv": "Maalajikartta 1980-luvulta",
+        "vantaantilat_1983": "Vantaan tilat 1983"
+      }
     },
     "helsinki": {
       "historicalMap": "Historialliset kartat",

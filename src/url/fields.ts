@@ -154,6 +154,14 @@ export const fields = [
     enable(LayerGroup.Ahvenanmaa)
   ),
   field(
+    "vantaaHistoricalMap",
+    (s) => s.vantaa.selectedLayer,
+    (layer) =>
+      actions.selectVisibleLayers({ layerGroup: LayerGroup.Vantaa, layer })
+  ),
+  field("vantaaEnabled", (s) => s.vantaa.enabled, enable(LayerGroup.Vantaa)),
+  field("vantaaOpacity", (s) => s.vantaa.opacity, opacity(LayerGroup.Vantaa)),
+  field(
     "helsinkiHistoricalMapEnabled",
     (s) => s.helsinki.historicalMapEnabled,
     actions.enableHelsinkiHistoricalMap

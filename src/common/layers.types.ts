@@ -12,6 +12,7 @@ export enum LayerGroup {
   Museovirasto = "Museovirasto",
   Ahvenanmaa = "Ahvenanmaa",
   Helsinki = "Helsinki",
+  Vantaa = "Vantaa",
   Models = "Models",
   MaisemanMuisti = "MaisemanMuisti",
   Viabundus = "Viabundus"
@@ -188,6 +189,20 @@ export enum MaisemanMuistiLayer {
 export enum GtkLayer {
   muinaisrannat = "muinaisrannat",
   maapera_200k_maalaji = "maapera_200k_maalaji"
+}
+
+export enum VantaaHistoricalMap {
+  pitajankartta_1749 = "pitajankartta_1749",
+  kuninkaankartta = "kuninkaankartta",
+  senaattikartta_1872 = "senaattikartta_1872",
+  pitajankartta_1933 = "pitajankartta_1933",
+  Tikkurila_1950_rakennussuunnitelma = "Tikkurila_1950_rakennussuunnitelma",
+  orto_1954 = "orto_1954",
+  osoitekartta1958 = "osoitekartta1958",
+  peruskartta_1958 = "peruskartta_1958",
+  peruskartta_1967 = "peruskartta_1967",
+  maalajikartta_mv = "maalajikartta_mv",
+  vantaantilat_1983 = "vantaantilat_1983"
 }
 
 export enum HelsinkiHistoricalMap {

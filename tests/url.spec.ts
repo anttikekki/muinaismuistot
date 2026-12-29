@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import {
   AhvenanmaaLayer,
+  VantaaHistoricalMap,
   HelsinkiHistoricalMap,
   Language,
   MaannousuInfoLayer,
@@ -410,4 +411,22 @@ test("hidden Helsinki fortifications serialize as an empty selection", () => {
     updateSettingsToURL(initialSettings, settings)
     expect(parseURLParams()).toEqual({ helsinkiFortificationLayer: "none" })
   }
+})
+
+test("Vantaa maps round-trip independently of Helsinki", () => {
+  for (const selectedLayer of Object.values(VantaaHistoricalMap)) {
+    const vantaa = {
+      ...initialSettings.vantaa,
+      selectedLayer,
+      enabled: true,
+      opacity: 0.45
+    }
+    updateSettingsToURL(initialSettings, { ...initialSettings, vantaa })
+    expect(getSettingsFromURL()).toEqual({ ...initialSettings, vantaa })
+  }
+  location.hash = "#vantaaHistoricalMap=unknown&vantaaEnabled=true"
+  expect(getSettingsFromURL().vantaa).toEqual({
+    ...initialSettings.vantaa,
+    enabled: true
+  })
 })

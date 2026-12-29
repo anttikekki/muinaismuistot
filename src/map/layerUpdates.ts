@@ -26,6 +26,7 @@ export function registerLayerListeners(
     [LayerGroup.MaannousuInfo]: [maannousu, glacial],
     [LayerGroup.Museovirasto]: [museovirasto],
     [LayerGroup.Ahvenanmaa]: [ahvenanmaa],
+    [LayerGroup.Vantaa]: [layers.vantaa],
     [LayerGroup.Helsinki]: [helsinki],
     [LayerGroup.Models]: [layers.models],
     [LayerGroup.MaisemanMuisti]: [layers.maisemanMuisti],
@@ -40,6 +41,9 @@ export function registerLayerListeners(
         break
       case LayerGroup.MMLVanhatKartat:
         historical.selectedMaanmittauslaitosVanhatKartatLayerChanged(settings)
+        break
+      case LayerGroup.Vantaa:
+        layers.vantaa.selectedLayerChanged(settings)
         break
       case LayerGroup.GTK:
         gtk.selectedGTKLayersChanged(settings)

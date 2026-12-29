@@ -1,6 +1,7 @@
 import {
   AhvenanmaaLayer,
   GtkLayer,
+  VantaaHistoricalMap,
   HelsinkiHistoricalMap,
   HelsinkiLayer,
   Language,
@@ -137,6 +138,12 @@ export const initialSettings: Settings = {
         "https://gtkdata.gtk.fi/arcgis/rest/services/Rajapinnat/GTK_Maapera_WMS/MapServer"
     },
     opacity: 0.7,
+    enabled: false
+  },
+  vantaa: {
+    selectedLayer: VantaaHistoricalMap.kuninkaankartta,
+    url: { wms: "https://gis.vantaa.fi/geoserver/wms" },
+    opacity: 0.8,
     enabled: false
   },
   helsinki: {
