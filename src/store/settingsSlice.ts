@@ -27,6 +27,7 @@ function layerSettings(state: Settings) {
     [LayerGroup.MaannousuInfo]: state.maannousuInfo,
     [LayerGroup.Museovirasto]: state.museovirasto,
     [LayerGroup.Ahvenanmaa]: state.ahvenanmaa,
+    [LayerGroup.Espoo]: state.espoo,
     [LayerGroup.Vantaa]: state.vantaa,
     [LayerGroup.Turku]: state.turku,
     [LayerGroup.Helsinki]: state.helsinki,
@@ -79,6 +80,9 @@ const settingsSlice = createSlice({
           break
         case LayerGroup.Museovirasto:
           state.museovirasto.selectedLayers = payload.layers
+          break
+        case LayerGroup.Espoo:
+          state.espoo.selectedLayer = payload.layer
           break
         case LayerGroup.Vantaa:
           state.vantaa.selectedLayer = payload.layer

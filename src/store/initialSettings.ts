@@ -1,6 +1,7 @@
 import {
   AhvenanmaaLayer,
   GtkLayer,
+  EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
   HelsinkiHistoricalMap,
@@ -144,6 +145,12 @@ export const initialSettings: Settings = {
   turku: {
     selectedLayer: TurkuHistoricalMap.aerial_1939,
     url: { wms: "https://turku.asiointi.fi/TeklaOGCWeb/WMS.ashx" },
+    opacity: 0.8,
+    enabled: false
+  },
+  espoo: {
+    selectedLayer: EspooHistoricalMap.Kartta_1958,
+    url: { wms: "https://kartat.espoo.fi/teklaogcweb/WMS.ashx" },
     opacity: 0.8,
     enabled: false
   },

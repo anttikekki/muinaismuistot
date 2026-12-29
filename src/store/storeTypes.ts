@@ -3,6 +3,7 @@ import {
   AhvenanmaaLayer,
   FeatureLayer,
   GtkLayer,
+  EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
   HelsinkiHistoricalMap,
@@ -139,6 +140,12 @@ export interface Settings {
     url: {
       export: string
     }
+    opacity: number
+    enabled: boolean
+  }
+  espoo: {
+    selectedLayer: EspooHistoricalMap
+    url: { wms: string }
     opacity: number
     enabled: boolean
   }

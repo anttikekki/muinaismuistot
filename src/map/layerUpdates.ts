@@ -26,6 +26,7 @@ export function registerLayerListeners(
     [LayerGroup.MaannousuInfo]: [maannousu, glacial],
     [LayerGroup.Museovirasto]: [museovirasto],
     [LayerGroup.Ahvenanmaa]: [ahvenanmaa],
+    [LayerGroup.Espoo]: [layers.espoo],
     [LayerGroup.Vantaa]: [layers.vantaa],
     [LayerGroup.Turku]: [layers.turku],
     [LayerGroup.Helsinki]: [helsinki],
@@ -42,6 +43,9 @@ export function registerLayerListeners(
         break
       case LayerGroup.MMLVanhatKartat:
         historical.selectedMaanmittauslaitosVanhatKartatLayerChanged(settings)
+        break
+      case LayerGroup.Espoo:
+        layers.espoo.selectedLayerChanged(settings)
         break
       case LayerGroup.Vantaa:
         layers.vantaa.selectedLayerChanged(settings)

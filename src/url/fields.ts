@@ -154,6 +154,14 @@ export const fields = [
     enable(LayerGroup.Ahvenanmaa)
   ),
   field(
+    "espooHistoricalMap",
+    (s) => s.espoo.selectedLayer,
+    (layer) =>
+      actions.selectVisibleLayers({ layerGroup: LayerGroup.Espoo, layer })
+  ),
+  field("espooEnabled", (s) => s.espoo.enabled, enable(LayerGroup.Espoo)),
+  field("espooOpacity", (s) => s.espoo.opacity, opacity(LayerGroup.Espoo)),
+  field(
     "vantaaHistoricalMap",
     (s) => s.vantaa.selectedLayer,
     (layer) =>

@@ -33,6 +33,7 @@ export const MapAttribution: React.FC = () => {
         settings.gtk.enabled && settings.gtk.selectedLayers.length > 0
           ? "gtk"
           : undefined,
+        settings.espoo.enabled ? "espoo" : undefined,
         settings.vantaa.enabled ? "vantaa" : undefined,
         settings.turku.enabled ? "turku" : undefined,
         hasVisibleHelsinkiLayers(settings.helsinki) ? "helsinki" : undefined,

@@ -47,6 +47,11 @@ export function createLayers(
           settings.museovirasto.url.worker
         )
       : new MuseovirastoTileLayer(settings, updateTileLoadingStatus)
+  const espoo = new CityHistoricalMapLayer(
+    "espoo",
+    settings,
+    updateTileLoadingStatus
+  )
   const vantaa = new CityHistoricalMapLayer(
     "vantaa",
     settings,
@@ -68,6 +73,7 @@ export function createLayers(
     basemap,
     gtk,
     historical,
+    espoo,
     vantaa,
     turku,
     ahvenanmaa,
@@ -97,6 +103,7 @@ export function createLayers(
     basemap,
     gtk,
     historical,
+    espoo,
     vantaa,
     turku,
     ahvenanmaa,

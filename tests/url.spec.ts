@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import {
   AhvenanmaaLayer,
+  EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
   HelsinkiHistoricalMap,
@@ -414,6 +415,23 @@ test("hidden Helsinki fortifications serialize as an empty selection", () => {
   }
 })
 
+test("Espoo maps round-trip independently of Helsinki", () => {
+  for (const selectedLayer of Object.values(EspooHistoricalMap)) {
+    const espoo = {
+      ...initialSettings.espoo,
+      selectedLayer,
+      enabled: true,
+      opacity: 0.45
+    }
+    updateSettingsToURL(initialSettings, { ...initialSettings, espoo })
+    expect(getSettingsFromURL()).toEqual({ ...initialSettings, espoo })
+  }
+  location.hash = "#espooHistoricalMap=unknown&espooEnabled=true"
+  expect(getSettingsFromURL().espoo).toEqual({
+    ...initialSettings.espoo,
+    enabled: true
+  })
+})
 test("Vantaa maps round-trip independently of Helsinki", () => {
   for (const selectedLayer of Object.values(VantaaHistoricalMap)) {
     const vantaa = {

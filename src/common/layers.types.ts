@@ -12,6 +12,7 @@ export enum LayerGroup {
   Museovirasto = "Museovirasto",
   Ahvenanmaa = "Ahvenanmaa",
   Helsinki = "Helsinki",
+  Espoo = "Espoo",
   Vantaa = "Vantaa",
   Turku = "Turku",
   Models = "Models",
@@ -218,6 +219,16 @@ export enum TurkuHistoricalMap {
   aerial_1976 = "Turku ilmakuva 1976",
   aerial_1986 = "Turku ilmakuva 1986",
   aerial_1998 = "Turku ilmakuva 1998"
+}
+
+export enum EspooHistoricalMap {
+  Kartta_1958 = "Kartta_1958",
+  Opaskartta_1973 = "Opaskartta_1973",
+  Opaskartta_1976 = "Opaskartta_1976",
+  Ortokartta_1950 = "Ortokartta_1950",
+  Ortokartta_1969 = "Ortokartta_1969",
+  Ortokartta_1976 = "Ortokartta_1976",
+  Ortokartta_1996 = "Ortokartta_1996"
 }
 
 export enum VantaaHistoricalMap {

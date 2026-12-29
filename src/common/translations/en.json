@@ -41,6 +41,7 @@
       "Ahvenanmaan paikallishallinto": "Government of Åland",
       "Geologian tutkimuskeskus": "Geological Survey of Finland",
       "Helsingin kaupunki": "City of Helsinki",
+      "Espoon kaupunki": "City of Espoo",
       "Vantaan kaupunki": "City of Vantaa",
       "Turun kaupunki": "City of Turku",
       "viabundus": "Viabundus project",
@@ -63,6 +64,7 @@
       "ahvenanmaa": "© Government of Åland (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
       "gtk": "© Geological Survey of Finland",
       "helsinki": "© City of Helsinki (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
+      "espoo": "© City of Espoo · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
       "vantaa": "© City of Vantaa (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
       "turku": "© City of Turku (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
       "maannousuInfo": "Maannousu.info (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
@@ -84,6 +86,7 @@
       "ahvenanmaa": "In real time",
       "gtk": "In real time",
       "helsinki": "In real time",
+      "espoo": "In real time",
       "vantaa": "In real time",
       "turku": "In real time",
       "viabundus": "Updated manually. Currently using dataset version 2.1, published on 1 December 2026",
@@ -116,6 +119,7 @@
       "gtk": "Shoreline displacement and soil data are retrieved via the Geological Survey of Finland’s <a href='https://www.gtk.fi/palvelut/aineistot-ja-verkkopalvelut/rajapintapalvelut/maapera-karttatasot-wms-rajapinnassa/' target='_blank'>open WMS interface</a>. The ancient shoreline dataset is published under a <a href='https://www.gtk.fi/peruslisenssi/' target='_blank'>basic licence</a> (special permission for use granted 15 January 2021). The soil dataset is published under an <a href='https://www.gtk.fi/avoin-lisenssi/' target='_blank'>open licence</a> (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC BY 4.0</a>).",
       "maannousuInfo": "The Maannousu.info shoreline displacement map is retrieved via an <a href='https://maannousu.info/integration' target='_blank'>open GeoTIFF interface</a> (data published under a <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC BY 4.0 licence</a>).",
       "helsinki": "The City of Helsinki provides <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>First World War fortifications</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-kartat' target='_blank'>historical maps</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-opaskartat' target='_blank'>guide maps</a> and <a href='https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat' target='_blank'>orthophotos</a> through its open WMS service. These datasets are available under the <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank'>CC BY 4.0 licence</a>.",
+      "espoo": "The City of Espoo WMS service provides the <a href='https://hri.fi/data/fi/dataset/espoon-kartta-vuodelta-1958' target='_blank'>1958 map</a>, guide maps from <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1973' target='_blank'>1973</a> and <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1976' target='_blank'>1976</a>, and <a href='https://hri.fi/data/fi/dataset/espoon-ja-kauniaisten-ortoilmakuvat' target='_blank'>orthophotos</a>. © City of Espoo · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
       "vantaa": "The City of Vantaa provides <a href='https://hri.fi/data/fi/dataset/vantaan-historialliset-kartat' target='_blank'>its historical maps</a> and <a href='https://hri.fi/data/fi/dataset/vantaan-ortoilmakuvat' target='_blank'>the 1954 orthophoto</a> through its open WMS service. These datasets are available under the <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank'>CC BY 4.0 licence</a>.",
       "turku": "Historical maps and aerial photos of Turku come from the <a href='https://www.turku.fi/tietoa-turusta/kartat-ja-paikkatieto' target='_blank'>City of Turku WMS service</a>. © City of Turku (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
       "viabundus": "The Viabundus project dataset of medieval roads and settlements was downloaded from the <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>project website</a> (version 2.1) and edited. Both the original and modified spatial datasets are published under a <a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi' target='_blank'>CC BY-SA 4.0 licence</a>. The modified dataset can be downloaded in GeoJSON format at <a href='./viabundus/Viabundus-finland.geojson' target='_blank'>muinaismuistot.info/viabundus/Viabundus-finland.geojson</a>.",
@@ -125,7 +129,7 @@
     },
     "versionHistory": {
       "title": "Version history",
-      "2026-12": "<p>Added historical maps of Helsinki from 1749–1999 and orthophotos from 1932–1998.</p><p>Added historical maps from the City of Vantaa, including the King’s Atlas and the Senate map.</p><p>Added historical maps and aerial photos of Turku from 1939–1998.</p>",
+      "2026-12": "<p>Added historical maps of Helsinki from 1749–1999 and orthophotos from 1932–1998.</p><p>Added historical maps from the City of Vantaa, including the King’s Atlas and the Senate map.</p><p>Added historical maps and aerial photos of Turku from 1939–1998.</p><p>Added historical maps and aerial photos of Espoo from 1950–1996.</p>",
       "2026-08": "<p>The Finnish Heritage Agency's map data is now retrieved from the service's own copy, which is updated once a day. This makes the map, search and site details faster to use.</p>",
       "2026-05": "<p>Added a link to the <a href='https://finna.fi' target='_blank'>Finna.fi</a> website, if there are images of the archaeological site/relic on Finna.</p><p>Improved the highlighting of 3D model icons by adding a thicker black border.</p>",
       "2025-10": "<p>Added dataset from the <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>Viabundus project</a>.</p><p>Added find spots, observation sites, potential ancient monuments, natural formations, removed monuments, other sites and subsites from the Finnish Heritage Agency’s Ancient Monument Register.</p><p>The linked feature on the map is now highlighted in the site list. A dedicated control button for it has also been added to the left side of the map.</p><p>Added English translation of the website.</p>",
@@ -235,6 +239,19 @@
       "master": "Master plans",
       "aerial": "Aerial photos",
       "coverage": "Coverage varies by year. The 1956 and 1967 photos do not cover the city centre."
+    },
+    "espoo": {
+      "title": "City of Espoo datasets",
+      "historicalMap": "Historical maps and aerial photos",
+      "layer": {
+        "Kartta_1958": "Espoo map 1958",
+        "Opaskartta_1973": "Guide map 1973",
+        "Opaskartta_1976": "Guide map 1976",
+        "Ortokartta_1950": "Orthophoto 1950",
+        "Ortokartta_1969": "Orthophoto 1969 (eastern Espoo)",
+        "Ortokartta_1976": "Orthophoto 1976",
+        "Ortokartta_1996": "Orthophoto 1996"
+      }
     },
     "vantaa": {
       "title": "City of Vantaa datasets",

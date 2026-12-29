@@ -4,6 +4,12 @@ import type { Settings } from "../../store/storeTypes"
 
 // EPSG:3067 bounds and request options from the cities' WMS capabilities.
 const services = {
+  espoo: {
+    extent: [359624, 6658837, 384851, 6699144],
+    prefix: "",
+    params: { VERSION: "1.1.1" },
+    serverType: undefined
+  },
   vantaa: {
     extent: [356616, 6663269, 416304, 6724560],
     prefix: "historia:",
