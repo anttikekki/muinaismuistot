@@ -33,6 +33,10 @@ export const MapAttribution: React.FC = () => {
         settings.gtk.enabled && settings.gtk.selectedLayers.length > 0
           ? "gtk"
           : undefined,
+        settings.lounaistieto.enabled &&
+        settings.lounaistieto.selectedLayers.length > 0
+          ? "lounaistieto"
+          : undefined,
         settings.espoo.enabled ? "espoo" : undefined,
         settings.vantaa.enabled ? "vantaa" : undefined,
         settings.turku.enabled ? "turku" : undefined,

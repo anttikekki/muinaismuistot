@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test"
 import {
   AhvenanmaaLayer,
+  LounaistietoHistoricalMap,
+  LounaistietoLayer,
   EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
@@ -487,4 +489,25 @@ test("Turku historical maps round-trip with their WMS names and independent sett
     ...initialSettings.turku,
     enabled: true
   })
+})
+
+test("Lounaistieto preserves the map choice independently of visible layers", () => {
+  for (const historicalMap of Object.values(LounaistietoHistoricalMap)) {
+    for (const selectedLayers of [
+      [],
+      [LounaistietoLayer.Roads],
+      [LounaistietoLayer.Shoreline],
+      Object.values(LounaistietoLayer)
+    ]) {
+      const lounaistieto = {
+        ...initialSettings.lounaistieto,
+        historicalMap,
+        selectedLayers,
+        enabled: true,
+        opacity: 0.4
+      }
+      updateSettingsToURL(initialSettings, { ...initialSettings, lounaistieto })
+      expect(getSettingsFromURL().lounaistieto).toEqual(lounaistieto)
+    }
+  }
 })

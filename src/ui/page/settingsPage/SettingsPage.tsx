@@ -5,6 +5,7 @@ import { PageId } from "../../../store/storeTypes"
 import { Page } from "../Page"
 import { AhvenanmaaLayerSelectionPanel } from "./component/AhvenanmaaLayerSelectionPanel"
 import { GTKMapLayerSelectionPanel } from "./component/GTKMapLayerSelectionPanel"
+import { LounaistietoMapLayerSelectionPanel } from "./component/LounaistietoMapLayerSelectionPanel"
 import { HelsinkiMapLayerSelectionPanel } from "./component/HelsinkiMapLayerSelectionPanel"
 import { MaannousuInfoLayerSettingsPanel } from "./component/MaannousuInfoLayerSettingsPanel"
 import { MaisemanMuistiLayerSelectionPanel } from "./component/MaisemanMuistiLayerSelectionPanel"
@@ -26,6 +27,7 @@ export const SettingsPage: React.FC = () => {
         <MaannousuInfoLayerSettingsPanel />
         <MuseovirastoLayerSelectionPanel />
         <AhvenanmaaLayerSelectionPanel />
+        <LounaistietoMapLayerSelectionPanel />
         <HelsinkiMapLayerSelectionPanel />
         <EspooMapLayerSelectionPanel />
         <VantaaMapLayerSelectionPanel />

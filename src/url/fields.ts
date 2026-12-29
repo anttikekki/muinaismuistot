@@ -154,6 +154,30 @@ export const fields = [
     enable(LayerGroup.Ahvenanmaa)
   ),
   field(
+    "lounaistietoHistoricalMap",
+    (s) => s.lounaistieto.historicalMap,
+    actions.selectLounaistietoHistoricalMap
+  ),
+  field(
+    "lounaistietoLayer",
+    (s) => s.lounaistieto.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Lounaistieto,
+        layers
+      })
+  ),
+  field(
+    "lounaistietoEnabled",
+    (s) => s.lounaistieto.enabled,
+    enable(LayerGroup.Lounaistieto)
+  ),
+  field(
+    "lounaistietoOpacity",
+    (s) => s.lounaistieto.opacity,
+    opacity(LayerGroup.Lounaistieto)
+  ),
+  field(
     "espooHistoricalMap",
     (s) => s.espoo.selectedLayer,
     (layer) =>

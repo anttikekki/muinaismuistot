@@ -3,6 +3,8 @@ import {
   AhvenanmaaLayer,
   FeatureLayer,
   GtkLayer,
+  LounaistietoHistoricalMap,
+  LounaistietoLayer,
   EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
@@ -140,6 +142,13 @@ export interface Settings {
     url: {
       export: string
     }
+    opacity: number
+    enabled: boolean
+  }
+  lounaistieto: {
+    url: { kalmberg: string; senate: string; satakunta: string }
+    historicalMap: LounaistietoHistoricalMap
+    selectedLayers: LounaistietoLayer[]
     opacity: number
     enabled: boolean
   }

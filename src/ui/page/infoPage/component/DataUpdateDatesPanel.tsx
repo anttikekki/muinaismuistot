@@ -95,6 +95,10 @@ export const DataUpdateDatesPanel: React.FC = () => {
             {t(`info.dataUpdates.helsinki`)}
           </li>
           <li>
+            <b>{t(`common.organization.Lounaistieto`)}:</b>{" "}
+            {t(`info.dataUpdates.lounaistieto`)}
+          </li>
+          <li>
             <b>{t(`common.organization.Espoon kaupunki`)}:</b>{" "}
             {t(`info.dataUpdates.espoo`)}
           </li>

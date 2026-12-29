@@ -1,6 +1,8 @@
 import {
   AhvenanmaaLayer,
   GtkLayer,
+  LounaistietoHistoricalMap,
+  LounaistietoLayer,
   EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
@@ -145,19 +147,30 @@ export const initialSettings: Settings = {
   turku: {
     selectedLayer: TurkuHistoricalMap.aerial_1939,
     url: { wms: "https://turku.asiointi.fi/TeklaOGCWeb/WMS.ashx" },
-    opacity: 0.8,
+    opacity: 1,
+    enabled: false
+  },
+  lounaistieto: {
+    url: {
+      kalmberg: "https://geoserver.lounaistieto.fi/geoserver/vsl_rasterit/ows",
+      senate: "https://geoserver.lounaistieto.fi/geoserver/senaatinkartat/wms",
+      satakunta: "https://geoserver.lounaistieto.fi/geoserver/satakunta/ows"
+    },
+    historicalMap: LounaistietoHistoricalMap.Kalmberg,
+    selectedLayers: [LounaistietoLayer.HistoricalMap],
+    opacity: 1,
     enabled: false
   },
   espoo: {
     selectedLayer: EspooHistoricalMap.Kartta_1958,
     url: { wms: "https://kartat.espoo.fi/teklaogcweb/WMS.ashx" },
-    opacity: 0.8,
+    opacity: 1,
     enabled: false
   },
   vantaa: {
     selectedLayer: VantaaHistoricalMap.kuninkaankartta,
     url: { wms: "https://gis.vantaa.fi/geoserver/wms" },
-    opacity: 0.8,
+    opacity: 1,
     enabled: false
   },
   helsinki: {
@@ -171,7 +184,7 @@ export const initialSettings: Settings = {
     url: {
       wms: "https://kartta.hel.fi/ws/geoserver/avoindata/wms"
     },
-    opacity: 0.8,
+    opacity: 1,
     enabled: true
   }
 }

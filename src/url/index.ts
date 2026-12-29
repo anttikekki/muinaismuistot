@@ -10,6 +10,7 @@ export function registerURLListener(startListening: StartListening) {
       actions.changeLanguage,
       actions.changeLayerOpacity,
       actions.selectVisibleLayers,
+      actions.selectLounaistietoHistoricalMap,
       actions.selectHelsinkiHistoricalMap,
       actions.enableHelsinkiHistoricalMap,
       actions.enableLayerGroup,

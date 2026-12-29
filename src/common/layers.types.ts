@@ -11,6 +11,7 @@ export enum LayerGroup {
   MaannousuInfo = "MaannousuInfo",
   Museovirasto = "Museovirasto",
   Ahvenanmaa = "Ahvenanmaa",
+  Lounaistieto = "Lounaistieto",
   Helsinki = "Helsinki",
   Espoo = "Espoo",
   Vantaa = "Vantaa",
@@ -219,6 +220,18 @@ export enum TurkuHistoricalMap {
   aerial_1976 = "Turku ilmakuva 1976",
   aerial_1986 = "Turku ilmakuva 1986",
   aerial_1998 = "Turku ilmakuva 1998"
+}
+
+export enum LounaistietoHistoricalMap {
+  Kalmberg = "kalmberg",
+  Satakunta = "satakunta_senaatinkartat",
+  VarsinaisSuomi = "varsinais-suomi_senaatinkartat"
+}
+
+export enum LounaistietoLayer {
+  HistoricalMap = "historicalMap",
+  Roads = "satakunta_maantiet",
+  Shoreline = "satakunta_rantaviiva_1900"
 }
 
 export enum EspooHistoricalMap {
