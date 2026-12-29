@@ -20,6 +20,7 @@ export type LounaistietoFeature = Feature<
     description?: string
     identifier?: string
     sourceMap?: string
+    symbolCategory?: string
     yPakki?: {
       url: string
       direct: boolean
@@ -54,22 +55,43 @@ export function readLounaistietoFeature(
     }
   }
   const isLandscapeHistory = sourceLayer === MapName.LandscapeHistory
+  function landscapeFields() {
+    const categoryField = geometry.type.endsWith("Polygon")
+      ? "kohde_fi"
+      : "kohteet_fi"
+    const symbolCategory = properties?.[categoryField]
+    const landscapeName = text("nimi")
+    const mapTitle = text("kartan_nim", "kartans_na")
+    const sourceMap = text("lähdekart", "källkarto", "lahdekarta", "lahdekart2")
+    // The merged layers sometimes put the source map's heading in the name field.
+    const shortName = ["tarkennus", "preciserin", "muu_nimi", "nimi"]
+      .map((key) => text(key))
+      .find(
+        (value) =>
+          value &&
+          value.length <= 100 &&
+          value !== mapTitle &&
+          value !== sourceMap
+      )
+    return {
+      name: shortName,
+      type: text(categoryField, "kohde_fi", "karttecken", "karttamerk"),
+      symbolCategory:
+        typeof symbolCategory === "string" && symbolCategory.trim()
+          ? symbolCategory
+          : text("kohde_fi", "karttamerk"),
+      municipality: text("kunta", "kommun"),
+      village: text("kylä", "kyla", "by", "by_"),
+      sourceMap,
+      description:
+        mapTitle ??
+        (landscapeName && landscapeName.length > 100
+          ? landscapeName
+          : undefined)
+    }
+  }
   const fields = isLandscapeHistory
-    ? {
-        name: text(
-          "nimi",
-          "tarkennus",
-          "preciserin",
-          "muu_nimi",
-          "kohde_fi",
-          "karttecken"
-        ),
-        type: text("kohde_fi", "karttecken", "karttamerk"),
-        municipality: text("kunta", "kommun"),
-        village: text("kylä", "by"),
-        sourceMap: text("lähdekart", "källkarto", "lahdekart2"),
-        description: text("kartan_nim", "kartans_na")
-      }
+    ? landscapeFields()
     : {
         name: text("kohde", "aluenimi"),
         municipality: text("kunta_2011", "kulttuuri2"),

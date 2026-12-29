@@ -1,3 +1,7 @@
+import {
+  getLandscapeHistoryLegendEntry,
+  landscapeHistorySymbolGroup
+} from "../landscapeHistorySymbols"
 import { isLounaistietoFeature } from "../lounaistieto"
 import { getLayerRegisterName } from "./featureParsers/registerNames"
 import type { TFunction } from "i18next"
@@ -6,6 +10,7 @@ import { isAhvenanmaaFeature } from "../ahvenanmaa.types"
 import {
   type FeatureLayer,
   HelsinkiFortificationLayer,
+  LounaistietoHistoricalMap,
   type Language
 } from "../layers.types"
 import { isMaalinnoitusKarttatekstiFeature } from "../maalinnoitusHelsinki.types"
@@ -40,13 +45,46 @@ function parseFeature(feature: MapFeature): ParsedFeature | undefined {
   if (isAhvenanmaaFeature(feature)) return parseAhvenanmaa(feature)
   if (!isGeoJSONFeature(feature)) return undefined
   if (isLounaistietoFeature(feature)) {
-    const { sourceLayer, name, municipality, type } = feature.properties
+    const { sourceLayer, name, municipality, type, village, symbolCategory } =
+      feature.properties
+    const categoryName = (t: TFunction) => {
+      if (sourceLayer === LounaistietoHistoricalMap.LandscapeHistory) {
+        const group = landscapeHistorySymbolGroup(feature.geometry.type)
+        const entry = getLandscapeHistoryLegendEntry(
+          group,
+          symbolCategory ?? type
+        )
+        if (entry)
+          return t(
+            `settings.lounaistieto.landscapeSymbols.${group}.${entry[0]}`
+          )
+        return type || symbolCategory
+          ? t("settings.lounaistieto.landscapeSymbols.point.0")
+          : undefined
+      }
+      if (!type) return undefined
+      const label = type[0].toLocaleUpperCase("fi") + type.slice(1)
+      return t(
+        `settings.lounaistieto.heritageSymbols.${type.toLowerCase()}`,
+        label
+      )
+    }
     return {
       layer: sourceLayer,
       registerId: feature.id,
       uniqueId: feature.id,
-      name: (t) => name || type || getLayerRegisterName(t, sourceLayer),
-      typeName: (t) => getLayerRegisterName(t, sourceLayer),
+      name: (t) => {
+        if (name) return name
+        const category = categoryName(t)
+        const location = village ?? municipality
+        return category
+          ? [category, location].filter(Boolean).join(", ")
+          : getLayerRegisterName(t, sourceLayer)
+      },
+      typeName: (t) =>
+        [categoryName(t), getLayerRegisterName(t, sourceLayer)]
+          .filter(Boolean)
+          .join(" · "),
       municipality
     }
   }

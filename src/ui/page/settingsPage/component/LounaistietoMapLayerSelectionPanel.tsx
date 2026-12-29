@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react"
-import { Button, Form, Modal } from "react-bootstrap"
+import { Form } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import {
   historicalAtlasMaps,
@@ -10,6 +9,8 @@ import {
 } from "../../../../common/layers.types"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { actions } from "../../../../store/settingsSlice"
+import { LandscapeHistoryIcon } from "../../../component/feature/component/LandscapeHistoryIcon"
+import { landscapeHistoryLegend } from "../../../../common/landscapeHistorySymbols"
 import { SvgIcon } from "../../../component/feature/component/SvgIcon"
 import {
   satakuntaAreaIconStyles,
@@ -126,10 +127,13 @@ function LandscapeHistoryPanel() {
                 )
               }
             />
-            {layer === map && <LandscapeHistoryLegend />}
           </div>
         ))}
       </div>
+      <details className="mb-3">
+        <summary>{t("settings.lounaistieto.heritageLegend")}</summary>
+        <LandscapeHistoryLegend />
+      </details>
       <LayerTransparencyInput
         layerGroup={layerGroup}
         opacity={opacity}
@@ -238,58 +242,21 @@ function SatakuntaLegend() {
 
 function LandscapeHistoryLegend() {
   const { t } = useTranslation()
-  const [show, setShow] = useState(false)
-  const service = useAppSelector((s) => s.landscapeHistory.url.map)
-  const title = t("settings.lounaistieto.legend.title")
-
-  // The settings offcanvas also listens for Escape on document.
-  useEffect(() => {
-    if (!show) return
-    function closeLegend(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.stopPropagation()
-        setShow(false)
-      }
-    }
-    window.addEventListener("keydown", closeLegend, true)
-    return () => window.removeEventListener("keydown", closeLegend, true)
-  }, [show])
-
-  return (
-    <>
-      <Button
-        type="button"
-        variant="link"
-        className="p-1 ms-1"
-        aria-label={title}
-        aria-haspopup="dialog"
-        title={title}
-        onClick={() => setShow(true)}
-      >
-        <i className="bi bi-info-circle" aria-hidden="true" />
-      </Button>
-      <Modal
-        show={show}
-        onHide={() => setShow(false)}
-        scrollable
-        aria-labelledby="landscape-legend-title"
-      >
-        <Modal.Header closeButton closeLabel={t("common.button.close")}>
-          <Modal.Title id="landscape-legend-title">{title}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {(["alue", "viiva", "piste"] as const).map((type) => {
-            const label = t(`settings.lounaistieto.legend.${type}`)
-            const url = `${service}?service=WMS&version=1.1.1&request=GetLegendGraphic&format=image/png&layer=maisemahistoria_${type}_kooste`
-            return (
-              <section key={type} className="mb-3">
-                <h6>{label}</h6>
-                <img className="img-fluid bg-white" src={url} alt={label} />
-              </section>
-            )
-          })}
-        </Modal.Body>
-      </Modal>
-    </>
-  )
+  const sections = [
+    ["alue", "area"],
+    ["viiva", "line"],
+    ["piste", "point"]
+  ] as const
+  return sections.map(([section, group]) => (
+    <Form.Group key={group} className="mt-3 mb-4">
+      <h6>{t(`settings.lounaistieto.legend.${section}`)}</h6>
+      {landscapeHistoryLegend[group].map(([key, , symbol]) => (
+        <FeatureImageAndLabel
+          key={key}
+          label={t(`settings.lounaistieto.landscapeSymbols.${group}.${key}`)}
+          icon={<LandscapeHistoryIcon symbol={symbol} />}
+        />
+      ))}
+    </Form.Group>
+  ))
 }

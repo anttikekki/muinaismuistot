@@ -30,6 +30,11 @@ import {
 import { isLounaistietoFeature } from "../../../../common/lounaistieto"
 import { getFeatureLayer } from "../../../../common/util/featureParser"
 
+import { LandscapeHistoryIcon } from "./LandscapeHistoryIcon"
+import {
+  getLandscapeHistoryLegendEntry,
+  landscapeHistorySymbolGroup
+} from "../../../../common/landscapeHistorySymbols"
 import { SvgIcon } from "./SvgIcon"
 import { layerIconStyles } from "./layerIconStyles"
 import { getSatakuntaIconStyle } from "./satakuntaIconStyles"
@@ -103,11 +108,13 @@ export const FeatureIcon: React.FC<FeatureIconParams> = ({
   const has3dModels = "models" in feature ? feature.models.length > 0 : false
 
   if (isGeoJSONFeature(feature)) {
-    if (
-      isLounaistietoFeature(feature) &&
-      feature.properties.sourceLayer !== LounaistietoHistoricalMap.LandscapeHistory
-    ) {
-      const { sourceLayer, type } = feature.properties
+    if (isLounaistietoFeature(feature)) {
+      const { sourceLayer, type, symbolCategory } = feature.properties
+      if (sourceLayer === LounaistietoHistoricalMap.LandscapeHistory) {
+        const group = landscapeHistorySymbolGroup(feature.geometry.type)
+        const symbol = getLandscapeHistoryLegendEntry(group, symbolCategory ?? type)?.[2]
+        return symbol ? <LandscapeHistoryIcon symbol={symbol} /> : null
+      }
       const style = getSatakuntaIconStyle(sourceLayer, type)
       return style ? <SvgIcon {...style} uniqueId={uniqueFeatureId} /> : null
     }

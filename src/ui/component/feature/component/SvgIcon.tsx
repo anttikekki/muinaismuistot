@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import type { IconStyle } from "./layerIconStyles"
 
 interface IconParams extends IconStyle {
@@ -16,21 +17,11 @@ export const SvgIcon: React.FC<IconParams> = ({
   dashed,
   has3dModels
 }) => {
-  const size = 25
   const patternId = fillPattern && `icon-${fillPattern}-${uniqueId}`
   const ink = patternColor ?? fillColor
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      style={{
-        display: "inline-block",
-        verticalAlign: "middle",
-        marginRight: "5px"
-      }}
-    >
+    <MapSymbolSvg>
       {patternId && (
         <defs>
           <pattern
@@ -176,6 +167,24 @@ export const SvgIcon: React.FC<IconParams> = ({
           strokeLinejoin="round"
         />
       )}
+    </MapSymbolSvg>
+  )
+}
+
+export function MapSymbolSvg({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      width="25"
+      height="25"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      style={{
+        display: "inline-block",
+        verticalAlign: "middle",
+        marginRight: "5px"
+      }}
+    >
+      {children}
     </svg>
   )
 }

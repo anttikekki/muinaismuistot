@@ -7,6 +7,8 @@ import {
 import { readLounaistietoFeature } from "../src/common/lounaistieto"
 import { getFeatureIdentity } from "../src/common/util/featureParser"
 
+import { getLandscapeHistoryLegendEntry } from "../src/common/landscapeHistorySymbols"
+
 const hit: Feature = {
   type: "Feature",
   id: "satakunta_kulttuuri_taajamat.1",
@@ -76,4 +78,73 @@ test("uses the Y-Pakki search page if the inventory ID does not match", () => {
     direct: false,
     excerpt: false
   })
+})
+
+test("landscape history uses the WMS styling field for point and area marks", () => {
+  const [point] = readLounaistietoFeature(
+    { ...hit, properties: { kohteet_fi: "0", karttamerk: "tuulimylly" } },
+    LounaistietoHistoricalMap.LandscapeHistory
+  )
+  expect(point.properties.symbolCategory).toBe("0")
+  expect(
+    getLandscapeHistoryLegendEntry(
+      "point",
+      point.properties.symbolCategory
+    )?.[2]
+  ).toMatchObject({ kind: "point", shape: "dot" })
+
+  const [area] = readLounaistietoFeature(
+    {
+      ...hit,
+      geometry: {
+        type: "Polygon",
+        coordinates: [
+          [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 0]
+          ]
+        ]
+      },
+      properties: { kohde_fi: "saari", kohteet_fi: "tuulimylly" }
+    },
+    LounaistietoHistoricalMap.LandscapeHistory
+  )
+  expect(
+    getLandscapeHistoryLegendEntry("area", area.properties.symbolCategory)?.[2]
+  ).toMatchObject({ kind: "pattern", ink: "#008080" })
+})
+
+test("uses a short feature name and keeps a map title in the details", () => {
+  const title =
+    "Geometriske Cartan öfver Rusko Kyrcko Byss Ägor utaf Maria Sockn och Rusko Capellgiärd samt Masku Härad och Åbo Län belägne"
+  const road: Feature = {
+    ...hit,
+    id: "maisemahistoria_viiva_kooste.1021",
+    geometry: {
+      type: "LineString",
+      coordinates: [
+        [237512, 6720180],
+        [237520, 6720188]
+      ]
+    },
+    properties: { nimi: title, kohteet_fi: "tie", kyla: "Kirkonkylä" }
+  }
+  const [feature] = readLounaistietoFeature(
+    road,
+    LounaistietoHistoricalMap.LandscapeHistory
+  )
+  expect(feature.properties).toMatchObject({
+    name: undefined,
+    type: "tie",
+    village: "Kirkonkylä",
+    description: title
+  })
+  const [namedFeature] = readLounaistietoFeature(
+    { ...road, properties: { ...road.properties, tarkennus: "Kirkkotie" } },
+    LounaistietoHistoricalMap.LandscapeHistory
+  )
+  expect(namedFeature.properties.name).toBe("Kirkkotie")
+  expect(namedFeature.properties.description).toBe(title)
 })
