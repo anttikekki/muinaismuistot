@@ -1,4 +1,5 @@
-import React from "react"
+import React, { useState } from "react"
+import type { AccordionEventKey } from "react-bootstrap/AccordionContext"
 import { Accordion } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { PageId } from "../../../store/storeTypes"
@@ -19,9 +20,14 @@ import { ViabundusMapLayerSelectionPanel } from "./component/ViabundusMapLayerSe
 
 export const SettingsPage: React.FC = () => {
   const { t } = useTranslation()
+  const [openSections, setOpenSections] = useState<AccordionEventKey>([])
   return (
-    <Page title={t(`settings.title`)} pageId={PageId.Settings}>
-      <Accordion alwaysOpen>
+    <Page
+      title={t(`settings.title`)}
+      pageId={PageId.Settings}
+      rememberScrollPosition
+    >
+      <Accordion alwaysOpen activeKey={openSections} onSelect={setOpenSections}>
         <MMLMapLayerSelectionPanel />
         <GTKMapLayerSelectionPanel />
         <MaannousuInfoLayerSettingsPanel />
