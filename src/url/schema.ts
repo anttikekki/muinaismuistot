@@ -2,6 +2,7 @@ import * as z from "zod/mini"
 import {
   AhvenanmaaLayer,
   FeatureLayer,
+  UusimaaLayer,
   GtkLayer,
   historicalAtlasMaps,
   landscapeHistoryLayers,
@@ -128,6 +129,9 @@ export const urlSettingsSchema = z.object({
   satakuntaHeritageLayer: selection(satakuntaLayers),
   satakuntaHeritageEnabled: enabled,
   satakuntaHeritageOpacity: opacity,
+  uusimaaLayer: selection(UusimaaLayer),
+  uusimaaEnabled: enabled,
+  uusimaaOpacity: opacity,
   espooHistoricalMap: optionalParam(z.enum(EspooHistoricalMap)),
   espooEnabled: enabled,
   espooOpacity: opacity,

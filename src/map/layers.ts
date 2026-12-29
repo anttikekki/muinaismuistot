@@ -14,6 +14,7 @@ import ModelsLayer from "./layer/ModelsLayer"
 import MuseovirastoTileLayer from "./layer/MuseovirastoTileLayer"
 import MuseovirastoVectorTileLayer from "./layer/MuseovirastoVectorTileLayer"
 import CityHistoricalMapLayer from "./layer/CityHistoricalMapLayer"
+import UusimaaAtlas from "./layer/UusimaaAtlas"
 import ViabundusLayer from "./layer/ViabundusLayer"
 
 export function createLayers(
@@ -67,6 +68,7 @@ export function createLayers(
   const helsinki = new HelsinkiTileLayer(settings, updateTileLoadingStatus)
   const maisemanMuisti = new MaisemanMuistiLayer(settings)
   const models = new ModelsLayer(settings)
+  const uusimaa = new UusimaaAtlas(settings, updateTileLoadingStatus)
   const viabundus = new ViabundusLayer(settings, updateTileLoadingStatus)
   const markers = new CurrentPositionAndSelectedLocationMarkerLayer(settings)
 
@@ -79,6 +81,7 @@ export function createLayers(
     espoo,
     vantaa,
     turku,
+    uusimaa,
     ahvenanmaa,
     museovirasto,
     helsinki,
@@ -110,6 +113,7 @@ export function createLayers(
     espoo,
     vantaa,
     turku,
+    uusimaa,
     ahvenanmaa,
     museovirasto,
     helsinki,

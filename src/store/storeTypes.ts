@@ -2,6 +2,7 @@ import { ModelFeature } from "../common/3dModels.types"
 import {
   AhvenanmaaLayer,
   FeatureLayer,
+  UusimaaLayer,
   GtkLayer,
   HistoricalAtlasMap,
   LandscapeHistoryLayer,
@@ -155,6 +156,11 @@ export interface Settings {
   landscapeHistory: {
     url: { map: string; coverage: string }
     selectedLayers: LandscapeHistoryLayer[]
+    opacity: number
+    enabled: boolean
+  }
+  uusimaa: {
+    selectedLayers: UusimaaLayer[]
     opacity: number
     enabled: boolean
   }

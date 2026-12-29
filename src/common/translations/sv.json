@@ -65,6 +65,7 @@
       "ahvenanmaa": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "gtk": "© Geologiska forskningscentralen",
       "helsinki": "© Helsingfors stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
+      "uusimaa": "© Nylands förbund · <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>$t(settings.uusimaa.usage)</a>",
       "lounaistieto": "Lounaistieto · © Turun yliopisto, Satakuntaliitto, Varsinais-Suomen ELY-keskus, Varsinais-Suomen alueellinen vastuumuseo (Varsinais-Suomen liitto) (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>CC BY 4.0</a>)",
       "espoo": "© Esbo stad · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "vantaa": "© Vanda stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
@@ -88,6 +89,7 @@
       "ahvenanmaa": "I realtid",
       "gtk": "I realtid",
       "helsinki": "I realtid",
+      "uusimaa": "I realtid",
       "lounaistieto": "I realtid",
       "espoo": "I realtid",
       "vantaa": "I realtid",
@@ -121,6 +123,7 @@
       "maanmittauslaitosPaituli": "<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>Gamla kartor</a> och Lantmäteriverkets höjdmodell hämtas från CSC (IT-centret för vetenskap) <a href='https://paituli.csc.fi/webservices.html' target='_blank'>öppet WMS- och WMTS-gränsnitt</a>  (platsdata har publicerats med licensen <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>Creative Commons CC By 4.0</a>).",
       "gtk": "Materialet över fornstränder och jordarter hämtas från Geologiska forskningscentralens <a href='https://www.gtk.fi/palvelut/aineistot-ja-verkkopalvelut/rajapintapalvelut/maapera-karttatasot-wms-rajapinnassa/' target='_blank'>öppet WMS-gränssnitt</a>. Platsdata över fornstränder har publicerats med <a href='https://www.gtk.fi/sv/grundlicens/' target='_blank'>grundlicens</a> (tillstånd för användning av materialet beviljades 15.1.2021). Jordartsdata har publicerats med <a href='https://www.gtk.fi/sv/oppen-licens/' target='_blank'>öppen licens</a> (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>Creative Commons CC BY 4.0</a>).",
       "helsinki": "Helsingfors stad erbjuder <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>landbefästningar från första världskriget</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-kartat' target='_blank'>historiska kartor</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-opaskartat' target='_blank'>guidekartor</a> och <a href='https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat' target='_blank'>ortofoton</a> via sin öppna WMS-tjänst. Materialet har publicerats under <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>licensen CC BY 4.0</a>.",
+      "uusimaa": "Objekt, vägar och områden som digitaliserats från Kungens kartverk (1776–1805) och det kungliga sjökortet (1791–1796) hämtas via <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Nylands förbunds</a> gränssnitt. Lägena är ungefärliga. $t(settings.uusimaa.usage). Utgivaren anger ingen särskild licens för kartverket.",
       "lounaistieto": "Lounaistietos WMS-tjänster tillhandahåller <a href='https://avoindata.suomi.fi/data/fi/dataset/kalmbergin-kartat-v-1856' target='_blank'>Kalmbergs kartverk</a> (Åbo universitet), <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-senaatin-kartasto' target='_blank'>senatskartor över Satakunta</a>, <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-maantiet-1900-luvun-alun-senaatinkartassa' target='_blank'>landsvägar</a> och <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rantaviiva-1900-luvun-alun-senaatinkartassa' target='_blank'>strandlinjen</a> (Satakuntaliitto) samt <a href='https://avoindata.suomi.fi/data/fi/dataset/varsinais-suomen-senaatin-kartat' target='_blank'>senatskartor över Egentliga Finland</a> (NTM-centralen i Egentliga Finland). Det regionala ansvarsmuseet i Egentliga Finland har digitaliserat de <a href='https://avoindata.suomi.fi/data/fi/dataset/maisemahistoria' target='_blank'>landskapshistoriska kartorna</a> främst utifrån storskifteskartor från omkring år 1800. Satakuntaliitto har digitaliserat områden, tätorter och objekt från inventeringen <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rakennusperinto-2005' target='_blank'>Satakunnan rakennusperintö 2005</a>. <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>CC BY 4.0</a>",
       "espoo": "Från Esbo stads WMS-tjänst hämtas <a href='https://hri.fi/data/fi/dataset/espoon-kartta-vuodelta-1958' target='_blank'>kartan från 1958</a>, guidekartorna från <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1973' target='_blank'>1973</a> och <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1976' target='_blank'>1976</a> samt <a href='https://hri.fi/data/fi/dataset/espoon-ja-kauniaisten-ortoilmakuvat' target='_blank'>ortofoton</a>. © Esbo stad · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "vantaa": "Vanda stad tillhandahåller <a href='https://hri.fi/data/fi/dataset/vantaan-historialliset-kartat' target='_blank'>sina historiska kartor</a> och <a href='https://hri.fi/data/fi/dataset/vantaan-ortoilmakuvat' target='_blank'>ortofotot från 1954</a> via sin öppna WMS-tjänst. Materialet har publicerats under <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>licensen CC BY 4.0</a>.",
@@ -246,6 +249,17 @@
       "master": "Generalplaner",
       "aerial": "Flygbilder",
       "coverage": "Täckningen varierar från år till år. Bilderna från 1956 och 1967 täcker inte centrum."
+    },
+    "uusimaa": {
+      "title": "Kungens kartverk i Nyland 1776–1805",
+      "places": "Bebyggelse, kvarnar och andra objekt",
+      "roads": "Vägar",
+      "areas": "Åkrar, ängar och stadsområden",
+      "source": "Nylands förbund",
+      "usage": "Avgiftsfritt för offentligt bruk",
+      "sheet": "Kartblad i Kungens kartverk",
+      "seaSheet": "Sjökortsblad",
+      "digitization": "Digitalisering"
     },
     "lounaistieto": {
       "historicalMapsTitle": "Historiska kartverk över Sydvästra Finland",
@@ -466,7 +480,7 @@
   },
   "search": {
     "title": "Sök objekt",
-    "info": "Du kan söka med objektnamn (t.ex. Turun linna) eller objektets register-id (t.ex. 200284 eller Sa 14.1). Sökningen omfattar också de aktiverade lagren för Satakuntas byggnadsarv.",
+    "info": "Du kan söka med objektnamn (t.ex. Turun linna) eller objektets register-id (t.ex. 200284 eller Sa 14.1). Sökningen omfattar också aktiverade lager för Satakuntas byggnadsarv samt namngivna objekt och vägar i Kungens kartverk i Nyland.",
     "placeholder": "Sök med namn eller beskrivning",
     "searchButton": "Sök",
     "error": "Sökord behöver innehålla minst tre tecken",

@@ -211,6 +211,25 @@ export const fields = [
     opacity(LayerGroup.SatakuntaHeritage)
   ),
   field(
+    "uusimaaLayer",
+    (s) => s.uusimaa.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Uusimaa,
+        layers
+      })
+  ),
+  field(
+    "uusimaaEnabled",
+    (s) => s.uusimaa.enabled,
+    enable(LayerGroup.Uusimaa)
+  ),
+  field(
+    "uusimaaOpacity",
+    (s) => s.uusimaa.opacity,
+    opacity(LayerGroup.Uusimaa)
+  ),
+  field(
     "espooHistoricalMap",
     (s) => s.espoo.selectedLayer,
     (layer) =>

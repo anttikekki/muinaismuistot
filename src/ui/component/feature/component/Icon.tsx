@@ -36,7 +36,8 @@ import {
   landscapeHistorySymbolGroup
 } from "../../../../common/landscapeHistorySymbols"
 import { SvgIcon } from "./SvgIcon"
-import { layerIconStyles } from "./layerIconStyles"
+import { isAtlasFeature } from "../../../../common/uusimaa"
+import { getAtlasIconStyle, layerIconStyles } from "./layerIconStyles"
 import { getSatakuntaIconStyle } from "./satakuntaIconStyles"
 
 interface LayerIconParams {
@@ -108,6 +109,11 @@ export const FeatureIcon: React.FC<FeatureIconParams> = ({
   const has3dModels = "models" in feature ? feature.models.length > 0 : false
 
   if (isGeoJSONFeature(feature)) {
+    if (isAtlasFeature(feature)) {
+      const { atlasLayer, TYYPPI } = feature.properties
+      const style = getAtlasIconStyle(atlasLayer, TYYPPI)
+      return style ? <SvgIcon {...style} uniqueId={uniqueFeatureId} /> : null
+    }
     if (isLounaistietoFeature(feature)) {
       const { sourceLayer, type, symbolCategory } = feature.properties
       if (sourceLayer === LounaistietoHistoricalMap.LandscapeHistory) {

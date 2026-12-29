@@ -1,3 +1,5 @@
+import { isAtlasFeature } from "../../../common/uusimaa"
+import { AtlasPanel } from "./panel/AtlasPanel"
 import { isLounaistietoFeature } from "../../../common/lounaistieto"
 import { LounaistietoPanel } from "./panel/LounaistietoPanel"
 import React, { useCallback, useEffect, useMemo, useState } from "react"
@@ -158,6 +160,9 @@ export const FeatureList: React.FC<FeatureListProps> = ({
         
 
         if (isGeoJSONFeature(feature)) {
+          if (isAtlasFeature(feature)) {
+            return <AtlasPanel key={panelId} feature={feature} {...params} />
+          }
           if (isLounaistietoFeature(feature)) {
             return <LounaistietoPanel key={panelId} feature={feature} {...params} />
           }

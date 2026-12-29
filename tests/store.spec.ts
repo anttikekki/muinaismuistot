@@ -40,6 +40,7 @@ test("layer visibility changes only the requested group", () => {
     [LayerGroup.Ahvenanmaa]: (s: Settings) => s.ahvenanmaa,
     [LayerGroup.HistoricalAtlases]: (s: Settings) => s.historicalAtlases,
     [LayerGroup.LandscapeHistory]: (s: Settings) => s.landscapeHistory,
+    [LayerGroup.Uusimaa]: (s: Settings) => s.uusimaa,
     [LayerGroup.SatakuntaHeritage]: (s: Settings) => s.satakuntaHeritage,
     [LayerGroup.Espoo]: (s: Settings) => s.espoo,
     [LayerGroup.Vantaa]: (s: Settings) => s.vantaa,

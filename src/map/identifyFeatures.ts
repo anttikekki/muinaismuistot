@@ -88,6 +88,7 @@ export async function identifyFeatures(
     museovirasto,
     helsinki,
     landscapeHistory,
+    uusimaa,
     satakuntaHeritage
   ] = await Promise.all([
     layers.ahvenanmaa.identifyFeaturesAt(
@@ -104,12 +105,14 @@ export async function identifyFeatures(
       settings
     ),
     layers.landscapeHistory.identifyFeaturesAt(coordinate, view),
+    layers.uusimaa.identifyFeaturesAt(coordinate, view),
     layers.satakuntaHeritage.identifyFeaturesAt(coordinate, view)
   ])
   const features = enrichFeatures(layers, [
     ...ahvenanmaa.results,
     ...museovirasto.features,
     ...helsinki,
+    ...uusimaa,
     ...satakuntaHeritage,
     ...landscapeHistory,
     ...roadsAndPlaces

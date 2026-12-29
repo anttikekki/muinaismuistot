@@ -13,6 +13,7 @@ export enum LayerGroup {
   Ahvenanmaa = "Ahvenanmaa",
   HistoricalAtlases = "HistoricalAtlases",
   LandscapeHistory = "LandscapeHistory",
+  Uusimaa = "Uusimaa",
   SatakuntaHeritage = "SatakuntaHeritage",
   Helsinki = "Helsinki",
   Espoo = "Espoo",
@@ -231,6 +232,12 @@ export enum LounaistietoHistoricalMap {
   VarsinaisSuomi = "varsinais-suomi_senaatinkartat"
 }
 
+export enum UusimaaLayer {
+  Places = "places",
+  Roads = "roads",
+  Areas = "areas"
+}
+
 export enum LounaistietoLayer {
   LandscapeCoverage = "maisemahistoria_kattavuus",
   HeritageAreas = "satakunta_kulttuuri_alueet",
@@ -366,6 +373,7 @@ export type FeatureLayer =
   | MaisemanMuistiLayer
   | HelsinkiFortificationLayer
   | ViabundusLayer
+  | UusimaaLayer
   | LounaistietoQueryLayer
 
 const allFeatureLayers = [
@@ -374,6 +382,7 @@ const allFeatureLayers = [
   Object.values(ModelLayer),
   Object.values(MaisemanMuistiLayer),
   Object.values(HelsinkiFortificationLayer),
+  Object.values(UusimaaLayer),
   ...queryableLounaistietoLayers,
   Object.values(ViabundusLayer)
 ].flat()

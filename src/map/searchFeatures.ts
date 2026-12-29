@@ -19,6 +19,7 @@ async function searchFeatures(
     layers.museovirasto
       .findFeatures(searchText, settings, signal)
       .then(({ features }) => features),
+    layers.uusimaa.findFeatures(searchText, signal),
     searchSatakuntaHeritage(settings.satakuntaHeritage, searchText, signal)
   ])
 

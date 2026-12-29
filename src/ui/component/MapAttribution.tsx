@@ -38,6 +38,9 @@ export const MapAttribution: React.FC = () => {
         (settings.satakuntaHeritage.enabled && settings.satakuntaHeritage.selectedLayers.length > 0)
           ? "lounaistieto"
           : undefined,
+        settings.uusimaa.enabled && settings.uusimaa.selectedLayers.length > 0
+          ? "uusimaa"
+          : undefined,
         settings.espoo.enabled ? "espoo" : undefined,
         settings.vantaa.enabled ? "vantaa" : undefined,
         settings.turku.enabled ? "turku" : undefined,

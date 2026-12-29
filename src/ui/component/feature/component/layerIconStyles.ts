@@ -7,6 +7,7 @@ import {
   MaisemanMuistiLayer,
   ModelLayer,
   MuseovirastoLayer,
+  UusimaaLayer,
   ViabundusLayer
 } from "../../../../common/layers.types"
 
@@ -41,10 +42,40 @@ function area(fillColor: string, strokeColor = fillColor): IconStyle {
   return { ...square(fillColor, strokeColor), fillPattern: "crosshatch" }
 }
 
+// Uudenmaan liitto, Kuninkaan_kartasto/MapServer layers 1–3.
+// Each renderer uses TYYPPI. For example, rakennuskeskittymä is asutus.
+const atlasStyles: Record<UusimaaLayer, Record<string, IconStyle>> = {
+  [UusimaaLayer.Places]: {
+    kaupunki: circle("#000000"),
+    autio: circle("#5ef25e"),
+    kirkko: circle("#a900e6"),
+    puolustus: circle("#0070ff"),
+    teollisuus: circle("#9c9c9c"),
+    infrastruktuuri: circle("#c96747"),
+    asutus: circle("#38a800")
+  },
+  [UusimaaLayer.Roads]: {
+    päätie: { type: "line", strokeColor: "#000000" },
+    sivutie: { type: "line", strokeColor: "#4e4e4e" }
+  },
+  [UusimaaLayer.Areas]: {
+    kaupunki: square("#730000", "none"),
+    niitty: square("#e6e600", "none"),
+    pelto: square("#e69800", "none")
+  }
+}
+
+export function getAtlasIconStyle(layer: UusimaaLayer, type: string) {
+  return atlasStyles[layer][type.trim()] ?? layerIconStyles[layer]
+}
+
 // Mallit koostuvat useasta kuvakkeesta ja Viabundus käyttää kuvaa.
 type SvgLayer = Exclude<FeatureLayer, ModelLayer | ViabundusLayer>
 
 export const layerIconStyles: Record<SvgLayer, IconStyle | null> = {
+  [UusimaaLayer.Places]: circle("#222222"),
+  [UusimaaLayer.Roads]: { type: "line", strokeColor: "#222222" },
+  [UusimaaLayer.Areas]: square("#dfc77b"),
   [LounaistietoLayer.HeritageAreas]: {
     type: "square",
     strokeColor: "#c82828",

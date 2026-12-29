@@ -1,3 +1,4 @@
+import type { AtlasFeature } from "./uusimaa"
 import type { LounaistietoFeature } from "./lounaistieto"
 import type { ModelFeature } from "./3dModels.types"
 import { AhvenanmaaFeature } from "./ahvenanmaa.types"
@@ -14,6 +15,7 @@ export type GeoJSONFeature =
   | MaisemanMuistiFeature
   | ModelFeature
   | ViabundusFeature
+  | AtlasFeature
   | LounaistietoFeature
 
 export const isGeoJSONFeature = (

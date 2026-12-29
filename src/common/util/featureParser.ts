@@ -2,6 +2,7 @@ import {
   getLandscapeHistoryLegendEntry,
   landscapeHistorySymbolGroup
 } from "../landscapeHistorySymbols"
+import { isAtlasFeature } from "../uusimaa"
 import { isLounaistietoFeature } from "../lounaistieto"
 import { getLayerRegisterName } from "./featureParsers/registerNames"
 import type { TFunction } from "i18next"
@@ -44,6 +45,21 @@ export { trim } from "./featureParsers/trim"
 function parseFeature(feature: MapFeature): ParsedFeature | undefined {
   if (isAhvenanmaaFeature(feature)) return parseAhvenanmaa(feature)
   if (!isGeoJSONFeature(feature)) return undefined
+  if (isAtlasFeature(feature)) {
+    const { atlasLayer, NIMI, TYYPPI, TARKENNE } = feature.properties
+    const category = TARKENNE?.trim() || TYYPPI?.trim()
+    return {
+      layer: atlasLayer,
+      registerId: feature.id,
+      uniqueId: feature.id,
+      name: (t) =>
+        NIMI?.trim() || category || t(`settings.uusimaa.${atlasLayer}`),
+      typeName: (t) =>
+        [NIMI?.trim() && category, t("settings.uusimaa.title")]
+          .filter(Boolean)
+          .join(" · ")
+    }
+  }
   if (isLounaistietoFeature(feature)) {
     const { sourceLayer, name, municipality, type, village, symbolCategory } =
       feature.properties
