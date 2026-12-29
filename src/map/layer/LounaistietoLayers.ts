@@ -25,6 +25,16 @@ const datasets = [
     extent: [231846, 6657727, 332202, 6746696]
   },
   {
+    name: HistoricalMap.LandscapeHistory,
+    service: "landscapeHistory",
+    extent: [167387, 6628922, 332255, 6786161]
+  },
+  {
+    name: Layer.LandscapeCoverage,
+    service: "landscapeCoverage",
+    extent: [140856, 6606082, 331388, 6793710]
+  },
+  {
     name: Layer.Roads,
     service: "satakunta",
     extent: [203506, 6761230, 283550, 6916103]
@@ -67,7 +77,9 @@ export default class LounaistietoLayers {
     this.group.setVisible(enabled && selectedLayers.length > 0)
     datasets.forEach(({ name }, index) => {
       const visible =
-        name === Layer.Roads || name === Layer.Shoreline
+        name === Layer.LandscapeCoverage ||
+        name === Layer.Roads ||
+        name === Layer.Shoreline
           ? selectedLayers.includes(name)
           : selectedLayers.includes(Layer.HistoricalMap) &&
             historicalMap === name

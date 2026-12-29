@@ -223,6 +223,7 @@ export enum TurkuHistoricalMap {
 }
 
 export enum LounaistietoHistoricalMap {
+  LandscapeHistory = "maisemahistoria",
   Kalmberg = "kalmberg",
   Satakunta = "satakunta_senaatinkartat",
   VarsinaisSuomi = "varsinais-suomi_senaatinkartat"
@@ -230,6 +231,7 @@ export enum LounaistietoHistoricalMap {
 
 export enum LounaistietoLayer {
   HistoricalMap = "historicalMap",
+  LandscapeCoverage = "maisemahistoria_kattavuus",
   Roads = "satakunta_maantiet",
   Shoreline = "satakunta_rantaviiva_1900"
 }

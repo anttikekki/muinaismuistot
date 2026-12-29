@@ -495,6 +495,7 @@ test("Lounaistieto preserves the map choice independently of visible layers", ()
   for (const historicalMap of Object.values(LounaistietoHistoricalMap)) {
     for (const selectedLayers of [
       [],
+      [LounaistietoLayer.LandscapeCoverage],
       [LounaistietoLayer.Roads],
       [LounaistietoLayer.Shoreline],
       Object.values(LounaistietoLayer)

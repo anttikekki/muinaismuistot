@@ -146,7 +146,13 @@ export interface Settings {
     enabled: boolean
   }
   lounaistieto: {
-    url: { kalmberg: string; senate: string; satakunta: string }
+    url: {
+      landscapeHistory: string
+      landscapeCoverage: string
+      kalmberg: string
+      senate: string
+      satakunta: string
+    }
     historicalMap: LounaistietoHistoricalMap
     selectedLayers: LounaistietoLayer[]
     opacity: number

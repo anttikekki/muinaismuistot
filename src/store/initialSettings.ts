@@ -152,6 +152,8 @@ export const initialSettings: Settings = {
   },
   lounaistieto: {
     url: {
+      landscapeHistory: "https://geoserver.lounaistieto.fi/geoserver/maisemahistoria/ows",
+      landscapeCoverage: "https://geoserver.lounaistieto.fi/geoserver/maisema/ows",
       kalmberg: "https://geoserver.lounaistieto.fi/geoserver/vsl_rasterit/ows",
       senate: "https://geoserver.lounaistieto.fi/geoserver/senaatinkartat/wms",
       satakunta: "https://geoserver.lounaistieto.fi/geoserver/satakunta/ows"
