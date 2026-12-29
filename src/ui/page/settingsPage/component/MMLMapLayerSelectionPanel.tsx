@@ -1,4 +1,3 @@
-import React, { useCallback } from "react"
 import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
@@ -48,230 +47,105 @@ const maastokartat = [
   MMLVanhatKartatLayer.Maasto_perus_topografinen_kartta_50k_2005_2020
 ]
 
-export const MMLMapLayerSelectionPanel: React.FC = () => {
+const historicalMapSections = [
+  ["topografisetKartat", topografisetKartat],
+  ["yleiskartta", yleiskartat],
+  ["pitäjänkartasto", pitäjäkartat],
+  ["taloudellinenKartta", taloudellinenKartta],
+  ["maastokartat", maastokartat]
+] as const
+
+export function MMLMapLayerSelectionPanel() {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
-  const { basemap, vanhatKartat } = useAppSelector(
-    (settings) => settings.maanmittauslaitos
+  const { enabled, selectedLayer } = useAppSelector(
+    (settings) => settings.maanmittauslaitos.basemap
   )
-  const onSelectBasemapLayer = useCallback(
-    (layer: MMLPohjakarttaLayer) => {
-      dispatch(
-        actions.selectVisibleLayers({
-          layerGroup: LayerGroup.MMLPohjakartta,
-          layer
-        })
-      )
-    },
-    [dispatch]
-  )
-  const onSelectVanhatKartatLayer = useCallback(
-    (layer: MMLVanhatKartatLayer) =>
-      dispatch(
-        actions.selectVisibleLayers({
-          layerGroup: LayerGroup.MMLVanhatKartat,
-          layers: [layer]
-        })
-      ),
-    [dispatch]
-  )
-  const onMainSwitchChange = useCallback(
-    (enabled: boolean) => {
-      dispatch(
-        actions.enableLayerGroup({
-          layerGroup: LayerGroup.MMLPohjakartta,
-          enabled
-        })
-      )
-      if (!enabled) {
-        dispatch(
-          actions.enableLayerGroup({
-            layerGroup: LayerGroup.MMLVanhatKartat,
-            enabled
-          })
-        )
-      }
-    },
-    [dispatch]
-  )
-  const onBasemapSwitchChange = useCallback(
-    (enabled: boolean) =>
-      dispatch(
-        actions.enableLayerGroup({
-          layerGroup: LayerGroup.MMLPohjakartta,
-          enabled
-        })
-      ),
-    [dispatch]
-  )
-  const onVanhatKartatSwitchChange = useCallback(
-    (enabled: boolean) =>
-      dispatch(
-        actions.enableLayerGroup({
-          layerGroup: LayerGroup.MMLVanhatKartat,
-          enabled
-        })
-      ),
-    [dispatch]
-  )
-
-  const title = t(`settings.mml.title`)
-  const mainEnabled = basemap.enabled || vanhatKartat.enabled
+  const layerGroup = LayerGroup.MMLPohjakartta
 
   return (
     <LayerPanel
-      layerGroup={LayerGroup.MMLPohjakartta}
-      title={title}
-      enabled={mainEnabled}
-      onChange={onMainSwitchChange}
+      layerGroup={layerGroup}
+      title={t("settings.mml.title")}
+      enabled={enabled}
     >
       <Form>
         <Form.Group className="mb-3">
-          <div className="h5">
+          {Object.values(MMLPohjakarttaLayer).map((layer) => (
             <Form.Check
-              type="checkbox"
-              id="settings.mml.basemap.title"
-              checked={basemap.enabled}
-              onChange={() => onBasemapSwitchChange(!basemap.enabled)}
-              label={t("settings.mml.basemap.title")}
+              type="radio"
+              name="MMLPohjakarttaLayer"
+              id={layer}
+              key={layer}
+              onChange={() =>
+                dispatch(actions.selectVisibleLayers({ layerGroup, layer }))
+              }
+              checked={layer === selectedLayer}
+              label={t(`settings.mml.basemap.layer.${layer}`)}
+              disabled={!enabled}
             />
-          </div>
-          <div className="ms-3">
-            {Object.values(MMLPohjakarttaLayer).map((layer) => (
-              <Form.Check
-                type="radio"
-                className="ms-3"
-                name="MMLPohjakarttaLayer"
-                id={layer}
-                key={layer}
-                onChange={() => onSelectBasemapLayer(layer)}
-                checked={layer === basemap.selectedLayer}
-                label={t(`settings.mml.basemap.layer.${layer}`)}
-                disabled={!basemap.enabled}
-              ></Form.Check>
-            ))}
-          </div>
-        </Form.Group>
-        <Form.Group className="mb-3">
-          <div className="h5">
-            <Form.Check
-              type="checkbox"
-              id="settings.mml.vanhatKartat.title"
-              checked={vanhatKartat.enabled}
-              onChange={() => onVanhatKartatSwitchChange(!vanhatKartat.enabled)}
-              label={t("settings.mml.vanhatKartat.title")}
-            />
-          </div>
-          <div className="ms-3">
-            <h6>
-              <Trans
-                i18nKey="settings.mml.vanhatKartat.section.topografisetKartat"
-                components={{ a: <a /> }}
-              />
-            </h6>
-            {topografisetKartat.map((layer) => (
-              <Form.Check
-                type="radio"
-                className="ms-3"
-                name="MMLVanhatKartatLayer"
-                id={layer}
-                key={layer}
-                onChange={() => onSelectVanhatKartatLayer(layer)}
-                checked={vanhatKartat.selectedLayers.includes(layer)}
-                label={t(`settings.mml.vanhatKartat.layer.${layer}`)}
-                disabled={!vanhatKartat.enabled}
-              ></Form.Check>
-            ))}
-
-            <h6>
-              <Trans
-                i18nKey="settings.mml.vanhatKartat.section.yleiskartta"
-                components={{ a: <a /> }}
-              />
-            </h6>
-            {yleiskartat.map((layer) => (
-              <Form.Check
-                type="radio"
-                className="ms-3"
-                name="MMLVanhatKartatLayer"
-                id={layer}
-                key={layer}
-                onChange={() => onSelectVanhatKartatLayer(layer)}
-                checked={vanhatKartat.selectedLayers.includes(layer)}
-                label={t(`settings.mml.vanhatKartat.layer.${layer}`)}
-                disabled={!vanhatKartat.enabled}
-              ></Form.Check>
-            ))}
-
-            <h6>
-              <Trans
-                i18nKey="settings.mml.vanhatKartat.section.pitäjänkartasto"
-                components={{ a: <a /> }}
-              />
-            </h6>
-            {pitäjäkartat.map((layer) => (
-              <Form.Check
-                type="radio"
-                className="ms-3"
-                name="MMLVanhatKartatLayer"
-                id={layer}
-                key={layer}
-                onChange={() => onSelectVanhatKartatLayer(layer)}
-                checked={vanhatKartat.selectedLayers.includes(layer)}
-                label={t(`settings.mml.vanhatKartat.layer.${layer}`)}
-                disabled={!vanhatKartat.enabled}
-              ></Form.Check>
-            ))}
-
-            <h6>
-              <Trans
-                i18nKey="settings.mml.vanhatKartat.section.taloudellinenKartta"
-                components={{ a: <a /> }}
-              />
-            </h6>
-            {taloudellinenKartta.map((layer) => (
-              <Form.Check
-                type="radio"
-                className="ms-3"
-                name="MMLVanhatKartatLayer"
-                id={layer}
-                key={layer}
-                onChange={() => onSelectVanhatKartatLayer(layer)}
-                checked={vanhatKartat.selectedLayers.includes(layer)}
-                label={t(`settings.mml.vanhatKartat.layer.${layer}`)}
-                disabled={!vanhatKartat.enabled}
-              ></Form.Check>
-            ))}
-
-            <h6>
-              <Trans
-                i18nKey="settings.mml.vanhatKartat.section.maastokartat"
-                components={{ a: <a /> }}
-              />
-            </h6>
-            {maastokartat.map((layer) => (
-              <Form.Check
-                type="radio"
-                className="ms-3"
-                name="MMLVanhatKartatLayer"
-                id={layer}
-                key={layer}
-                onChange={() => onSelectVanhatKartatLayer(layer)}
-                checked={vanhatKartat.selectedLayers.includes(layer)}
-                label={t(`settings.mml.vanhatKartat.layer.${layer}`)}
-                disabled={!vanhatKartat.enabled}
-              ></Form.Check>
-            ))}
-
-            <LayerTransparencyInput
-              opacity={vanhatKartat.opacity}
-              layerGroup={LayerGroup.MMLVanhatKartat}
-              disabled={!vanhatKartat.enabled}
-            />
-          </div>
+          ))}
         </Form.Group>
         <Form.Text>
           <Trans i18nKey="settings.mml.licence" components={{ a: <a /> }} />
+        </Form.Text>
+      </Form>
+    </LayerPanel>
+  )
+}
+
+export function MMLHistoricalMapLayerSelectionPanel() {
+  const { t } = useTranslation()
+  const dispatch = useAppDispatch()
+  const { enabled, opacity, selectedLayers } = useAppSelector(
+    (settings) => settings.maanmittauslaitos.vanhatKartat
+  )
+  const layerGroup = LayerGroup.MMLVanhatKartat
+
+  return (
+    <LayerPanel
+      layerGroup={layerGroup}
+      title={t("settings.mml.vanhatKartat.title")}
+      enabled={enabled}
+    >
+      <Form>
+        {historicalMapSections.map(([section, layers]) => (
+          <Form.Group key={section} className="mb-3">
+            <h6>
+              <Trans
+                i18nKey={`settings.mml.vanhatKartat.section.${section}`}
+                components={{ a: <a /> }}
+              />
+            </h6>
+            {layers.map((layer) => (
+              <Form.Check
+                type="radio"
+                className="ms-3"
+                name="MMLVanhatKartatLayer"
+                id={layer}
+                key={layer}
+                onChange={() =>
+                  dispatch(
+                    actions.selectVisibleLayers({ layerGroup, layers: [layer] })
+                  )
+                }
+                checked={selectedLayers.includes(layer)}
+                label={t(`settings.mml.vanhatKartat.layer.${layer}`)}
+                disabled={!enabled}
+              />
+            ))}
+          </Form.Group>
+        ))}
+        <LayerTransparencyInput
+          opacity={opacity}
+          layerGroup={layerGroup}
+          disabled={!enabled}
+        />
+        <Form.Text>
+          <Trans
+            i18nKey="settings.mml.vanhatKartat.source"
+            components={{ a: <a target="_blank" rel="noreferrer" /> }}
+          />
         </Form.Text>
       </Form>
     </LayerPanel>

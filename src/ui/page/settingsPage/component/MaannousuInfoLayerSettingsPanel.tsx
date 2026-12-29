@@ -40,17 +40,10 @@ export const MaannousuInfoLayerSettingsPanel: React.FC = () => {
         </Alert>
       )}
       <Form>
-        <h6>
-          <Trans
-            i18nKey={`data.register.nameWithLink.MaannousuInfo`}
-            components={{ a: <a /> }}
-          />
-        </h6>
-
         <p>
           <Trans
-            i18nKey={`settings.maannousuInfo.info`}
-            components={{ a: <a /> }}
+            i18nKey="settings.maannousuInfo.info"
+            components={{ a: <a target="_blank" rel="noreferrer" /> }}
           />
         </p>
 
@@ -80,6 +73,11 @@ export const MaannousuInfoLayerSettingsPanel: React.FC = () => {
         />
 
         <Form.Text>
+          <Trans
+            i18nKey="settings.maannousuInfo.source"
+            components={{ a: <a target="_blank" rel="noreferrer" /> }}
+          />
+          {" · "}
           <Trans
             i18nKey="settings.maannousuInfo.licence"
             components={{ a: <a /> }}

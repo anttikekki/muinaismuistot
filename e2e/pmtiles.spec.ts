@@ -266,7 +266,7 @@ test("a new search cancels the previous request and keeps the latest results", a
 test("Museovirasto group selection restores only its own layers without duplicates", async ({ page }) => {
   await page.goto("/#lang=fi")
   await page.locator("#map-button-settings button").click()
-  const panel = page.locator(".accordion-item").filter({ hasText: "Museoviraston aineistot" })
+  const panel = page.locator(".accordion-item").filter({ hasText: "Muinaisjäännökset ja suojeltu kulttuuriperintö (Museovirasto)" })
   await panel.locator(".accordion-button").click()
   const worldHeritage = panel.getByRole("checkbox", { name: /Maailmanperintökohteet/ })
   const rky = panel.getByRole("checkbox", { name: /Valtakunnallisesti merkittävät rakennetut/ })
@@ -286,7 +286,7 @@ test("Museovirasto group selection restores only its own layers without duplicat
 test("archaeological filters survive reload and respect the layer switch", async ({ page }) => {
   await page.goto("/#lang=fi")
   const settings = page.locator("#map-button-settings button")
-  const panel = page.locator(".accordion-item").filter({ hasText: "Museoviraston aineistot" })
+  const panel = page.locator(".accordion-item").filter({ hasText: "Muinaisjäännökset ja suojeltu kulttuuriperintö (Museovirasto)" })
   const type = panel.getByLabel("asuinpaikat", { exact: true })
   const dating = panel.getByLabel("kivikautinen", { exact: true })
   await settings.click()

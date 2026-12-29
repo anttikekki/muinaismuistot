@@ -161,7 +161,7 @@
       "transparency": "Läpinäkyvyys ({{transparency}} %)"
     },
     "mml": {
-      "title": "Maanmittauslaitoksen aineistot",
+      "title": "Maanmittauslaitoksen pohjakartat",
       "basemap": {
         "title": "Pohjakartta",
         "layer": {
@@ -172,7 +172,8 @@
         }
       },
       "vanhatKartat": {
-        "title": "Vanhat kartat",
+        "title": "Suomen vanhat kartat",
+        "source": "Maanmittauslaitoksen julkaisema karttakokoelma on saatavilla CSC:n <a href=\"https://paituli.csc.fi/\">Paituli-palvelusta</a>. Karttakohtaiset lähdetiedot löytyvät <a href=\"https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf\">kokoelman kuvauksesta</a>.",
         "section": {
           "topografisetKartat": "Topografiset kartat (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>lisätietoa</a>)",
           "yleiskartta": "Yleiskartta (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>lisätietoa</a>)",
@@ -211,19 +212,20 @@
       "licence": "© Maanmittauslaitos (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
     },
     "gtk": {
-      "title": "Geologian tutkimuskeskuksen aineistot",
+      "title": "Muinaisrannat ja maalajit (GTK)",
       "licence": "© Geologian tutkimuskeskus"
     },
     "maannousuInfo": {
-      "title": "Maannousu.info maannousukartta",
-      "info": "Maannousun laskentamalli: <a href='https://maannousu.info/model-v2' target='_blank'>Glacial Land Adjustment Regenerator (Glare)</a>",
+      "title": "Maannousu ja muinaiset rantaviivat",
+      "info": "<a href='https://maannousu.info/#:~:text=Maannousun%20laskentamalli'>Glacial Land Adjustment Regenerator (Glare)</a> on maannousun laskentamalli.",
+      "source": "Aineisto on saatavilla <a href='https://maannousu.info/'>Maannousu.info-sivustolla</a>.",
       "info2": "Maannousua pystyy tarkkailemaan aikavälillä 10 000 eaa. - 1900 jaa. Vuosi valitaan kartan alareunasta. Vuosina 10 000 eaa. - 8500 eaa. näytetään myös jääkauden mannerjää Pohjoismaissa.",
       "licence": "<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>",
       "webGLError": "Selaimesi ei tue WebGL-teknologiaa, jota tarvitaan Maannousu.info karttojen näyttämisessä. Maannousu.info kartat eivät valitettavasti toimi laitteellasi.",
       "placementSwitch": "Piilota merenpinnan alle jäävät kohteet"
     },
     "museovirasto": {
-      "title": "Museoviraston aineistot",
+      "title": "Muinaisjäännökset ja suojeltu kulttuuriperintö (Museovirasto)",
       "licence": "© Museovirasto (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "filters": {
         "title": "Kartalla näkyvät Muinaisjäännösrekisterin kohteet",
@@ -233,11 +235,11 @@
       }
     },
     "ahvenanmaa": {
-      "title": "Ahvenanmaan paikallishallinnon aineistot",
+      "title": "Ahvenanmaan muinaisjäännökset ja merellinen kulttuuriperintö",
       "licence": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
     },
     "turku": {
-      "title": "Turun kaupungin aineistot",
+      "title": "Turun vanhat kartat ja ilmakuvat",
       "address": "Osoitekartat",
       "office": "Virastokartat",
       "master": "Yleiskaavat",
@@ -410,7 +412,7 @@
       "satakunta_rantaviiva_1900": "Satakunnan rantaviiva 1900-luvun alussa"
     },
     "espoo": {
-      "title": "Espoon kaupungin aineistot",
+      "title": "Espoon vanhat kartat ja ilmakuvat",
       "historicalMap": "Historialliset kartat ja ilmakuvat",
       "layer": {
         "Kartta_1958": "Espoon kartta 1958",
@@ -423,7 +425,7 @@
       }
     },
     "vantaa": {
-      "title": "Vantaan kaupungin aineistot",
+      "title": "Vantaan vanhat kartat ja ilmakuvat",
       "historicalMap": "Historialliset kartat",
       "layer": {
         "pitajankartta_1749": "Pitäjänkartta 1749",
@@ -441,7 +443,7 @@
     },
     "helsinki": {
       "historicalMap": "Historialliset kartat ja ilmakuvat",
-      "title": "Helsingin kaupungin aineistot",
+      "title": "Helsingin vanhat kartat, ilmakuvat ja maalinnoitukset",
       "licence": "© Helsingin kaupunki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "maps": "Historialliset kartat",
       "plans": "Yleiskaavat ja suunnitelmat",
@@ -450,7 +452,7 @@
       "coverage": "Kuvausalue vaihtelee vuosittain. Vuoden 1954 kuva kattaa pohjoisosan ja vuoden 1961 kuva vain pienen alueen koillisessa."
     },
     "viabundus": {
-      "title": "Viabundus-projektin aineistot",
+      "title": "Historialliset tiet ja asutus (Viabundus)",
       "year": "Vuosi ({{selectedYear}})",
       "licence": "© Viabundus-projekti (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)"
     },
@@ -582,7 +584,6 @@
         "3Dmodels": "3D-mallit (<a href='./3d/' target='_blank'>lisätietoa</a>)",
         "maisemanMuisti": "Maiseman muisti - Valtakunnallisesti merkittävät muinaisjäännökset (<a href='./maisemanmuisti/' target='_blank'>lisätietoa</a>)",
         "maalinnoitus": "Helsingin ensimmäisen maailmansodan aikaiset maalinnoitukset (<a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>lisätietoa</a>)",
-        "MaannousuInfo": "Maannousukartta (<a href='https://maannousu.info' target='_blank'>lisätietoa</a>)",
         "viabundus": "Viabundus-projekti (<a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>lisätietoa</a>)"
       }
     },

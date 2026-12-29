@@ -161,7 +161,7 @@
       "transparency": "Transparency ({{transparency}} %)"
     },
     "mml": {
-      "title": "National Land Survey of Finland datasets",
+      "title": "National Land Survey of Finland base maps",
       "basemap": {
         "title": "Base map",
         "layer": {
@@ -172,7 +172,8 @@
         }
       },
       "vanhatKartat": {
-        "title": "Old maps",
+        "title": "Historical maps of Finland",
+        "source": "The National Land Survey of Finland publishes this collection, which is available from the CSC <a href=\"https://paituli.csc.fi/\">Paituli service</a>. See the <a href=\"https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf\">collection description</a> for individual map sources.",
         "section": {
           "topografisetKartat": "Topographic maps (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>more info</a>)",
           "yleiskartta": "General map (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>more info</a>)",
@@ -211,19 +212,20 @@
       "licence": "© National Land Survey of Finland (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
     },
     "gtk": {
-      "title": "Geological Survey of Finland datasets",
+      "title": "Ancient shorelines and soil types (GTK)",
       "licence": "© Geological Survey of Finland"
     },
     "maannousuInfo": {
-      "title": "Maannousu.info land uplift map",
-      "info": "Land uplift calculation model: <a href='https://maannousu.info/model-v2' target='_blank'>Glacial Land Adjustment Regenerator (Glare)</a>",
+      "title": "Land uplift and ancient shorelines",
+      "info": "Land uplift is calculated using the <a href='https://maannousu.info/#:~:text=Maannousun%20laskentamalli'>Glacial Land Adjustment Regenerator (Glare)</a> model.",
+      "source": "The data is available on <a href='https://maannousu.info/'>Maannousu.info</a>.",
       "info2": "Land uplift can be viewed for the period 10,000 BCE – 1900 CE. The year can be selected from the bottom of the map. For the years 10,000 BCE – 8500 BCE, the continental ice sheet over the Nordic countries is also shown.",
       "licence": "<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>",
       "webGLError": "Your browser does not support WebGL technology required to display Maannousu.info maps. Unfortunately, Maannousu.info maps will not work on your device.",
       "placementSwitch": "Hide sites located below sea level"
     },
     "museovirasto": {
-      "title": "Finnish Heritage Agency datasets",
+      "title": "Archaeological sites and protected cultural heritage (Finnish Heritage Agency)",
       "licence": "© Finnish Heritage Agency (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "filters": {
         "title": "Sites from the Ancient Monument Register Shown on the Map",
@@ -233,11 +235,11 @@
       }
     },
     "ahvenanmaa": {
-      "title": "Government of Åland datasets",
+      "title": "Archaeological sites and maritime heritage in Åland",
       "licence": "© Government of Åland (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
     },
     "turku": {
-      "title": "City of Turku datasets",
+      "title": "Turku historical maps and aerial photos",
       "address": "Street maps",
       "office": "Municipal maps",
       "master": "Master plans",
@@ -410,7 +412,7 @@
       "satakunta_rantaviiva_1900": "Satakunta shoreline in the early 1900s"
     },
     "espoo": {
-      "title": "City of Espoo datasets",
+      "title": "Espoo historical maps and aerial photos",
       "historicalMap": "Historical maps and aerial photos",
       "layer": {
         "Kartta_1958": "Espoo map 1958",
@@ -423,7 +425,7 @@
       }
     },
     "vantaa": {
-      "title": "City of Vantaa datasets",
+      "title": "Vantaa historical maps and aerial photos",
       "historicalMap": "Historical maps",
       "layer": {
         "pitajankartta_1749": "Parish map 1749",
@@ -441,7 +443,7 @@
     },
     "helsinki": {
       "historicalMap": "Historical maps and aerial photos",
-      "title": "City of Helsinki datasets",
+      "title": "Helsinki historical maps, aerial photos and land fortifications",
       "licence": "© City of Helsinki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "maps": "Historical maps",
       "plans": "Master plans and proposals",
@@ -450,7 +452,7 @@
       "coverage": "Coverage varies by year. The 1954 image covers the northern part and the 1961 image covers only a small area in the northeast."
     },
     "viabundus": {
-      "title": "Viabundus project datasets",
+      "title": "Historical roads and settlements (Viabundus)",
       "year": "Year ({{selectedYear}})",
       "licence": "© Viabundus project (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)"
     },
@@ -582,7 +584,6 @@
         "3Dmodels": "3D Models (<a href='./3d/' target='_blank'>more info</a>)",
         "maisemanMuisti": "Memory of the Landscape – Nationally Significant Ancient Monuments (<a href='./maisemanmuisti/' target='_blank'>more info</a>)",
         "maalinnoitus": "First World War Fortifications of Helsinki (<a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>more info</a>)",
-        "MaannousuInfo": "Land Uplift Map (<a href='https://maannousu.info' target='_blank'>more info</a>)",
         "viabundus": "Viabundus Project (<a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>more info</a>)"
       }
     },

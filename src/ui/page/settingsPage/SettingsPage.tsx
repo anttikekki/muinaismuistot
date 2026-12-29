@@ -10,7 +10,10 @@ import { LounaistietoMapLayerSelectionPanel } from "./component/LounaistietoMapL
 import { HelsinkiMapLayerSelectionPanel } from "./component/HelsinkiMapLayerSelectionPanel"
 import { MaannousuInfoLayerSettingsPanel } from "./component/MaannousuInfoLayerSettingsPanel"
 import { MaisemanMuistiLayerSelectionPanel } from "./component/MaisemanMuistiLayerSelectionPanel"
-import { MMLMapLayerSelectionPanel } from "./component/MMLMapLayerSelectionPanel"
+import {
+  MMLHistoricalMapLayerSelectionPanel,
+  MMLMapLayerSelectionPanel
+} from "./component/MMLMapLayerSelectionPanel"
 import { ModelsLayerSelectionPanel } from "./component/ModelsLayerSelectionPanel"
 import { MuseovirastoLayerSelectionPanel } from "./component/MuseovirastoLayerSelectionPanel"
 import { EspooMapLayerSelectionPanel } from "./component/EspooMapLayerSelectionPanel"
@@ -29,6 +32,7 @@ export const SettingsPage: React.FC = () => {
     >
       <Accordion alwaysOpen activeKey={openSections} onSelect={setOpenSections}>
         <MMLMapLayerSelectionPanel />
+        <MMLHistoricalMapLayerSelectionPanel />
         <GTKMapLayerSelectionPanel />
         <MaannousuInfoLayerSettingsPanel />
         <MuseovirastoLayerSelectionPanel />
