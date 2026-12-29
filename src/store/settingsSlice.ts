@@ -1,7 +1,6 @@
 import { createAction, createSlice, type PayloadAction } from "@reduxjs/toolkit"
 import {
   LayerGroup,
-  type LounaistietoHistoricalMap,
   type HelsinkiHistoricalMap,
   type Language,
   type MaannousuInfoLayerIndex
@@ -28,7 +27,9 @@ function layerSettings(state: Settings) {
     [LayerGroup.MaannousuInfo]: state.maannousuInfo,
     [LayerGroup.Museovirasto]: state.museovirasto,
     [LayerGroup.Ahvenanmaa]: state.ahvenanmaa,
-    [LayerGroup.Lounaistieto]: state.lounaistieto,
+    [LayerGroup.HistoricalAtlases]: state.historicalAtlases,
+    [LayerGroup.LandscapeHistory]: state.landscapeHistory,
+    [LayerGroup.SatakuntaHeritage]: state.satakuntaHeritage,
     [LayerGroup.Espoo]: state.espoo,
     [LayerGroup.Vantaa]: state.vantaa,
     [LayerGroup.Turku]: state.turku,
@@ -83,8 +84,14 @@ const settingsSlice = createSlice({
         case LayerGroup.Museovirasto:
           state.museovirasto.selectedLayers = payload.layers
           break
-        case LayerGroup.Lounaistieto:
-          state.lounaistieto.selectedLayers = payload.layers
+        case LayerGroup.HistoricalAtlases:
+          state.historicalAtlases.selectedLayer = payload.layer
+          break
+        case LayerGroup.LandscapeHistory:
+          state.landscapeHistory.selectedLayers = payload.layers
+          break
+        case LayerGroup.SatakuntaHeritage:
+          state.satakuntaHeritage.selectedLayers = payload.layers
           break
         case LayerGroup.Espoo:
           state.espoo.selectedLayer = payload.layer
@@ -114,12 +121,6 @@ const settingsSlice = createSlice({
       { payload }: PayloadAction<MaannousuInfoLayerIndex>
     ) {
       state.maannousuInfo.placement = payload
-    },
-    selectLounaistietoHistoricalMap(
-      state,
-      { payload }: PayloadAction<LounaistietoHistoricalMap>
-    ) {
-      state.lounaistieto.historicalMap = payload
     },
     enableHelsinkiHistoricalMap(state, { payload }: PayloadAction<boolean>) {
       state.helsinki.historicalMapEnabled = payload

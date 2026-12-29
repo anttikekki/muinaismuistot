@@ -83,7 +83,13 @@ export async function identifyFeatures(
       )
     : []
 
-  const [ahvenanmaa, museovirasto, helsinki] = await Promise.all([
+  const [
+    ahvenanmaa,
+    museovirasto,
+    helsinki,
+    landscapeHistory,
+    satakuntaHeritage
+  ] = await Promise.all([
     layers.ahvenanmaa.identifyFeaturesAt(
       coordinate,
       size,
@@ -96,12 +102,16 @@ export async function identifyFeatures(
       view.getResolution(),
       view.getProjection(),
       settings
-    )
+    ),
+    layers.landscapeHistory.identifyFeaturesAt(coordinate, view),
+    layers.satakuntaHeritage.identifyFeaturesAt(coordinate, view)
   ])
   const features = enrichFeatures(layers, [
     ...ahvenanmaa.results,
     ...museovirasto.features,
     ...helsinki,
+    ...satakuntaHeritage,
+    ...landscapeHistory,
     ...roadsAndPlaces
   ])
   const standaloneMemories = memories.filter(

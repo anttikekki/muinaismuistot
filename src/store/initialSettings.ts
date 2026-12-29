@@ -1,8 +1,9 @@
 import {
   AhvenanmaaLayer,
   GtkLayer,
-  LounaistietoHistoricalMap,
-  LounaistietoLayer,
+  historicalAtlasMaps,
+  landscapeHistoryLayers,
+  satakuntaLayers,
   EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
@@ -150,16 +151,27 @@ export const initialSettings: Settings = {
     opacity: 1,
     enabled: false
   },
-  lounaistieto: {
+  historicalAtlases: {
     url: {
-      landscapeHistory: "https://geoserver.lounaistieto.fi/geoserver/maisemahistoria/ows",
-      landscapeCoverage: "https://geoserver.lounaistieto.fi/geoserver/maisema/ows",
       kalmberg: "https://geoserver.lounaistieto.fi/geoserver/vsl_rasterit/ows",
-      senate: "https://geoserver.lounaistieto.fi/geoserver/senaatinkartat/wms",
-      satakunta: "https://geoserver.lounaistieto.fi/geoserver/satakunta/ows"
+      senate: "https://geoserver.lounaistieto.fi/geoserver/senaatinkartat/wms"
     },
-    historicalMap: LounaistietoHistoricalMap.Kalmberg,
-    selectedLayers: [LounaistietoLayer.HistoricalMap],
+    selectedLayer: historicalAtlasMaps.Kalmberg,
+    opacity: 1,
+    enabled: false
+  },
+  landscapeHistory: {
+    url: {
+      map: "https://geoserver.lounaistieto.fi/geoserver/maisemahistoria/ows",
+      coverage: "https://geoserver.lounaistieto.fi/geoserver/maisema/ows"
+    },
+    selectedLayers: [landscapeHistoryLayers.Map],
+    opacity: 1,
+    enabled: false
+  },
+  satakuntaHeritage: {
+    url: "https://geoserver.lounaistieto.fi/geoserver/satakunta/ows",
+    selectedLayers: [satakuntaLayers.Areas, satakuntaLayers.Settlements, satakuntaLayers.Sites],
     opacity: 1,
     enabled: false
   },

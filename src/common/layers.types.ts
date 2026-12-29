@@ -11,7 +11,9 @@ export enum LayerGroup {
   MaannousuInfo = "MaannousuInfo",
   Museovirasto = "Museovirasto",
   Ahvenanmaa = "Ahvenanmaa",
-  Lounaistieto = "Lounaistieto",
+  HistoricalAtlases = "HistoricalAtlases",
+  LandscapeHistory = "LandscapeHistory",
+  SatakuntaHeritage = "SatakuntaHeritage",
   Helsinki = "Helsinki",
   Espoo = "Espoo",
   Vantaa = "Vantaa",
@@ -230,11 +232,36 @@ export enum LounaistietoHistoricalMap {
 }
 
 export enum LounaistietoLayer {
-  HistoricalMap = "historicalMap",
   LandscapeCoverage = "maisemahistoria_kattavuus",
+  HeritageAreas = "satakunta_kulttuuri_alueet",
+  HeritageSettlements = "satakunta_kulttuuri_taajamat",
+  HeritageSites = "satakunta_kulttuuri_kohteet",
   Roads = "satakunta_maantiet",
   Shoreline = "satakunta_rantaviiva_1900"
 }
+
+export const historicalAtlasMaps = {
+  Kalmberg: LounaistietoHistoricalMap.Kalmberg,
+  Satakunta: LounaistietoHistoricalMap.Satakunta,
+  VarsinaisSuomi: LounaistietoHistoricalMap.VarsinaisSuomi
+} as const
+
+export const landscapeHistoryLayers = {
+  Map: LounaistietoHistoricalMap.LandscapeHistory,
+  Coverage: LounaistietoLayer.LandscapeCoverage
+} as const
+
+export const satakuntaLayers = {
+  Areas: LounaistietoLayer.HeritageAreas,
+  Settlements: LounaistietoLayer.HeritageSettlements,
+  Sites: LounaistietoLayer.HeritageSites,
+  Roads: LounaistietoLayer.Roads,
+  Shoreline: LounaistietoLayer.Shoreline
+} as const
+
+export type HistoricalAtlasMap = (typeof historicalAtlasMaps)[keyof typeof historicalAtlasMaps]
+export type LandscapeHistoryLayer = (typeof landscapeHistoryLayers)[keyof typeof landscapeHistoryLayers]
+export type SatakuntaLayer = (typeof satakuntaLayers)[keyof typeof satakuntaLayers]
 
 export enum EspooHistoricalMap {
   Kartta_1958 = "Kartta_1958",
@@ -323,6 +350,15 @@ export enum ViabundusLayer {
   Viabundus = "Viabundus"
 }
 
+export const queryableLounaistietoLayers = [
+  LounaistietoLayer.HeritageSites,
+  LounaistietoLayer.HeritageSettlements,
+  LounaistietoLayer.HeritageAreas,
+  LounaistietoHistoricalMap.LandscapeHistory
+] as const
+
+export type LounaistietoQueryLayer = (typeof queryableLounaistietoLayers)[number]
+
 export type FeatureLayer =
   | MuseovirastoLayer
   | AhvenanmaaLayer
@@ -330,6 +366,7 @@ export type FeatureLayer =
   | MaisemanMuistiLayer
   | HelsinkiFortificationLayer
   | ViabundusLayer
+  | LounaistietoQueryLayer
 
 const allFeatureLayers = [
   Object.values(MuseovirastoLayer),
@@ -337,6 +374,7 @@ const allFeatureLayers = [
   Object.values(ModelLayer),
   Object.values(MaisemanMuistiLayer),
   Object.values(HelsinkiFortificationLayer),
+  ...queryableLounaistietoLayers,
   Object.values(ViabundusLayer)
 ].flat()
 

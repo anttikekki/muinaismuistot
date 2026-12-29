@@ -13,6 +13,7 @@ import {
 import {
   FeatureLayer,
   HelsinkiFortificationLayer,
+  LounaistietoHistoricalMap,
   MaisemanMuistiLayer,
   ModelLayer,
   MuseovirastoLayer,
@@ -26,10 +27,12 @@ import {
   ViabundusRoadCertainty,
   ViabundusRoadType
 } from "../../../../common/viabundus.types"
+import { isLounaistietoFeature } from "../../../../common/lounaistieto"
 import { getFeatureLayer } from "../../../../common/util/featureParser"
 
 import { SvgIcon } from "./SvgIcon"
 import { layerIconStyles } from "./layerIconStyles"
+import { getSatakuntaIconStyle } from "./satakuntaIconStyles"
 
 interface LayerIconParams {
   layer: FeatureLayer
@@ -100,6 +103,14 @@ export const FeatureIcon: React.FC<FeatureIconParams> = ({
   const has3dModels = "models" in feature ? feature.models.length > 0 : false
 
   if (isGeoJSONFeature(feature)) {
+    if (
+      isLounaistietoFeature(feature) &&
+      feature.properties.sourceLayer !== LounaistietoHistoricalMap.LandscapeHistory
+    ) {
+      const { sourceLayer, type } = feature.properties
+      const style = getSatakuntaIconStyle(sourceLayer, type)
+      return style ? <SvgIcon {...style} uniqueId={uniqueFeatureId} /> : null
+    }
     if (isMaalinnoitusKohdeFeature(feature)) {
       return (
         <MaalinnoitusFeatureIcon

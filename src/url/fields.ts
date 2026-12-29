@@ -154,28 +154,61 @@ export const fields = [
     enable(LayerGroup.Ahvenanmaa)
   ),
   field(
-    "lounaistietoHistoricalMap",
-    (s) => s.lounaistieto.historicalMap,
-    actions.selectLounaistietoHistoricalMap
+    "historicalAtlasMap",
+    (s) => s.historicalAtlases.selectedLayer,
+    (layer) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.HistoricalAtlases,
+        layer
+      })
   ),
   field(
-    "lounaistietoLayer",
-    (s) => s.lounaistieto.selectedLayers,
+    "historicalAtlasesEnabled",
+    (s) => s.historicalAtlases.enabled,
+    enable(LayerGroup.HistoricalAtlases)
+  ),
+  field(
+    "historicalAtlasesOpacity",
+    (s) => s.historicalAtlases.opacity,
+    opacity(LayerGroup.HistoricalAtlases)
+  ),
+  field(
+    "landscapeHistoryLayer",
+    (s) => s.landscapeHistory.selectedLayers,
     (layers) =>
       actions.selectVisibleLayers({
-        layerGroup: LayerGroup.Lounaistieto,
+        layerGroup: LayerGroup.LandscapeHistory,
         layers
       })
   ),
   field(
-    "lounaistietoEnabled",
-    (s) => s.lounaistieto.enabled,
-    enable(LayerGroup.Lounaistieto)
+    "landscapeHistoryEnabled",
+    (s) => s.landscapeHistory.enabled,
+    enable(LayerGroup.LandscapeHistory)
   ),
   field(
-    "lounaistietoOpacity",
-    (s) => s.lounaistieto.opacity,
-    opacity(LayerGroup.Lounaistieto)
+    "landscapeHistoryOpacity",
+    (s) => s.landscapeHistory.opacity,
+    opacity(LayerGroup.LandscapeHistory)
+  ),
+  field(
+    "satakuntaHeritageLayer",
+    (s) => s.satakuntaHeritage.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.SatakuntaHeritage,
+        layers
+      })
+  ),
+  field(
+    "satakuntaHeritageEnabled",
+    (s) => s.satakuntaHeritage.enabled,
+    enable(LayerGroup.SatakuntaHeritage)
+  ),
+  field(
+    "satakuntaHeritageOpacity",
+    (s) => s.satakuntaHeritage.opacity,
+    opacity(LayerGroup.SatakuntaHeritage)
   ),
   field(
     "espooHistoricalMap",

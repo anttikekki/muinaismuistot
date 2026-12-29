@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test"
 import {
   AhvenanmaaLayer,
-  LounaistietoHistoricalMap,
-  LounaistietoLayer,
+  historicalAtlasMaps,
+  landscapeHistoryLayers,
+  satakuntaLayers,
   EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
@@ -491,24 +492,33 @@ test("Turku historical maps round-trip with their WMS names and independent sett
   })
 })
 
-test("Lounaistieto preserves the map choice independently of visible layers", () => {
-  for (const historicalMap of Object.values(LounaistietoHistoricalMap)) {
-    for (const selectedLayers of [
-      [],
-      [LounaistietoLayer.LandscapeCoverage],
-      [LounaistietoLayer.Roads],
-      [LounaistietoLayer.Shoreline],
-      Object.values(LounaistietoLayer)
-    ]) {
-      const lounaistieto = {
-        ...initialSettings.lounaistieto,
-        historicalMap,
-        selectedLayers,
-        enabled: true,
-        opacity: 0.4
-      }
-      updateSettingsToURL(initialSettings, { ...initialSettings, lounaistieto })
-      expect(getSettingsFromURL().lounaistieto).toEqual(lounaistieto)
-    }
+test("The three southwestern datasets preserve independent URL settings", () => {
+  const historicalAtlases = {
+    ...initialSettings.historicalAtlases,
+    enabled: true,
+    selectedLayer: historicalAtlasMaps.Satakunta,
+    opacity: 0.4
   }
+  const landscapeHistory = {
+    ...initialSettings.landscapeHistory,
+    enabled: false,
+    selectedLayers: [landscapeHistoryLayers.Coverage],
+    opacity: 0.6
+  }
+  const satakuntaHeritage = {
+    ...initialSettings.satakuntaHeritage,
+    enabled: true,
+    selectedLayers: [satakuntaLayers.Sites, satakuntaLayers.Shoreline],
+    opacity: 0.8
+  }
+  updateSettingsToURL(initialSettings, {
+    ...initialSettings,
+    historicalAtlases,
+    landscapeHistory,
+    satakuntaHeritage
+  })
+  const restored = getSettingsFromURL()
+  expect(restored.historicalAtlases).toEqual(historicalAtlases)
+  expect(restored.landscapeHistory).toEqual(landscapeHistory)
+  expect(restored.satakuntaHeritage).toEqual(satakuntaHeritage)
 })

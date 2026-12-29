@@ -34,10 +34,7 @@ export const LayerTransparencyInput: React.FC<Props> = ({
   return (
     <>
       <h6>
-        <Trans
-          i18nKey="settings.common.transparency"
-          values={{ transparency }}
-        />
+        <Trans i18nKey="settings.common.transparency" values={{ transparency }} />
       </h6>
       <Form.Group>
         <Form.Range

@@ -26,7 +26,9 @@ export function registerLayerListeners(
     [LayerGroup.MaannousuInfo]: [maannousu, glacial],
     [LayerGroup.Museovirasto]: [museovirasto],
     [LayerGroup.Ahvenanmaa]: [ahvenanmaa],
-    [LayerGroup.Lounaistieto]: [layers.lounaistieto],
+    [LayerGroup.HistoricalAtlases]: [layers.historicalAtlases],
+    [LayerGroup.LandscapeHistory]: [layers.landscapeHistory],
+    [LayerGroup.SatakuntaHeritage]: [layers.satakuntaHeritage],
     [LayerGroup.Espoo]: [layers.espoo],
     [LayerGroup.Vantaa]: [layers.vantaa],
     [LayerGroup.Turku]: [layers.turku],
@@ -45,8 +47,10 @@ export function registerLayerListeners(
       case LayerGroup.MMLVanhatKartat:
         historical.selectedMaanmittauslaitosVanhatKartatLayerChanged(settings)
         break
-      case LayerGroup.Lounaistieto:
-        layers.lounaistieto.updateLayerVisibility(settings)
+      case LayerGroup.HistoricalAtlases:
+      case LayerGroup.LandscapeHistory:
+      case LayerGroup.SatakuntaHeritage:
+        groups[group][0].updateLayerVisibility(settings)
         break
       case LayerGroup.Espoo:
         layers.espoo.selectedLayerChanged(settings)
@@ -105,11 +109,6 @@ export function registerLayerListeners(
   startListening({
     actionCreator: actions.moveMaannousuLayer,
     effect: ({ payload }) => layers.moveMaannousu(payload)
-  })
-  startListening({
-    actionCreator: actions.selectLounaistietoHistoricalMap,
-    effect: (_, api) =>
-      layers.lounaistieto.updateLayerVisibility(api.getState())
   })
   startListening({
     actionCreator: actions.enableHelsinkiHistoricalMap,

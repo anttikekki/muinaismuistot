@@ -2,6 +2,8 @@ import {
   AhvenanmaaLayer,
   FeatureLayer,
   HelsinkiFortificationLayer,
+  LounaistietoLayer,
+  LounaistietoHistoricalMap,
   MaisemanMuistiLayer,
   ModelLayer,
   MuseovirastoLayer,
@@ -9,9 +11,20 @@ import {
 } from "../../../../common/layers.types"
 
 export interface IconStyle {
-  type: "square" | "circle" | "star" | "line" | "pentagon"
+  type:
+    | "square"
+    | "circle"
+    | "star"
+    | "line"
+    | "pentagon"
+    | "cross"
+    | "circledCross"
+    | "anchor"
+    | "fishing"
   fillColor?: string
-  fillPattern?: "crosshatch"
+  fillPattern?: "crosshatch" | "slash" | "rings"
+  patternColor?: string
+  fillOpacity?: number
   strokeColor: string
   dashed?: boolean
 }
@@ -32,6 +45,15 @@ function area(fillColor: string, strokeColor = fillColor): IconStyle {
 type SvgLayer = Exclude<FeatureLayer, ModelLayer | ViabundusLayer>
 
 export const layerIconStyles: Record<SvgLayer, IconStyle | null> = {
+  [LounaistietoLayer.HeritageAreas]: {
+    type: "square",
+    strokeColor: "#c82828",
+    fillPattern: "slash",
+    patternColor: "#c82828"
+  },
+  [LounaistietoLayer.HeritageSites]: circle("#28c855"),
+  [LounaistietoLayer.HeritageSettlements]: square("#828282"),
+  [LounaistietoHistoricalMap.LandscapeHistory]: null,
   [MuseovirastoLayer.Muinaisjaannokset_piste]: circle("#ff0000"),
   [MuseovirastoLayer.Muinaisjaannokset_alue]: area("#ff0000"),
   [MuseovirastoLayer.Muu_kulttuuriperintokohde_piste]: circle("#b67f4a"),

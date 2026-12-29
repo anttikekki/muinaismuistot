@@ -1,35 +1,164 @@
 import { useEffect, useState } from "react"
 import { Button, Form, Modal } from "react-bootstrap"
-import { Trans, useTranslation } from "react-i18next"
+import { useTranslation } from "react-i18next"
 import {
+  historicalAtlasMaps,
+  landscapeHistoryLayers,
   LayerGroup,
-  LounaistietoHistoricalMap,
-  LounaistietoLayer
+  satakuntaLayers,
+  type SatakuntaLayer
 } from "../../../../common/layers.types"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { actions } from "../../../../store/settingsSlice"
+import { SvgIcon } from "../../../component/feature/component/SvgIcon"
+import {
+  satakuntaAreaIconStyles,
+  satakuntaPointIconStyles
+} from "../../../component/feature/component/satakuntaIconStyles"
 import { toggleSelection } from "../../../util"
+import { FeatureImageAndLabel } from "./FeatureImageAndLabel"
 import { LayerPanel } from "./LayerPanel"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
 export function LounaistietoMapLayerSelectionPanel() {
+  return (
+    <>
+      <HistoricalAtlasesPanel />
+      <LandscapeHistoryPanel />
+      <SatakuntaHeritagePanel />
+    </>
+  )
+}
+
+function LounaistietoSource({
+  source
+}: {
+  source: "atlasSource" | "landscapeSource" | "satakuntaSource"
+}) {
+  const { t } = useTranslation()
+  return (
+    <Form.Text>
+      {t(`settings.lounaistieto.${source}`)}
+      {" · Lounaistieto · "}
+      <a
+        href="https://creativecommons.org/licenses/by/4.0/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        CC BY 4.0
+      </a>
+    </Form.Text>
+  )
+}
+
+function HistoricalAtlasesPanel() {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
-  const { selectedLayers, historicalMap, enabled, opacity } = useAppSelector(
-    (s) => s.lounaistieto
+  const { selectedLayer, enabled, opacity } = useAppSelector(
+    (s) => s.historicalAtlases
   )
+  const layerGroup = LayerGroup.HistoricalAtlases
 
-  function checkbox(layer: LounaistietoLayer) {
+  return (
+    <LayerPanel
+      layerGroup={layerGroup}
+      enabled={enabled}
+      title={t("settings.lounaistieto.historicalMapsTitle")}
+    >
+      <fieldset className="mb-3" disabled={!enabled}>
+        <legend className="h6">
+          {t("settings.lounaistieto.chooseHistoricalMap")}
+        </legend>
+        {Object.values(historicalAtlasMaps).map((layer) => (
+          <Form.Check
+            key={layer}
+            type="radio"
+            name="historicalAtlasMap"
+            id={`historicalAtlasMap-${layer}`}
+            checked={selectedLayer === layer}
+            label={t(`settings.lounaistieto.${layer}`)}
+            onChange={() =>
+              dispatch(actions.selectVisibleLayers({ layerGroup, layer }))
+            }
+          />
+        ))}
+        <Form.Text>{t("settings.lounaistieto.coverage")}</Form.Text>
+      </fieldset>
+      <LayerTransparencyInput
+        layerGroup={layerGroup}
+        opacity={opacity}
+        disabled={!enabled}
+      />
+      <LounaistietoSource source="atlasSource" />
+    </LayerPanel>
+  )
+}
+
+function LandscapeHistoryPanel() {
+  const { t } = useTranslation()
+  const dispatch = useAppDispatch()
+  const { selectedLayers, enabled, opacity } = useAppSelector(
+    (s) => s.landscapeHistory
+  )
+  const layerGroup = LayerGroup.LandscapeHistory
+  const { Map: map, Coverage: coverage } = landscapeHistoryLayers
+
+  return (
+    <LayerPanel
+      layerGroup={layerGroup}
+      enabled={enabled}
+      title={t("settings.lounaistieto.landscapeTitle")}
+    >
+      <div className="mb-3">
+        {[map, coverage].map((layer) => (
+          <div key={layer} className="d-flex align-items-center">
+            <Form.Check
+              id={`landscapeHistory-${layer}`}
+              checked={selectedLayers.includes(layer)}
+              disabled={!enabled}
+              label={t(`settings.lounaistieto.${layer}`)}
+              onChange={() =>
+                dispatch(
+                  actions.selectVisibleLayers({
+                    layerGroup,
+                    layers: toggleSelection(layer, selectedLayers)
+                  })
+                )
+              }
+            />
+            {layer === map && <LandscapeHistoryLegend />}
+          </div>
+        ))}
+      </div>
+      <LayerTransparencyInput
+        layerGroup={layerGroup}
+        opacity={opacity}
+        disabled={!enabled}
+      />
+      <LounaistietoSource source="landscapeSource" />
+    </LayerPanel>
+  )
+}
+
+function SatakuntaHeritagePanel() {
+  const { t } = useTranslation()
+  const dispatch = useAppDispatch()
+  const { selectedLayers, enabled, opacity } = useAppSelector(
+    (s) => s.satakuntaHeritage
+  )
+  const layerGroup = LayerGroup.SatakuntaHeritage
+
+  function checkbox(layer: SatakuntaLayer) {
     return (
       <Form.Check
-        id={`lounaistieto-${layer}`}
-        disabled={!enabled}
+        id={`satakuntaHeritage-${layer}`}
         checked={selectedLayers.includes(layer)}
+        disabled={!enabled}
         label={t(`settings.lounaistieto.${layer}`)}
         onChange={() =>
           dispatch(
             actions.selectVisibleLayers({
-              layerGroup: LayerGroup.Lounaistieto,
+              layerGroup,
               layers: toggleSelection(layer, selectedLayers)
             })
           )
@@ -40,63 +169,77 @@ export function LounaistietoMapLayerSelectionPanel() {
 
   return (
     <LayerPanel
-      layerGroup={LayerGroup.Lounaistieto}
-      title={t("settings.lounaistieto.title")}
+      layerGroup={layerGroup}
       enabled={enabled}
+      title={t("settings.lounaistieto.satakuntaTitle")}
     >
-      <Form>
-        <fieldset className="mb-3">
-          <legend className="h6">
-            {checkbox(LounaistietoLayer.HistoricalMap)}
-          </legend>
-          {Object.values(LounaistietoHistoricalMap).map((map) => (
-            <div key={map} className="d-flex align-items-center ms-3">
-              <Form.Check
-                type="radio"
-                name="lounaistietoHistoricalMap"
-                id={`lounaistietoHistoricalMap-${map}`}
-                disabled={
-                  !enabled ||
-                  !selectedLayers.includes(LounaistietoLayer.HistoricalMap)
-                }
-                checked={historicalMap === map}
-                onChange={() =>
-                  dispatch(actions.selectLounaistietoHistoricalMap(map))
-                }
-                label={t(`settings.lounaistieto.${map}`)}
-              />
-              {map === LounaistietoHistoricalMap.LandscapeHistory && (
-                <LandscapeHistoryLegend />
-              )}
-            </div>
-          ))}
-          <Form.Text>{t("settings.lounaistieto.coverage")}</Form.Text>
-        </fieldset>
-        <Form.Group className="mb-3">
-          {checkbox(LounaistietoLayer.LandscapeCoverage)}
-          {checkbox(LounaistietoLayer.Roads)}
-          {checkbox(LounaistietoLayer.Shoreline)}
-        </Form.Group>
-        <LayerTransparencyInput
-          opacity={opacity}
-          layerGroup={LayerGroup.Lounaistieto}
-          disabled={!enabled}
-        />
-        <Form.Text>
-          <Trans
-            i18nKey="mapAttribution.sources.lounaistieto"
-            components={{ a: <a target="_blank" rel="noreferrer" /> }}
-          />
-        </Form.Text>
-      </Form>
+      <fieldset className="mb-3">
+        <legend className="h6">{t("settings.lounaistieto.heritage")}</legend>
+        {checkbox(satakuntaLayers.Areas)}
+        {checkbox(satakuntaLayers.Settlements)}
+        {checkbox(satakuntaLayers.Sites)}
+        <Form.Text>{t("settings.lounaistieto.heritageScale")}</Form.Text>
+        <details className="mt-2">
+          <summary>{t("settings.lounaistieto.heritageLegend")}</summary>
+          <SatakuntaLegend />
+        </details>
+      </fieldset>
+      <fieldset className="border-top pt-3 mb-3">
+        <legend className="h6">
+          {t("settings.lounaistieto.satakuntaOverlaysTitle")}
+        </legend>
+        {checkbox(satakuntaLayers.Roads)}
+        {checkbox(satakuntaLayers.Shoreline)}
+      </fieldset>
+      <LayerTransparencyInput
+        layerGroup={layerGroup}
+        opacity={opacity}
+        disabled={!enabled}
+      />
+      <LounaistietoSource source="satakuntaSource" />
     </LayerPanel>
   )
+}
+
+const satakuntaLegendSections = [
+  ["areaSymbols", satakuntaAreaIconStyles],
+  ["pointSymbols", satakuntaPointIconStyles]
+] as const
+
+function SatakuntaLegend() {
+  const { t, i18n } = useTranslation()
+  return satakuntaLegendSections.map(([section, styles]) => {
+    const symbols = Object.entries(styles)
+      .map(([category, style]) => ({
+        category,
+        style,
+        label: t(`settings.lounaistieto.heritageSymbols.${category}`)
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label, i18n.language))
+    return (
+      <Form.Group key={section} className="mt-3 mb-4">
+        <h6>{t(`settings.lounaistieto.${section}`)}</h6>
+        {symbols.map(({ category, style, label }) => (
+          <FeatureImageAndLabel
+            key={category}
+            label={label}
+            icon={
+              <SvgIcon
+                {...style}
+                uniqueId={`satakunta-legend-${section}-${category.replaceAll(" ", "-")}`}
+              />
+            }
+          />
+        ))}
+      </Form.Group>
+    )
+  })
 }
 
 function LandscapeHistoryLegend() {
   const { t } = useTranslation()
   const [show, setShow] = useState(false)
-  const service = useAppSelector((s) => s.lounaistieto.url.landscapeHistory)
+  const service = useAppSelector((s) => s.landscapeHistory.url.map)
   const title = t("settings.lounaistieto.legend.title")
 
   // The settings offcanvas also listens for Escape on document.

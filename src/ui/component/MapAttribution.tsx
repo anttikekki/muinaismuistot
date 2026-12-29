@@ -33,8 +33,9 @@ export const MapAttribution: React.FC = () => {
         settings.gtk.enabled && settings.gtk.selectedLayers.length > 0
           ? "gtk"
           : undefined,
-        settings.lounaistieto.enabled &&
-        settings.lounaistieto.selectedLayers.length > 0
+        settings.historicalAtlases.enabled ||
+        (settings.landscapeHistory.enabled && settings.landscapeHistory.selectedLayers.length > 0) ||
+        (settings.satakuntaHeritage.enabled && settings.satakuntaHeritage.selectedLayers.length > 0)
           ? "lounaistieto"
           : undefined,
         settings.espoo.enabled ? "espoo" : undefined,

@@ -1,3 +1,5 @@
+import { isLounaistietoFeature } from "../../../common/lounaistieto"
+import { LounaistietoPanel } from "./panel/LounaistietoPanel"
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { Accordion } from "react-bootstrap"
 import { useAppSelector } from "../../../store/hooks"
@@ -156,6 +158,9 @@ export const FeatureList: React.FC<FeatureListProps> = ({
         
 
         if (isGeoJSONFeature(feature)) {
+          if (isLounaistietoFeature(feature)) {
+            return <LounaistietoPanel key={panelId} feature={feature} {...params} />
+          }
           if (isModelFeature(feature)) {
             return (
               <ModelPanel

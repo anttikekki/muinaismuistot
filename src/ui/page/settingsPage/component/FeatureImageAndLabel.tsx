@@ -1,15 +1,16 @@
-import React from "react"
+import type { ReactNode } from "react"
 
-interface Props {
-  iconPath: string
-  label: string
-}
+type Props = { label: string } & ({ iconPath: string } | { icon: ReactNode })
 
-export const FeatureImageAndLabel: React.FC<Props> = ({ iconPath, label }) => {
+export function FeatureImageAndLabel(props: Props) {
   return (
     <div className="ms-3">
-      <img className="feature-icon" src={iconPath} />
-      <span>{label}</span>
+      {"iconPath" in props ? (
+        <img className="feature-icon" src={props.iconPath} alt="" />
+      ) : (
+        props.icon
+      )}
+      <span>{props.label}</span>
     </div>
   )
 }

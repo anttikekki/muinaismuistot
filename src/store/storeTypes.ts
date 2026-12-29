@@ -3,8 +3,9 @@ import {
   AhvenanmaaLayer,
   FeatureLayer,
   GtkLayer,
-  LounaistietoHistoricalMap,
-  LounaistietoLayer,
+  HistoricalAtlasMap,
+  LandscapeHistoryLayer,
+  SatakuntaLayer,
   EspooHistoricalMap,
   VantaaHistoricalMap,
   TurkuHistoricalMap,
@@ -145,16 +146,21 @@ export interface Settings {
     opacity: number
     enabled: boolean
   }
-  lounaistieto: {
-    url: {
-      landscapeHistory: string
-      landscapeCoverage: string
-      kalmberg: string
-      senate: string
-      satakunta: string
-    }
-    historicalMap: LounaistietoHistoricalMap
-    selectedLayers: LounaistietoLayer[]
+  historicalAtlases: {
+    url: { kalmberg: string; senate: string }
+    selectedLayer: HistoricalAtlasMap
+    opacity: number
+    enabled: boolean
+  }
+  landscapeHistory: {
+    url: { map: string; coverage: string }
+    selectedLayers: LandscapeHistoryLayer[]
+    opacity: number
+    enabled: boolean
+  }
+  satakuntaHeritage: {
+    url: string
+    selectedLayers: SatakuntaLayer[]
     opacity: number
     enabled: boolean
   }

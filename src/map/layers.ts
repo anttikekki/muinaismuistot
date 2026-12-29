@@ -4,7 +4,7 @@ import { MuseovirastoDataSource, type Settings } from "../store/storeTypes"
 import AhvenanmaaTileLayer from "./layer/AhvenanmaaTileLayer"
 import CurrentPositionAndSelectedLocationMarkerLayer from "./layer/CurrentPositionAndSelectedLocationMarkerLayer"
 import GtkTileLayer from "./layer/GtkTileLayer"
-import LounaistietoLayers from "./layer/LounaistietoLayers"
+import { createLounaistietoLayers } from "./layer/LounaistietoLayers"
 import HelsinkiTileLayer from "./layer/HelsinkiTileLayer"
 import MMLPohjakarttaTileLayer from "./layer/MMLPohjakarttaTileLayer"
 import MMLVanhatKartatTileLayer from "./layer/MMLVanhatKartatTileLayer"
@@ -48,7 +48,7 @@ export function createLayers(
           settings.museovirasto.url.worker
         )
       : new MuseovirastoTileLayer(settings, updateTileLoadingStatus)
-  const lounaistieto = new LounaistietoLayers(settings, updateTileLoadingStatus)
+  const lounaistieto = createLounaistietoLayers(settings, updateTileLoadingStatus)
   const espoo = new CityHistoricalMapLayer(
     "espoo",
     settings,
@@ -75,7 +75,7 @@ export function createLayers(
     basemap,
     gtk,
     historical,
-    lounaistieto,
+    ...Object.values(lounaistieto),
     espoo,
     vantaa,
     turku,
@@ -106,7 +106,7 @@ export function createLayers(
     basemap,
     gtk,
     historical,
-    lounaistieto,
+    ...lounaistieto,
     espoo,
     vantaa,
     turku,

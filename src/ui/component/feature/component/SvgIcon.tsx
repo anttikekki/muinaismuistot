@@ -10,11 +10,15 @@ export const SvgIcon: React.FC<IconParams> = ({
   type,
   fillColor,
   fillPattern,
+  patternColor,
+  fillOpacity,
   strokeColor,
   dashed,
   has3dModels
 }) => {
   const size = 25
+  const patternId = fillPattern && `icon-${fillPattern}-${uniqueId}`
+  const ink = patternColor ?? fillColor
 
   return (
     <svg
@@ -27,16 +31,30 @@ export const SvgIcon: React.FC<IconParams> = ({
         marginRight: "5px"
       }}
     >
-      {fillPattern === "crosshatch" && (
+      {patternId && (
         <defs>
           <pattern
-            id={`icon-crosshatch-${uniqueId}`}
+            id={patternId}
             patternUnits="userSpaceOnUse"
             width="8"
             height="8"
           >
-            <path d="M 0 8 L 8 0" stroke={fillColor} strokeWidth="1" />
-            <path d="M 0 0 L 8 8" stroke={fillColor} strokeWidth="1" />
+            {patternColor && fillColor && (
+              <rect
+                width="8"
+                height="8"
+                fill={fillColor}
+                fillOpacity={fillOpacity}
+              />
+            )}
+            {fillPattern === "rings" ? (
+              <circle cx="4" cy="4" r="2.5" fill="none" stroke={ink} />
+            ) : (
+              <path d="M 0 8 L 8 0" stroke={ink} strokeWidth="1" />
+            )}
+            {fillPattern === "crosshatch" && (
+              <path d="M 0 0 L 8 8" stroke={ink} strokeWidth="1" />
+            )}
           </pattern>
         </defs>
       )}
@@ -59,11 +77,8 @@ export const SvgIcon: React.FC<IconParams> = ({
             y={has3dModels ? 5 : 2}
             width={has3dModels ? 14 : 20}
             height={has3dModels ? 14 : 20}
-            fill={
-              fillPattern === "crosshatch"
-                ? `url(#icon-crosshatch-${uniqueId})`
-                : fillColor
-            }
+            fill={patternId ? `url(#${patternId})` : fillColor}
+            fillOpacity={patternId ? undefined : fillOpacity}
             stroke={strokeColor}
             strokeWidth="2"
           />
@@ -91,6 +106,42 @@ export const SvgIcon: React.FC<IconParams> = ({
             strokeWidth="2"
           />
         </>
+      )}
+
+      {type === "cross" && (
+        <path
+          d="M9 3H15V9H21V15H15V21H9V15H3V9H9Z"
+          fill={fillColor}
+          stroke={strokeColor}
+        />
+      )}
+
+      {type === "circledCross" && (
+        <>
+          <circle cx="12" cy="12" r="9" fill={fillColor} stroke={strokeColor} />
+          <path d="M12 6V18M6 12H18" stroke={strokeColor} strokeWidth="3" />
+        </>
+      )}
+
+      {type === "anchor" && (
+        <g
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="4" r="1.5" />
+          <path d="M12 6V21M8 9H16M4 16Q6 21 12 21Q18 21 20 16M4 16L4 20M20 16L20 20" />
+        </g>
+      )}
+
+      {type === "fishing" && (
+        <g stroke={strokeColor} strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" fill="none" />
+          <path d="M5 11Q12 6 19 5L19 13" fill="none" />
+          <path d="M7 14L18 14L20 19L10 19Z" fill={fillColor} />
+        </g>
       )}
 
       {type === "line" && (

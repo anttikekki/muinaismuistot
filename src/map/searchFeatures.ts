@@ -1,7 +1,9 @@
+import type { MapFeature } from "../common/mapFeature.types"
 import type { StartListening } from "../store"
 import { actions } from "../store/settingsSlice"
 import type { Settings } from "../store/storeTypes"
 import { enrichFeatures } from "./featureDetails"
+import { searchSatakuntaHeritage } from "./layer/satakuntaSearch"
 import type { MapLayers } from "./layers"
 
 async function searchFeatures(
@@ -10,14 +12,23 @@ async function searchFeatures(
   settings: Settings,
   signal: AbortSignal
 ) {
-  const [ahvenanmaa, museovirasto] = await Promise.all([
-    layers.ahvenanmaa.findFeatures(searchText, settings, signal),
-    layers.museovirasto.findFeatures(searchText, settings, signal)
+  const results = await Promise.allSettled([
+    layers.ahvenanmaa
+      .findFeatures(searchText, settings, signal)
+      .then(({ results }) => results),
+    layers.museovirasto
+      .findFeatures(searchText, settings, signal)
+      .then(({ features }) => features),
+    searchSatakuntaHeritage(settings.satakuntaHeritage, searchText, signal)
   ])
 
+  signal.throwIfAborted()
   return enrichFeatures(layers, [
-    ...ahvenanmaa.results,
-    ...museovirasto.features,
+    ...results.flatMap<MapFeature>((result) => {
+      if (result.status === "fulfilled") return result.value
+      console.warn("Search source failed", result.reason)
+      return []
+    }),
     ...layers.viabundus.findFeatures(searchText, settings)
   ])
 }

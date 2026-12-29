@@ -4,6 +4,8 @@ import {
   type FeatureLayer,
   HelsinkiFortificationLayer,
   MaisemanMuistiLayer,
+  LounaistietoLayer,
+  LounaistietoHistoricalMap,
   ModelLayer,
   MuseovirastoLayer,
   ViabundusLayer
@@ -61,6 +63,12 @@ export const getLayerRegisterName = (
     case HelsinkiFortificationLayer.Maalinnoitus_karttatekstit:
     case HelsinkiFortificationLayer.Maalinnoitus_yksikot:
       return t(`data.register.name.maalinnoitus`)
+    case LounaistietoHistoricalMap.LandscapeHistory:
+      return t("settings.lounaistieto.maisemahistoria")
+    case LounaistietoLayer.HeritageAreas:
+    case LounaistietoLayer.HeritageSites:
+    case LounaistietoLayer.HeritageSettlements:
+      return t("settings.lounaistieto.heritage")
     case ViabundusLayer.Viabundus:
       return t(`data.register.name.viabundus`)
   }

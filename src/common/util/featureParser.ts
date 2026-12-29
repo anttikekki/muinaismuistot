@@ -1,3 +1,5 @@
+import { isLounaistietoFeature } from "../lounaistieto"
+import { getLayerRegisterName } from "./featureParsers/registerNames"
 import type { TFunction } from "i18next"
 import { isModelFeature } from "../3dModels.types"
 import { isAhvenanmaaFeature } from "../ahvenanmaa.types"
@@ -37,6 +39,17 @@ export { trim } from "./featureParsers/trim"
 function parseFeature(feature: MapFeature): ParsedFeature | undefined {
   if (isAhvenanmaaFeature(feature)) return parseAhvenanmaa(feature)
   if (!isGeoJSONFeature(feature)) return undefined
+  if (isLounaistietoFeature(feature)) {
+    const { sourceLayer, name, municipality, type } = feature.properties
+    return {
+      layer: sourceLayer,
+      registerId: feature.id,
+      uniqueId: feature.id,
+      name: (t) => name || type || getLayerRegisterName(t, sourceLayer),
+      typeName: (t) => getLayerRegisterName(t, sourceLayer),
+      municipality
+    }
+  }
   if (isModelFeature(feature)) return parseModel(feature)
   if (isMaisemanMuistiFeature(feature)) return parseMaisemanMuisti(feature)
   if (isViabundusFeature(feature)) return parseViabundus(feature)
