@@ -66,8 +66,8 @@
       "gtk": "© Geologian tutkimuskeskus",
       "helsinki": "© Helsingin kaupunki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "mip": "<a href='https://mip.turku.fi/geoserverapi' target='_blank' rel='noreferrer'>Turun kaupunki / Varsinais-Suomen alueellinen vastuumuseo</a> · <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>",
-      "kioski": "Keski-Suomen museo · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museovirasto</a>",
-      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>Etelä-Savon kulttuuriperintötietokanta</a> · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museovirasto</a>",
+      "kioski": "Keski-Suomen museo (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museoviraston rajapinta</a>)",
+      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>Etelä-Savon kulttuuriperintötietokanta</a> (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museoviraston rajapinta</a>)",
       "uusimaa": "© Uudenmaan liitto · <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>$t(settings.uusimaa.usage)</a>",
       "lounaistieto": "Lounaistieto · © Turun yliopisto, Satakuntaliitto, Varsinais-Suomen ELY-keskus, Varsinais-Suomen alueellinen vastuumuseo (Varsinais-Suomen liitto) (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>CC BY 4.0</a>)",
       "espoo": "© Espoon kaupunki · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
@@ -128,10 +128,10 @@
       "maannousuInfo": "Maannousu.info sivuston maannousua kuvaava kartta <a href='https://maannousu.info/integration' target='_blank'>avoimen GeoTIFF-rajapinnan</a> kautta (paikkatietoaineisto on julkaistu <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC By 4.0 -lisenssillä</a>).",
       "helsinki": "Helsingin kaupunki tarjoaa <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>ensimmäisen maailmansodan maalinnoitukset</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-kartat' target='_blank'>historialliset kartat</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-opaskartat' target='_blank'>opaskartat</a> ja <a href='https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat' target='_blank'>ortoilmakuvat</a> avoimen WMS-rajapintansa kautta. Aineistot on julkaistu <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>CC BY 4.0 -lisenssillä</a>.",
       "mip": "<a href='https://mip.turku.fi/geoserverapi' target='_blank' rel='noreferrer'>Turun kaupunki / Varsinais-Suomen alueellinen vastuumuseo</a> · <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a> · <a href='https://avoindata.suomi.fi/data/fi/dataset/varsinais-suomen-rakennusinventointi' target='_blank' rel='noreferrer'>Suomi.fi</a>",
-      "kioski": "Keski-Suomen museo · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museovirasto</a>. Museoviraston paikkatietojen yleinen lisenssi on CC BY 4.0. Alueellisen inventoinnin omaa lisenssiä ei ole eritelty.",
-      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>Etelä-Savon kulttuuriperintötietokanta</a> · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museovirasto</a>. Museoviraston paikkatietojen yleinen lisenssi on CC BY 4.0. Alueellisen inventoinnin omaa lisenssiä ei ole eritelty.",
+      "kioski": "Keski-Suomen museo (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museoviraston rajapinta</a>). Museoviraston paikkatietojen yleinen lisenssi on CC BY 4.0. Alueellisen inventoinnin omaa lisenssiä ei ole eritelty.",
+      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>Etelä-Savon kulttuuriperintötietokanta</a> (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museoviraston rajapinta</a>). Museoviraston paikkatietojen yleinen lisenssi on CC BY 4.0. Alueellisen inventoinnin omaa lisenssiä ei ole eritelty.",
       "uusimaa": "<a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Uudenmaan liiton</a> rajapinnasta haetaan Kuninkaan kartastosta (1776–1805) ja Kuninkaallisesta merikartastosta (1791–1796) digitoidut kohteet, tiet ja alueet. Historiallisten karttojen sijainnit ovat suuntaa antavia. $t(settings.uusimaa.usage). Julkaisija ei ilmoita kartastolle erillistä lisenssiä.",
-      "lounaistieto": "Lounaistiedon WMS-palveluista haetaan <a href='https://avoindata.suomi.fi/data/fi/dataset/kalmbergin-kartat-v-1856' target='_blank'>Kalmbergin kartasto</a> (Turun yliopisto), <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-senaatin-kartasto' target='_blank'>Satakunnan Senaatin kartasto</a>, <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-maantiet-1900-luvun-alun-senaatinkartassa' target='_blank'>maantiet</a> ja <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rantaviiva-1900-luvun-alun-senaatinkartassa' target='_blank'>rantaviiva</a> (Satakuntaliitto) sekä <a href='https://avoindata.suomi.fi/data/fi/dataset/varsinais-suomen-senaatin-kartat' target='_blank'>Varsinais-Suomen Senaatin kartat</a> (Varsinais-Suomen ELY-keskus). Varsinais-Suomen alueellinen vastuumuseo on digitoinut <a href='https://avoindata.suomi.fi/data/fi/dataset/maisemahistoria' target='_blank'>maisemahistoriakartat</a> pääosin 1700- ja 1800-lukujen vaihteen isojakokartoista. Satakuntaliitto on digitoinut <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rakennusperinto-2005' target='_blank'>Satakunnan rakennusperintö 2005</a> -inventoinnin alueet, taajamat ja kohteet. <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>CC BY 4.0</a>",
+      "lounaistieto": "Lounaistiedon WMS-palveluista haetaan <a href='https://avoindata.suomi.fi/data/fi/dataset/kalmbergin-kartat-v-1856' target='_blank'>Kalmbergin kartasto</a> (Turun yliopisto), <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-senaatin-kartasto' target='_blank'>Senaatin kartat Satakunnasta</a>, <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-maantiet-1900-luvun-alun-senaatinkartassa' target='_blank'>maantiet</a> ja <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rantaviiva-1900-luvun-alun-senaatinkartassa' target='_blank'>rantaviiva</a> (Satakuntaliitto) sekä <a href='https://avoindata.suomi.fi/data/fi/dataset/varsinais-suomen-senaatin-kartat' target='_blank'>Senaatin kartat Varsinais-Suomesta</a> (Varsinais-Suomen ELY-keskus). Varsinais-Suomen alueellinen vastuumuseo on digitoinut <a href='https://avoindata.suomi.fi/data/fi/dataset/maisemahistoria' target='_blank'>maisemahistoriakartat</a> pääosin 1700- ja 1800-lukujen vaihteen isojakokartoista. Satakuntaliitto on digitoinut <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rakennusperinto-2005' target='_blank'>Satakunnan rakennusperintö 2005</a> -inventoinnin alueet, taajamat ja kohteet. <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>CC BY 4.0</a>",
       "espoo": "Espoon kaupungin WMS-palvelusta haetaan <a href='https://hri.fi/data/fi/dataset/espoon-kartta-vuodelta-1958' target='_blank'>vuoden 1958 kartta</a>, opaskartat vuosilta <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1973' target='_blank'>1973</a> ja <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1976' target='_blank'>1976</a> sekä <a href='https://hri.fi/data/fi/dataset/espoon-ja-kauniaisten-ortoilmakuvat' target='_blank'>ortoilmakuvat</a>. © Espoon kaupunki · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "vantaa": "Vantaan kaupunki tarjoaa <a href='https://hri.fi/data/fi/dataset/vantaan-historialliset-kartat' target='_blank'>historialliset karttansa</a> ja <a href='https://hri.fi/data/fi/dataset/vantaan-ortoilmakuvat' target='_blank'>vuoden 1954 ortoilmakuvan</a> avoimen WMS-rajapintansa kautta. Aineistot on julkaistu <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>CC BY 4.0 -lisenssillä</a>.",
       "turku": "Turun historialliset kartat ja ilmakuvat haetaan <a href='https://www.turku.fi/tietoa-turusta/kartat-ja-paikkatieto' target='_blank'>Turun kaupungin WMS-palvelusta</a>. © Turun kaupunki, käyttölupa <a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>",
@@ -142,7 +142,7 @@
     },
     "versionHistory": {
       "title": "Versiohistoria",
-      "2026-12": "<p>Lisätty Helsingin historiallisia karttoja vuosilta 1749–1999 ja ortoilmakuvia vuosilta 1932–1998.</p><p>Lisätty Vantaan kaupungin historiallisia karttoja, kuten Kuninkaan kartasto ja Senaatin kartta.</p><p>Lisätty Turun historiallisia karttoja ja ilmakuvia vuosilta 1939–1998.</p><p>Lisätty Espoon historiallisia karttoja ja ilmakuvia vuosilta 1950–1996.</p><p>Lisätty Lounaistiedosta Kalmbergin kartasto, Satakunnan ja Varsinais-Suomen Senaatin karttoja sekä Satakunnan historialliset maantiet ja rantaviiva.</p><p>Lisätty Varsinais-Suomen maisemahistoriakartat ja niiden kattavuus Lounaistiedon aineistoihin.</p><p>Lisätty Satakunnan rakennusperinnön alueet, taajamat ja kohteet Lounaistiedon aineistoihin.</p>",
+      "2026-12": "<p>Lisätty Helsingin historiallisia karttoja vuosilta 1749–1999 ja ortoilmakuvia vuosilta 1932–1998.</p><p>Lisätty Vantaan kaupungin historiallisia karttoja, kuten Kuninkaan kartasto ja Senaatin kartta.</p><p>Lisätty Turun historiallisia karttoja ja ilmakuvia vuosilta 1939–1998.</p><p>Lisätty Espoon historiallisia karttoja ja ilmakuvia vuosilta 1950–1996.</p><p>Lisätty Lounaistiedosta Kalmbergin kartasto, Senaatin karttoja Satakunnasta ja Varsinais-Suomesta sekä Satakunnan historialliset maantiet ja rantaviiva.</p><p>Lisätty Varsinais-Suomen maisemahistoriakartat ja niiden kattavuus Lounaistiedon aineistoihin.</p><p>Lisätty Satakunnan rakennusperinnön alueet, taajamat ja kohteet Lounaistiedon aineistoihin.</p>",
       "2026-08": "<p>Museoviraston kartta-aineisto haetaan nyt palvelun omasta aineistokopiosta, joka päivitetään kerran vuorokaudessa. Muutos nopeuttaa kartan, haun ja kohdetietojen käyttöä.</p>",
       "2026-05": "<p>Lisätty linkki <a href='https://finna.fi' target='_blank'>Finna.fi</a> sivustolle, jos muinaisjäännöksestä on kuvia Finnassa.</p><p>Parannettu 3D-mallien ikonien korostusta lisäämällä paksumpi musta kehys.</p>",
       "2025-10": "<p>Lisätty <a href='https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin' target='_blank'>Viabundus-hankkeen</a> aineisto.</p><p>Lisätty Museoviraston muinaisjäännösrekisterin löytöpaikat, havaintokohteet, mahdolliset muinaisjäännökset, luonnonmuodostumat, poistetut muinaisjäännökset, muut kohteet ja alakohteet.</p><p>Kartalla linkitetty kohde näkyy korostettuna kohdelistauksessa. Sille on myös erillinen kontrollipainike kartan vasemmassa reunassa.</p><p>Lisätty sivustolle englanninkielinen käännös.</p>",
@@ -165,6 +165,15 @@
     }
   },
   "settings": {
+    "topics": {
+      "base": "Pohjakartat",
+      "culture": "Muinaisjäännökset ja kulttuuriperintö",
+      "buildings": "Rakennusperintö",
+      "maps": "Historialliset kartat ja ilmakuvat",
+      "land": "Historiallinen asutus ja maankäyttö",
+      "soil": "Maaperä ja muinaisrannat",
+      "active": "käytössä"
+    },
     "title": "Asetukset",
     "common": {
       "transparency": "Läpinäkyvyys ({{transparency}} %)"
@@ -181,7 +190,18 @@
         }
       },
       "vanhatKartat": {
-        "title": "Suomen vanhat kartat",
+        "title": "Historialliset karttasarjat 1863–2020",
+        "coverage": {
+          "intro": "Mukana on yleis-, pitäjän-, taloudellisia ja topografisia karttoja sekä maasto- ja peruskarttoja. Kattavuus vaihtelee alueittain ja vuosittain.",
+          "mml_ven_topo_42k_1870_1944": "Etelä- ja Lounais-Suomea, myös Porin, Tampereen ja Lappeenrannan seutuja.",
+          "mml_ven_topo_21k_1871_1919": "Pääosin Uuttamaata, esimerkiksi Helsingin ja Porvoon seutuja. Yksittäisiä lehtiä myös Satakunnasta ja Lappeenrannan seudulta.",
+          "mml_ven_topo_84k_1916-1917": "Osia Savosta ja Pohjois-Karjalasta, esimerkiksi Savonlinnan, Kiteen ja Joensuun seudut.",
+          "mml_ven_topo_42k_192x": "Etelä- ja Lounais-Suomea, esimerkiksi Turun, Hämeenlinnan ja Kotkan seutuja. Karttalehtiä puuttuu paikoin.",
+          "yleiskartta": "Koko maan yleiskartta valmistui vuonna 1873.",
+          "pitäjänkartasto": "Etelä-Suomi, Ahvenanmaa, rannikkoseutuja ja suuri osa Karjalaa. Lehtiä on myös Pohjanmaalta ja Pohjois-Savosta.",
+          "taloudellinenKartta": "Sarja kattaa osia Pohjois-Suomesta, vanhasta Sallasta ja Karjalasta.",
+          "maastokartat": "Peruskartasto kattoi Itä- ja Pohjois-Suomen 1970-luvun lopulla. Vuosien 1924–1948 sarjassa on myös Petsamon ja Karjalan karttoja."
+        },
         "source": "Maanmittauslaitoksen julkaisema karttakokoelma on saatavilla CSC:n <a href=\"https://paituli.csc.fi/\">Paituli-palvelusta</a>. Karttakohtaiset lähdetiedot löytyvät <a href=\"https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf\">kokoelman kuvauksesta</a>.",
         "section": {
           "topografisetKartat": "Topografiset kartat (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>lisätietoa</a>)",
@@ -191,10 +211,10 @@
           "maastokartat": "Peruskartasto 1:20 000/1:25 000 sekä Topografinen kartta 1:50 000 (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>lisätietoa</a>)"
         },
         "layer": {
-          "mml_ven_topo_21k_1871_1919": "Venäläinen topografinen kartta, 1:21 000, 1871-1919",
-          "mml_ven_topo_42k_1870_1944": "Venäläinen topografinen kartta, 1:42 000, 1870-1944",
-          "mml_ven_topo_42k_192x": "Venäläinen topografinen kartta, 1:42 000, 192x",
-          "mml_ven_topo_84k_1916-1917": "Venäläinen topografinen kartta, 1:84 000, 1916-1917",
+          "mml_ven_topo_21k_1871_1919": "Venäläinen topografinen kartta, 1:21 000, 1871–1919",
+          "mml_ven_topo_42k_1870_1944": "Venäläinen topografinen kartta, 1:42 000, 1870–1944",
+          "mml_ven_topo_42k_192x": "Venäläinen topografinen kartta, 1:42 000, 1920-luku",
+          "mml_ven_topo_84k_1916-1917": "Venäläinen topografinen kartta, 1:84 000, 1916–1917",
           "mml_yleiskartta_400k_1863-1879": "Yleiskartta (rasteri), 1:400 000, 1863-1879",
           "mml_yleiskartta_400k_1880-1899": "Yleiskartta (rasteri), 1:400 000, 1880-1899",
           "mml_yleiskartta_400k_1900-1919": "Yleiskartta (rasteri), 1:400 000, 1900-1919",
@@ -225,7 +245,7 @@
       "licence": "© Geologian tutkimuskeskus"
     },
     "maannousuInfo": {
-      "title": "Maannousu ja muinaiset rantaviivat",
+      "title": "Maannousu ja muinaiset rantaviivat (Maannousu.info)",
       "info": "<a href='https://maannousu.info/#:~:text=Maannousun%20laskentamalli'>Glacial Land Adjustment Regenerator (Glare)</a> on maannousun laskentamalli.",
       "source": "Aineisto on saatavilla <a href='https://maannousu.info/'>Maannousu.info-sivustolla</a>.",
       "info2": "Maannousua pystyy tarkkailemaan aikavälillä 10 000 eaa. - 1900 jaa. Vuosi valitaan kartan alareunasta. Vuosina 10 000 eaa. - 8500 eaa. näytetään myös jääkauden mannerjää Pohjoismaissa.",
@@ -234,7 +254,7 @@
       "placementSwitch": "Piilota merenpinnan alle jäävät kohteet"
     },
     "museovirasto": {
-      "title": "Muinaisjäännökset ja suojeltu kulttuuriperintö (Museovirasto)",
+      "title": "Museoviraston rekisterit",
       "licence": "© Museovirasto (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "filters": {
         "title": "Kartalla näkyvät Muinaisjäännösrekisterin kohteet",
@@ -244,11 +264,11 @@
       }
     },
     "ahvenanmaa": {
-      "title": "Ahvenanmaan muinaisjäännökset ja merellinen kulttuuriperintö",
+      "title": "Ahvenanmaan kulttuuriperintö",
       "licence": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
     },
     "turku": {
-      "title": "Turun vanhat kartat ja ilmakuvat",
+      "title": "Turun vanhat kartat ja ilmakuvat 1939–1998",
       "address": "Osoitekartat",
       "office": "Virastokartat",
       "master": "Yleiskaavat",
@@ -290,12 +310,13 @@
       "digitization": "Digitointi"
     },
     "lounaistieto": {
-      "historicalMapsTitle": "Lounais-Suomen historialliset kartastot",
+      "historicalMapsTitle": "Lounais-Suomen historialliset kartastot 1856–1914",
       "chooseHistoricalMap": "Valitse yksi kartasto.",
-      "landscapeTitle": "Varsinais-Suomen maisemahistoriakartat",
-      "satakuntaTitle": "Satakunnan rakennusperintö ja historialliset tasot",
-      "satakuntaOverlaysTitle": "Historialliset tiet ja rantaviiva",
-      "atlasSource": "Turun yliopisto (Kalmbergin kartasto), Satakuntaliitto (Satakunnan Senaatin kartat) ja Varsinais-Suomen ELY-keskus (Varsinais-Suomen Senaatin kartat)",
+      "landscapeTitle": "Varsinais-Suomen maisemahistoriakartat (n. 1800)",
+      "satakuntaTransparencyInfo": "Sama läpinäkyvyys koskee Satakunnan rakennusperintöä, teitä ja rantaviivaa.",
+      "satakuntaTitle": "Satakunnan rakennusperintö",
+      "satakuntaOverlaysTitle": "Satakunnan tiet ja rantaviiva 1900-luvun alussa",
+      "atlasSource": "Turun yliopisto (Kalmbergin kartasto), Satakuntaliitto (Senaatin kartat Satakunnasta) ja Varsinais-Suomen ELY-keskus (Senaatin kartat Varsinais-Suomesta)",
       "landscapeSource": "Varsinais-Suomen alueellinen vastuumuseo ja Varsinais-Suomen liitto",
       "satakuntaSource": "Satakuntaliitto",
       "heritageLegend": "Karttamerkit",
@@ -406,9 +427,9 @@
       "maisemahistoria": "Varsinais-Suomen maisemahistoriakartat (n. 1800)",
       "maisemahistoria_kattavuus": "Maisemahistoriakarttojen kattavuus",
       "kalmberg": "Kalmbergin kartasto 1856 (Satakunta)",
-      "satakunta_senaatinkartat": "Satakunnan Senaatin kartasto (n. 1900)",
-      "varsinais-suomi_senaatinkartat": "Varsinais-Suomen Senaatin kartat 1886–1914",
-      "coverage": "Varsinais-Suomen Senaatin kartat kattavat pääasiassa Salon seutua.",
+      "satakunta_senaatinkartat": "Senaatin kartat – Satakunta (n. 1900)",
+      "varsinais-suomi_senaatinkartat": "Senaatin kartat – Varsinais-Suomi 1886–1914",
+      "coverage": "Varsinais-Suomessa Senaatin kartat kattavat pääasiassa Salon seudun.",
       "heritage": "Satakunnan rakennusperintö 2005",
       "areaSymbols": "Alueiden karttamerkit",
       "pointSymbols": "Taajamien ja kohteiden karttamerkit",
@@ -455,7 +476,7 @@
       "satakunta_rantaviiva_1900": "Satakunnan rantaviiva 1900-luvun alussa"
     },
     "espoo": {
-      "title": "Espoon vanhat kartat ja ilmakuvat",
+      "title": "Espoon vanhat kartat ja ilmakuvat 1950–1996",
       "historicalMap": "Historialliset kartat ja ilmakuvat",
       "layer": {
         "Kartta_1958": "Espoon kartta 1958",
@@ -468,7 +489,7 @@
       }
     },
     "vantaa": {
-      "title": "Vantaan vanhat kartat ja ilmakuvat",
+      "title": "Vantaan vanhat kartat ja ilmakuvat 1749–1980-luku",
       "historicalMap": "Historialliset kartat",
       "layer": {
         "pitajankartta_1749": "Pitäjänkartta 1749",
@@ -486,7 +507,9 @@
     },
     "helsinki": {
       "historicalMap": "Historialliset kartat ja ilmakuvat",
-      "title": "Helsingin vanhat kartat, ilmakuvat ja maalinnoitukset",
+      "transparencyInfo": "Sama läpinäkyvyys koskee Helsingin maalinnoituksia, karttoja ja ilmakuvia.",
+      "fortifications": "Helsingin maalinnoitukset",
+      "title": "Helsingin vanhat kartat ja ilmakuvat 1749–1999",
       "licence": "© Helsingin kaupunki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "maps": "Historialliset kartat",
       "plans": "Yleiskaavat ja suunnitelmat",
@@ -495,7 +518,7 @@
       "coverage": "Kuvausalue vaihtelee vuosittain. Vuoden 1954 kuva kattaa pohjoisosan ja vuoden 1961 kuva vain pienen alueen koillisessa."
     },
     "viabundus": {
-      "title": "Historialliset tiet ja asutus (Viabundus)",
+      "title": "Historialliset tiet ja asutus 1350–1650 (Viabundus)",
       "year": "Vuosi ({{selectedYear}})",
       "licence": "© Viabundus-projekti (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)"
     },
@@ -503,6 +526,7 @@
       "title": "3D-mallit"
     },
     "maisemanMuisti": {
+      "shortTitle": "Maiseman muisti",
       "title": "Maiseman muisti - Valtakunnallisesti merkittävät muinaisjäännökset"
     }
   },

@@ -66,8 +66,8 @@
       "gtk": "© Geological Survey of Finland",
       "helsinki": "© City of Helsinki (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
       "mip": "<a href='https://mip.turku.fi/geoserverapi' target='_blank' rel='noreferrer'>City of Turku / Regional Museum of Southwest Finland</a> · <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>",
-      "kioski": "Museum of Central Finland · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Finnish Heritage Agency</a>",
-      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>South Savo heritage database</a> · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Finnish Heritage Agency</a>",
+      "kioski": "Museum of Central Finland (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>via the Finnish Heritage Agency API</a>)",
+      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>South Savo heritage database</a> (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>via the Finnish Heritage Agency API</a>)",
       "uusimaa": "© Helsinki-Uusimaa Regional Council · <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>$t(settings.uusimaa.usage)</a>",
       "lounaistieto": "Lounaistieto · © Turun yliopisto, Satakuntaliitto, Varsinais-Suomen ELY-keskus, Varsinais-Suomen alueellinen vastuumuseo (Varsinais-Suomen liitto) (<a href='https://creativecommons.org/licenses/by/4.0/' target='_blank'>CC BY 4.0</a>)",
       "espoo": "© City of Espoo · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
@@ -128,8 +128,8 @@
       "maannousuInfo": "The Maannousu.info shoreline displacement map is retrieved via an <a href='https://maannousu.info/integration' target='_blank'>open GeoTIFF interface</a> (data published under a <a href='https://creativecommons.org/licenses/by/4.0/deed.fi' target='_blank'>Creative Commons CC BY 4.0 licence</a>).",
       "helsinki": "The City of Helsinki provides <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>First World War fortifications</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-kartat' target='_blank'>historical maps</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-opaskartat' target='_blank'>guide maps</a> and <a href='https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat' target='_blank'>orthophotos</a> through its open WMS service. These datasets are available under the <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank'>CC BY 4.0 licence</a>.",
       "mip": "<a href='https://mip.turku.fi/geoserverapi' target='_blank' rel='noreferrer'>City of Turku / Regional Museum of Southwest Finland</a> · <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a> · <a href='https://avoindata.suomi.fi/data/fi/dataset/varsinais-suomen-rakennusinventointi' target='_blank' rel='noreferrer'>Suomi.fi</a>",
-      "kioski": "Museum of Central Finland · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Finnish Heritage Agency</a>. The agency publishes spatial data under CC BY 4.0. No separate licence is specified for this regional inventory.",
-      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>South Savo heritage database</a> · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Finnish Heritage Agency</a>. The agency publishes spatial data under CC BY 4.0. No separate licence is specified for this regional inventory.",
+      "kioski": "Museum of Central Finland (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>via the Finnish Heritage Agency API</a>). The agency publishes spatial data under CC BY 4.0. No separate licence is specified for this regional inventory.",
+      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>South Savo heritage database</a> (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>via the Finnish Heritage Agency API</a>). The agency publishes spatial data under CC BY 4.0. No separate licence is specified for this regional inventory.",
       "uusimaa": "The <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Helsinki-Uusimaa Regional Council</a> provides sites, roads and areas digitised from the King’s Atlas (1776–1805) and the Royal Sea Atlas (1791–1796). Locations are approximate. $t(settings.uusimaa.usage). The publisher does not specify a separate licence for the atlas.",
       "lounaistieto": "The Lounaistieto WMS services provide <a href='https://avoindata.suomi.fi/data/fi/dataset/kalmbergin-kartat-v-1856' target='_blank'>Kalmberg’s Atlas</a> (University of Turku), <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-senaatin-kartasto' target='_blank'>Senate maps of Satakunta</a>, <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-maantiet-1900-luvun-alun-senaatinkartassa' target='_blank'>roads</a> and <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rantaviiva-1900-luvun-alun-senaatinkartassa' target='_blank'>shoreline</a> (Regional Council of Satakunta), and <a href='https://avoindata.suomi.fi/data/fi/dataset/varsinais-suomen-senaatin-kartat' target='_blank'>Senate maps of Southwest Finland</a> (Southwest Finland ELY Centre). The regional museum of Southwest Finland digitised the <a href='https://avoindata.suomi.fi/data/fi/dataset/maisemahistoria' target='_blank'>landscape history maps</a> mainly from land consolidation maps dating to around 1800. The Regional Council of Satakunta digitised the areas, built-up areas and sites in the <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rakennusperinto-2005' target='_blank'>Satakunnan rakennusperintö 2005</a> inventory. <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank'>CC BY 4.0</a>",
       "espoo": "The City of Espoo WMS service provides the <a href='https://hri.fi/data/fi/dataset/espoon-kartta-vuodelta-1958' target='_blank'>1958 map</a>, guide maps from <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1973' target='_blank'>1973</a> and <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1976' target='_blank'>1976</a>, and <a href='https://hri.fi/data/fi/dataset/espoon-ja-kauniaisten-ortoilmakuvat' target='_blank'>orthophotos</a>. © City of Espoo · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
@@ -165,6 +165,15 @@
     }
   },
   "settings": {
+    "topics": {
+      "base": "Base maps",
+      "culture": "Ancient monuments and cultural heritage",
+      "buildings": "Built heritage",
+      "maps": "Historical maps and aerial photos",
+      "land": "Historical settlement and land use",
+      "soil": "Soils and ancient shorelines",
+      "active": "active"
+    },
     "title": "Settings",
     "common": {
       "transparency": "Transparency ({{transparency}} %)"
@@ -181,7 +190,18 @@
         }
       },
       "vanhatKartat": {
-        "title": "Historical maps of Finland",
+        "title": "Historical map series 1863–2020",
+        "coverage": {
+          "intro": "Includes general, parish, economic, topographic, terrain and base maps. Coverage varies by area and year.",
+          "mml_ven_topo_42k_1870_1944": "Parts of southern and southwestern Finland, including areas around Pori, Tampere and Lappeenranta.",
+          "mml_ven_topo_21k_1871_1919": "Mainly Uusimaa, including Helsinki and Porvoo. A few sheets also cover parts of Satakunta and the Lappeenranta area.",
+          "mml_ven_topo_84k_1916-1917": "Parts of Savo and North Karelia, including areas around Savonlinna, Kitee and Joensuu.",
+          "mml_ven_topo_42k_192x": "Parts of southern and southwestern Finland, including areas around Turku, Hämeenlinna and Kotka. Some sheets are missing.",
+          "yleiskartta": "The general map of the whole country was completed in 1873.",
+          "pitäjänkartasto": "Southern Finland, Åland, coastal areas and much of Karelia. Some sheets also cover Ostrobothnia and North Savo.",
+          "taloudellinenKartta": "The series covers parts of northern Finland, historical Salla and Karelia.",
+          "maastokartat": "By the late 1970s, the base map series covered eastern and northern Finland. The 1924–1948 series also includes maps of Petsamo and Karelia."
+        },
         "source": "The National Land Survey of Finland publishes this collection, which is available from the CSC <a href=\"https://paituli.csc.fi/\">Paituli service</a>. See the <a href=\"https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf\">collection description</a> for individual map sources.",
         "section": {
           "topografisetKartat": "Topographic maps (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>more info</a>)",
@@ -225,7 +245,7 @@
       "licence": "© Geological Survey of Finland"
     },
     "maannousuInfo": {
-      "title": "Land uplift and ancient shorelines",
+      "title": "Land uplift and ancient shorelines (Maannousu.info)",
       "info": "Land uplift is calculated using the <a href='https://maannousu.info/#:~:text=Maannousun%20laskentamalli'>Glacial Land Adjustment Regenerator (Glare)</a> model.",
       "source": "The data is available on <a href='https://maannousu.info/'>Maannousu.info</a>.",
       "info2": "Land uplift can be viewed for the period 10,000 BCE – 1900 CE. The year can be selected from the bottom of the map. For the years 10,000 BCE – 8500 BCE, the continental ice sheet over the Nordic countries is also shown.",
@@ -234,7 +254,7 @@
       "placementSwitch": "Hide sites located below sea level"
     },
     "museovirasto": {
-      "title": "Archaeological sites and protected cultural heritage (Finnish Heritage Agency)",
+      "title": "Finnish Heritage Agency registers",
       "licence": "© Finnish Heritage Agency (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "filters": {
         "title": "Sites from the Ancient Monument Register Shown on the Map",
@@ -244,11 +264,11 @@
       }
     },
     "ahvenanmaa": {
-      "title": "Archaeological sites and maritime heritage in Åland",
+      "title": "Åland cultural heritage",
       "licence": "© Government of Åland (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
     },
     "turku": {
-      "title": "Turku historical maps and aerial photos",
+      "title": "Turku historical maps and aerial photos 1939–1998",
       "address": "Street maps",
       "office": "Municipal maps",
       "master": "Master plans",
@@ -290,11 +310,12 @@
       "digitization": "Digitisation"
     },
     "lounaistieto": {
-      "historicalMapsTitle": "Historical atlases of southwestern Finland",
+      "historicalMapsTitle": "Historical atlases of southwestern Finland 1856–1914",
       "chooseHistoricalMap": "Choose one atlas.",
-      "landscapeTitle": "Landscape history maps of Southwest Finland",
-      "satakuntaTitle": "Satakunta built heritage and historical layers",
-      "satakuntaOverlaysTitle": "Historical roads and shoreline",
+      "landscapeTitle": "Landscape history maps of Southwest Finland (c. 1800)",
+      "satakuntaTransparencyInfo": "Transparency applies to Satakunta built heritage, roads and shoreline.",
+      "satakuntaTitle": "Satakunta built heritage",
+      "satakuntaOverlaysTitle": "Roads and shoreline in Satakunta in the early 1900s",
       "atlasSource": "University of Turku (Kalmberg’s Atlas), the Regional Council of Satakunta (Senate maps of Satakunta) and the Southwest Finland ELY Centre (Senate maps of Southwest Finland)",
       "landscapeSource": "Data from the regional museum of Southwest Finland and the Regional Council of Southwest Finland",
       "satakuntaSource": "Data from the Regional Council of Satakunta",
@@ -455,7 +476,7 @@
       "satakunta_rantaviiva_1900": "Satakunta shoreline in the early 1900s"
     },
     "espoo": {
-      "title": "Espoo historical maps and aerial photos",
+      "title": "Espoo historical maps and aerial photos 1950–1996",
       "historicalMap": "Historical maps and aerial photos",
       "layer": {
         "Kartta_1958": "Espoo map 1958",
@@ -468,7 +489,7 @@
       }
     },
     "vantaa": {
-      "title": "Vantaa historical maps and aerial photos",
+      "title": "Vantaa historical maps and aerial photos 1749–1980s",
       "historicalMap": "Historical maps",
       "layer": {
         "pitajankartta_1749": "Parish map 1749",
@@ -486,7 +507,9 @@
     },
     "helsinki": {
       "historicalMap": "Historical maps and aerial photos",
-      "title": "Helsinki historical maps, aerial photos and land fortifications",
+      "transparencyInfo": "Transparency applies to Helsinki fortifications, maps and aerial photos.",
+      "fortifications": "Helsinki land fortifications",
+      "title": "Historical maps and aerial photos of Helsinki 1749–1999",
       "licence": "© City of Helsinki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "maps": "Historical maps",
       "plans": "Master plans and proposals",
@@ -495,7 +518,7 @@
       "coverage": "Coverage varies by year. The 1954 image covers the northern part and the 1961 image covers only a small area in the northeast."
     },
     "viabundus": {
-      "title": "Historical roads and settlements (Viabundus)",
+      "title": "Historical roads and settlements 1350–1650 (Viabundus)",
       "year": "Year ({{selectedYear}})",
       "licence": "© Viabundus project (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)"
     },
@@ -503,6 +526,7 @@
       "title": "3D models"
     },
     "maisemanMuisti": {
+      "shortTitle": "Maiseman muisti",
       "title": "Memory of the Landscape – Nationally Significant Ancient Monuments"
     }
   },

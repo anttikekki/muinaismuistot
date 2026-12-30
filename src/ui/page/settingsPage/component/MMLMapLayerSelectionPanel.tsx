@@ -109,6 +109,7 @@ export function MMLHistoricalMapLayerSelectionPanel() {
       enabled={enabled}
     >
       <Form>
+        <p>{t("settings.mml.vanhatKartat.coverage.intro")}</p>
         {historicalMapSections.map(([section, layers]) => (
           <Form.Group key={section} className="mb-3">
             <h6>
@@ -117,22 +118,43 @@ export function MMLHistoricalMapLayerSelectionPanel() {
                 components={{ a: <a /> }}
               />
             </h6>
+            {section !== "topografisetKartat" && (
+              <p className="small text-body-secondary mb-2">
+                {t(`settings.mml.vanhatKartat.coverage.${section}`)}
+              </p>
+            )}
             {layers.map((layer) => (
-              <Form.Check
-                type="radio"
-                className="ms-3"
-                name="MMLVanhatKartatLayer"
-                id={layer}
-                key={layer}
-                onChange={() =>
-                  dispatch(
-                    actions.selectVisibleLayers({ layerGroup, layers: [layer] })
-                  )
-                }
-                checked={selectedLayers.includes(layer)}
-                label={t(`settings.mml.vanhatKartat.layer.${layer}`)}
-                disabled={!enabled}
-              />
+              <div key={layer} className="ms-3">
+                <Form.Check
+                  type="radio"
+                  name="MMLVanhatKartatLayer"
+                  id={layer}
+                  aria-describedby={
+                    section === "topografisetKartat"
+                      ? `coverage-${layer}`
+                      : undefined
+                  }
+                  onChange={() =>
+                    dispatch(
+                      actions.selectVisibleLayers({
+                        layerGroup,
+                        layers: [layer]
+                      })
+                    )
+                  }
+                  checked={selectedLayers.includes(layer)}
+                  label={t(`settings.mml.vanhatKartat.layer.${layer}`)}
+                  disabled={!enabled}
+                />
+                {section === "topografisetKartat" && (
+                  <p
+                    id={`coverage-${layer}`}
+                    className="small text-body-secondary ms-4 mb-2"
+                  >
+                    {t(`settings.mml.vanhatKartat.coverage.${layer}`)}
+                  </p>
+                )}
+              </div>
             ))}
           </Form.Group>
         ))}

@@ -19,7 +19,7 @@ import {
   type MuseovirastoDataSource
 } from "./storeTypes"
 
-function layerSettings(state: Settings) {
+export function layerSettings(state: Settings) {
   return {
     [LayerGroup.MMLPohjakartta]: state.maanmittauslaitos.basemap,
     [LayerGroup.MMLVanhatKartat]: state.maanmittauslaitos.vanhatKartat,

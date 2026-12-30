@@ -21,15 +21,7 @@ import { FeatureImageAndLabel } from "./FeatureImageAndLabel"
 import { LayerPanel } from "./LayerPanel"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
-export function LounaistietoMapLayerSelectionPanel() {
-  return (
-    <>
-      <HistoricalAtlasesPanel />
-      <LandscapeHistoryPanel />
-      <SatakuntaHeritagePanel />
-    </>
-  )
-}
+import type { SplitLayerProps } from "../useSplitLayers"
 
 function LounaistietoSource({
   source
@@ -52,7 +44,7 @@ function LounaistietoSource({
   )
 }
 
-function HistoricalAtlasesPanel() {
+export function HistoricalAtlasesPanel() {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
   const { selectedLayer, enabled, opacity } = useAppSelector(
@@ -95,7 +87,7 @@ function HistoricalAtlasesPanel() {
   )
 }
 
-function LandscapeHistoryPanel() {
+export function LandscapeHistoryPanel() {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
   const { selectedLayers, enabled, opacity } = useAppSelector(
@@ -130,7 +122,7 @@ function LandscapeHistoryPanel() {
           </div>
         ))}
       </div>
-      <details className="mb-3">
+      <details open className="mb-3">
         <summary>{t("settings.lounaistieto.heritageLegend")}</summary>
         <LandscapeHistoryLegend />
       </details>
@@ -144,10 +136,15 @@ function LandscapeHistoryPanel() {
   )
 }
 
-function SatakuntaHeritagePanel() {
+export function SatakuntaHeritagePanel({
+  enabled,
+  onChange,
+  selectedLayers,
+  overlays = false
+}: SplitLayerProps<SatakuntaLayer> & { overlays?: boolean }) {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
-  const { selectedLayers, enabled, opacity } = useAppSelector(
+  const { opacity, selectedLayers: allLayers } = useAppSelector(
     (s) => s.satakuntaHeritage
   )
   const layerGroup = LayerGroup.SatakuntaHeritage
@@ -159,14 +156,16 @@ function SatakuntaHeritagePanel() {
         checked={selectedLayers.includes(layer)}
         disabled={!enabled}
         label={t(`settings.lounaistieto.${layer}`)}
-        onChange={() =>
+        onChange={() => {
+          if (selectedLayers.length === 1 && selectedLayers.includes(layer))
+            return onChange(false)
           dispatch(
             actions.selectVisibleLayers({
               layerGroup,
-              layers: toggleSelection(layer, selectedLayers)
+              layers: toggleSelection(layer, allLayers)
             })
           )
-        }
+        }}
       />
     )
   }
@@ -175,31 +174,38 @@ function SatakuntaHeritagePanel() {
     <LayerPanel
       layerGroup={layerGroup}
       enabled={enabled}
-      title={t("settings.lounaistieto.satakuntaTitle")}
+      onChange={onChange}
+      title={
+        overlays
+          ? t("settings.lounaistieto.satakuntaOverlaysTitle")
+          : t("settings.lounaistieto.satakuntaTitle")
+      }
     >
-      <fieldset className="mb-3">
-        <legend className="h6">{t("settings.lounaistieto.heritage")}</legend>
-        {checkbox(satakuntaLayers.Areas)}
-        {checkbox(satakuntaLayers.Settlements)}
-        {checkbox(satakuntaLayers.Sites)}
-        <Form.Text>{t("settings.lounaistieto.heritageScale")}</Form.Text>
-        <details className="mt-2">
-          <summary>{t("settings.lounaistieto.heritageLegend")}</summary>
-          <SatakuntaLegend />
-        </details>
-      </fieldset>
-      <fieldset className="border-top pt-3 mb-3">
-        <legend className="h6">
-          {t("settings.lounaistieto.satakuntaOverlaysTitle")}
-        </legend>
-        {checkbox(satakuntaLayers.Roads)}
-        {checkbox(satakuntaLayers.Shoreline)}
-      </fieldset>
+      {!overlays ? (
+        <fieldset className="mb-3">
+          {checkbox(satakuntaLayers.Areas)}
+          {checkbox(satakuntaLayers.Settlements)}
+          {checkbox(satakuntaLayers.Sites)}
+          <Form.Text>{t("settings.lounaistieto.heritageScale")}</Form.Text>
+          <details open className="mt-2">
+            <summary>{t("settings.lounaistieto.heritageLegend")}</summary>
+            <SatakuntaLegend />
+          </details>
+        </fieldset>
+      ) : (
+        <fieldset className="mb-3">
+          {checkbox(satakuntaLayers.Roads)}
+          {checkbox(satakuntaLayers.Shoreline)}
+        </fieldset>
+      )}
       <LayerTransparencyInput
         layerGroup={layerGroup}
         opacity={opacity}
         disabled={!enabled}
       />
+      <Form.Text className="d-block mb-2">
+        {t("settings.lounaistieto.satakuntaTransparencyInfo")}
+      </Form.Text>
       <LounaistietoSource source="satakuntaSource" />
     </LayerPanel>
   )

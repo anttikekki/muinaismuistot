@@ -1,8 +1,14 @@
-import type { ReactNode } from "react"
-import { Accordion, Form } from "react-bootstrap"
+import { createContext, useContext, type ReactNode } from "react"
+import { Form } from "react-bootstrap"
 import { LayerGroup } from "../../../../common/layers.types"
 import { actions } from "../../../../store/settingsSlice"
 import { useAppDispatch } from "../../../../store/hooks"
+
+export const LayerPanelContext = createContext<{
+  id: string
+  open: boolean
+  toggle: () => void
+} | null>(null)
 
 interface Props {
   layerGroup: LayerGroup
@@ -27,21 +33,48 @@ export function LayerPanel({
     dispatch(actions.enableLayerGroup({ layerGroup, enabled: !enabled }))
   }
 
+  const panel = useContext(LayerPanelContext)
+  if (!panel) throw new Error("Missing layer panel context")
+  const { id, open } = panel
+
   return (
-    <Accordion.Item eventKey={layerGroup}>
-      <Accordion.Header as="div">
+    <section className="layer-panel border rounded" aria-label={title}>
+      <div
+        className={`layer-panel-header d-flex align-items-center ${open ? "rounded-top border-bottom" : "rounded"}`}
+      >
         <Form.Check
           type="switch"
-          id={title}
+          className="ms-3 mb-0"
+          id={`switch-${id}`}
           aria-label={title}
           checked={enabled}
           disabled={disabled}
-          onClick={(event) => event.stopPropagation()}
           onChange={toggle}
         />
-        {title}
-      </Accordion.Header>
-      <Accordion.Body>{children}</Accordion.Body>
-    </Accordion.Item>
+        <button
+          type="button"
+          className="d-flex align-items-center justify-content-between gap-2 flex-grow-1 border-0 bg-transparent text-start fw-semibold"
+          aria-expanded={open}
+          aria-controls={`options-${id}`}
+          onClick={(event) => {
+            const button = event.currentTarget
+            panel.toggle()
+            if (!open)
+              requestAnimationFrame(() =>
+                button.scrollIntoView({ block: "nearest" })
+              )
+          }}
+        >
+          {title}
+          <i
+            className={`bi bi-chevron-${open ? "down" : "right"}`}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+      <div id={`options-${id}`} hidden={!open} className="p-3">
+        {open && children}
+      </div>
+    </section>
   )
 }

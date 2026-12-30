@@ -14,7 +14,7 @@ export const MaisemanMuistiLayerSelectionPanel: React.FC = () => {
 
   const { enabled } = useAppSelector((settings) => settings.maisemanMuisti)
 
-  const title = t(`settings.maisemanMuisti.title`)
+  const title = t(`settings.maisemanMuisti.shortTitle`)
 
   return (
     <LayerPanel

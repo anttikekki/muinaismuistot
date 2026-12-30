@@ -1,3 +1,4 @@
+import type { SplitLayerProps } from "../useSplitLayers"
 import React, { useCallback, useMemo } from "react"
 import { Form } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
@@ -100,18 +101,18 @@ const FeatureLabelsForLayer: React.FC<{
   }
 }
 
-export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
+export function HelsinkiFortificationsPanel({
+  enabled,
+  selectedLayers,
+  onChange
+}: SplitLayerProps<HelsinkiFortificationLayer>) {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
-  const {
-    historicalMap,
-    historicalMapEnabled,
-    selectedLayers,
-    enabled,
-    opacity
-  } = useAppSelector((settings) => settings.helsinki)
+  const opacity = useAppSelector((s) => s.helsinki.opacity)
   const onSelectLayer = useCallback(
     (layer: HelsinkiFortificationLayer) => {
+      if (selectedLayers.length === 1 && selectedLayers.includes(layer))
+        return onChange(false)
       dispatch(
         actions.selectVisibleLayers({
           layerGroup: LayerGroup.Helsinki,
@@ -119,7 +120,7 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
         })
       )
     },
-    [dispatch, selectedLayers]
+    [dispatch, selectedLayers, onChange]
   )
   const checkboxes = useMemo(
     () =>
@@ -145,54 +146,60 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
     [selectedLayers, onSelectLayer, enabled, t]
   )
 
-  const title = t(`settings.helsinki.title`)
-
   return (
     <LayerPanel
       layerGroup={LayerGroup.Helsinki}
-      title={title}
+      title={t("settings.helsinki.fortifications")}
       enabled={enabled}
+      onChange={onChange}
     >
       <Form>
         <h6>
-          <Form.Check
-            id="helsinkiFortificationsEnabled"
-            disabled={!enabled}
-            checked={selectedLayers.length > 0}
-            onChange={(event) =>
-              dispatch(
-                actions.selectVisibleLayers({
-                  layerGroup: LayerGroup.Helsinki,
-                  layers: event.target.checked
-                    ? Object.values(HelsinkiFortificationLayer)
-                    : []
-                })
-              )
-            }
-            label={
-              <Trans
-                i18nKey="data.register.nameWithLink.maalinnoitus"
-                components={{ a: <a /> }}
-              />
-            }
+          <Trans
+            i18nKey="data.register.nameWithLink.maalinnoitus"
+            components={{ a: <a /> }}
           />
         </h6>
         <Form.Group className="mb-3">{checkboxes}</Form.Group>
+        <LayerTransparencyInput
+          opacity={opacity}
+          layerGroup={LayerGroup.Helsinki}
+          disabled={!enabled}
+        />
 
+        <Form.Text className="d-block mb-2">
+          {t("settings.helsinki.transparencyInfo")}
+        </Form.Text>
+        <Form.Text>
+          <Trans
+            i18nKey="settings.helsinki.licence"
+            components={{ a: <a /> }}
+          />
+        </Form.Text>
+      </Form>
+    </LayerPanel>
+  )
+}
+
+export function HelsinkiMapLayerSelectionPanel({
+  enabled,
+  onChange
+}: {
+  enabled: boolean
+  onChange: (enabled: boolean) => void
+}) {
+  const { t } = useTranslation()
+  const dispatch = useAppDispatch()
+  const { historicalMap, opacity } = useAppSelector((s) => s.helsinki)
+  return (
+    <LayerPanel
+      layerGroup={LayerGroup.Helsinki}
+      title={t("settings.helsinki.title")}
+      enabled={enabled}
+      onChange={onChange}
+    >
+      <Form>
         <fieldset className="mb-3" disabled={!enabled}>
-          <legend className="h6">
-            <Form.Check
-              id="helsinkiHistoricalMapEnabled"
-              label={t("settings.helsinki.historicalMap")}
-              checked={historicalMapEnabled}
-              disabled={!enabled}
-              onChange={(event) =>
-                dispatch(
-                  actions.enableHelsinkiHistoricalMap(event.target.checked)
-                )
-              }
-            />
-          </legend>
           {Object.entries(mapGroups).map(([group, maps]) => {
             const yearsOnly = group === "guides" || group === "photos"
             return (
@@ -208,7 +215,7 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
                         name="helsinkiHistoricalMap"
                         id={`helsinkiHistoricalMap-${map}`}
                         checked={historicalMap === map}
-                        disabled={!enabled || !historicalMapEnabled}
+                        disabled={!enabled}
                         onChange={() =>
                           dispatch(actions.selectHelsinkiHistoricalMap(map))
                         }
@@ -235,6 +242,9 @@ export const HelsinkiMapLayerSelectionPanel: React.FC = () => {
           disabled={!enabled}
         />
 
+        <Form.Text className="d-block mb-2">
+          {t("settings.helsinki.transparencyInfo")}
+        </Form.Text>
         <Form.Text>
           <Trans
             i18nKey="settings.helsinki.licence"

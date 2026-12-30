@@ -1,15 +1,22 @@
 import React, { useState } from "react"
 import type { AccordionEventKey } from "react-bootstrap/AccordionContext"
-import { Accordion } from "react-bootstrap"
+import { Accordion, Badge } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { PageId } from "../../../store/storeTypes"
 import { Page } from "../Page"
 import { AhvenanmaaLayerSelectionPanel } from "./component/AhvenanmaaLayerSelectionPanel"
 import { GTKMapLayerSelectionPanel } from "./component/GTKMapLayerSelectionPanel"
-import { InventoryPanels } from "./component/InventoryPanels"
+import { InventorySelection } from "./component/InventoryPanels"
 import { UusimaaPanel } from "./component/UusimaaPanel"
-import { LounaistietoMapLayerSelectionPanel } from "./component/LounaistietoMapLayerSelectionPanel"
-import { HelsinkiMapLayerSelectionPanel } from "./component/HelsinkiMapLayerSelectionPanel"
+import {
+  HistoricalAtlasesPanel,
+  LandscapeHistoryPanel,
+  SatakuntaHeritagePanel
+} from "./component/LounaistietoMapLayerSelectionPanel"
+import {
+  HelsinkiMapLayerSelectionPanel,
+  HelsinkiFortificationsPanel
+} from "./component/HelsinkiMapLayerSelectionPanel"
 import { MaannousuInfoLayerSettingsPanel } from "./component/MaannousuInfoLayerSettingsPanel"
 import { MaisemanMuistiLayerSelectionPanel } from "./component/MaisemanMuistiLayerSelectionPanel"
 import {
@@ -23,32 +30,147 @@ import { VantaaMapLayerSelectionPanel } from "./component/VantaaMapLayerSelectio
 import { TurkuMapLayerSelectionPanel } from "./component/TurkuMapLayerSelectionPanel"
 import { ViabundusMapLayerSelectionPanel } from "./component/ViabundusMapLayerSelectionPanel"
 
+import { shallowEqual } from "react-redux"
+import { LayerGroup } from "../../../common/layers.types"
+import { useAppSelector } from "../../../store/hooks"
+import { layerSettings } from "../../../store/settingsSlice"
+import { LayerPanelContext } from "./component/LayerPanel"
+import { useSplitLayers } from "./useSplitLayers"
+
 export const SettingsPage: React.FC = () => {
   const { t } = useTranslation()
   const [openSections, setOpenSections] = useState<AccordionEventKey>([])
+  const [expanded, setExpanded] = useState<Record<string, string | undefined>>(
+    {}
+  )
+  const layers = useAppSelector(layerSettings, shallowEqual)
+  const { maps, fortifications, heritage, overlays } = useSplitLayers()
+  function row(id: LayerGroup, panel: React.ReactNode) {
+    return { id, panel, enabled: layers[id].enabled }
+  }
+  const sections = [
+    {
+      key: "base",
+      rows: [row(LayerGroup.MMLPohjakartta, <MMLMapLayerSelectionPanel />)]
+    },
+    {
+      key: "culture",
+      rows: [
+        row(LayerGroup.Museovirasto, <MuseovirastoLayerSelectionPanel />),
+        row(LayerGroup.Ahvenanmaa, <AhvenanmaaLayerSelectionPanel />),
+        row(LayerGroup.MaisemanMuisti, <MaisemanMuistiLayerSelectionPanel />),
+        row(LayerGroup.Models, <ModelsLayerSelectionPanel />),
+        {
+          id: "fortifications",
+          enabled: fortifications.enabled,
+          panel: <HelsinkiFortificationsPanel {...fortifications} />
+        }
+      ]
+    },
+    {
+      key: "buildings",
+      rows: [
+        row(LayerGroup.Mip, <InventorySelection group={LayerGroup.Mip} />),
+        {
+          id: "heritage",
+          enabled: heritage.enabled,
+          panel: <SatakuntaHeritagePanel {...heritage} />
+        },
+        row(
+          LayerGroup.Kioski,
+          <InventorySelection group={LayerGroup.Kioski} />
+        ),
+        row(LayerGroup.Esku, <InventorySelection group={LayerGroup.Esku} />)
+      ]
+    },
+    {
+      key: "maps",
+      rows: [
+        row(
+          LayerGroup.MMLVanhatKartat,
+          <MMLHistoricalMapLayerSelectionPanel />
+        ),
+        row(LayerGroup.HistoricalAtlases, <HistoricalAtlasesPanel />),
+        {
+          id: "helsinkiMaps",
+          enabled: maps.enabled,
+          panel: <HelsinkiMapLayerSelectionPanel {...maps} />
+        },
+        row(LayerGroup.Espoo, <EspooMapLayerSelectionPanel />),
+        row(LayerGroup.Vantaa, <VantaaMapLayerSelectionPanel />),
+        row(LayerGroup.Turku, <TurkuMapLayerSelectionPanel />)
+      ]
+    },
+    {
+      key: "land",
+      rows: [
+        row(LayerGroup.Viabundus, <ViabundusMapLayerSelectionPanel />),
+        row(LayerGroup.Uusimaa, <UusimaaPanel />),
+        row(LayerGroup.LandscapeHistory, <LandscapeHistoryPanel />),
+        {
+          id: "overlays",
+          enabled: overlays.enabled,
+          panel: <SatakuntaHeritagePanel {...overlays} overlays />
+        }
+      ]
+    },
+    {
+      key: "soil",
+      rows: [
+        row(LayerGroup.GTK, <GTKMapLayerSelectionPanel />),
+        row(LayerGroup.MaannousuInfo, <MaannousuInfoLayerSettingsPanel />)
+      ]
+    }
+  ] as const
+  const topics = sections.map(({ key, rows }) => {
+    const active = rows.filter((row) => row.enabled)
+    return (
+      <Accordion.Item key={key} eventKey={key}>
+        <Accordion.Header>
+          <span className="flex-grow-1">{t(`settings.topics.${key}`)}</span>
+          <Badge
+            pill
+            bg={active.length ? "primary" : "secondary"}
+            className="mx-2"
+          >
+            {active.length}
+            <span className="visually-hidden">
+              {" "}
+              {t("settings.topics.active")}
+            </span>
+          </Badge>
+        </Accordion.Header>
+        <Accordion.Collapse eventKey={key} mountOnEnter>
+          <div className="accordion-body d-grid gap-2 p-2 p-sm-3">
+            {rows.map(({ id, panel }) => (
+              <LayerPanelContext.Provider
+                key={id}
+                value={{
+                  id,
+                  open: expanded[key] === id,
+                  toggle: () =>
+                    setExpanded((prev) => ({
+                      ...prev,
+                      [key]: prev[key] === id ? undefined : id
+                    }))
+                }}
+              >
+                {panel}
+              </LayerPanelContext.Provider>
+            ))}
+          </div>
+        </Accordion.Collapse>
+      </Accordion.Item>
+    )
+  })
   return (
     <Page
-      title={t(`settings.title`)}
+      title={t("settings.title")}
       pageId={PageId.Settings}
       rememberScrollPosition
     >
       <Accordion alwaysOpen activeKey={openSections} onSelect={setOpenSections}>
-        <MMLMapLayerSelectionPanel />
-        <MMLHistoricalMapLayerSelectionPanel />
-        <GTKMapLayerSelectionPanel />
-        <MaannousuInfoLayerSettingsPanel />
-        <MuseovirastoLayerSelectionPanel />
-        <AhvenanmaaLayerSelectionPanel />
-        <LounaistietoMapLayerSelectionPanel />
-        <InventoryPanels />
-        <UusimaaPanel />
-        <HelsinkiMapLayerSelectionPanel />
-        <EspooMapLayerSelectionPanel />
-        <VantaaMapLayerSelectionPanel />
-        <TurkuMapLayerSelectionPanel />
-        <ViabundusMapLayerSelectionPanel />
-        <ModelsLayerSelectionPanel />
-        <MaisemanMuistiLayerSelectionPanel />
+        {topics}
       </Accordion>
     </Page>
   )

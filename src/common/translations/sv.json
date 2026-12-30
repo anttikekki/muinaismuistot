@@ -66,8 +66,8 @@
       "gtk": "© Geologiska forskningscentralen",
       "helsinki": "© Helsingfors stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "mip": "<a href='https://mip.turku.fi/geoserverapi' target='_blank' rel='noreferrer'>Åbo stad / Egentliga Finlands regionala ansvarsmuseum</a> · <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>",
-      "kioski": "Mellersta Finlands museum · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museiverket</a>",
-      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>Södra Savolax kulturarvsdatabas</a> · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museiverket</a>",
+      "kioski": "Mellersta Finlands museum (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museiverkets gränssnitt</a>)",
+      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>Södra Savolax kulturarvsdatabas</a> (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museiverkets gränssnitt</a>)",
       "uusimaa": "© Nylands förbund · <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>$t(settings.uusimaa.usage)</a>",
       "lounaistieto": "Lounaistieto · © Turun yliopisto, Satakuntaliitto, Varsinais-Suomen ELY-keskus, Varsinais-Suomen alueellinen vastuumuseo (Varsinais-Suomen liitto) (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>CC BY 4.0</a>)",
       "espoo": "© Esbo stad · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
@@ -127,8 +127,8 @@
       "gtk": "Materialet över fornstränder och jordarter hämtas från Geologiska forskningscentralens <a href='https://www.gtk.fi/palvelut/aineistot-ja-verkkopalvelut/rajapintapalvelut/maapera-karttatasot-wms-rajapinnassa/' target='_blank'>öppet WMS-gränssnitt</a>. Platsdata över fornstränder har publicerats med <a href='https://www.gtk.fi/sv/grundlicens/' target='_blank'>grundlicens</a> (tillstånd för användning av materialet beviljades 15.1.2021). Jordartsdata har publicerats med <a href='https://www.gtk.fi/sv/oppen-licens/' target='_blank'>öppen licens</a> (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>Creative Commons CC BY 4.0</a>).",
       "helsinki": "Helsingfors stad erbjuder <a href='https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset' target='_blank'>landbefästningar från första världskriget</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-kartat' target='_blank'>historiska kartor</a>, <a href='https://hri.fi/data/fi/dataset/helsingin-historialliset-opaskartat' target='_blank'>guidekartor</a> och <a href='https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat' target='_blank'>ortofoton</a> via sin öppna WMS-tjänst. Materialet har publicerats under <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>licensen CC BY 4.0</a>.",
       "mip": "<a href='https://mip.turku.fi/geoserverapi' target='_blank' rel='noreferrer'>Åbo stad / Egentliga Finlands regionala ansvarsmuseum</a> · <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a> · <a href='https://avoindata.suomi.fi/data/fi/dataset/varsinais-suomen-rakennusinventointi' target='_blank' rel='noreferrer'>Suomi.fi</a>",
-      "kioski": "Mellersta Finlands museum · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museiverket</a>. Museiverkets allmänna licens för geodata är CC BY 4.0. Ingen separat licens anges för den regionala inventeringen.",
-      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>Södra Savolax kulturarvsdatabas</a> · <a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museiverket</a>. Museiverkets allmänna licens för geodata är CC BY 4.0. Ingen separat licens anges för den regionala inventeringen.",
+      "kioski": "Mellersta Finlands museum (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museiverkets gränssnitt</a>). Museiverkets allmänna licens för geodata är CC BY 4.0. Ingen separat licens anges för den regionala inventeringen.",
+      "esku": "<a href='https://www.esku.fi/' target='_blank' rel='noreferrer'>Södra Savolax kulturarvsdatabas</a> (<a href='https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot' target='_blank' rel='noreferrer'>Museiverkets gränssnitt</a>). Museiverkets allmänna licens för geodata är CC BY 4.0. Ingen separat licens anges för den regionala inventeringen.",
       "uusimaa": "Objekt, vägar och områden som digitaliserats från Kungens kartverk (1776–1805) och det kungliga sjökortet (1791–1796) hämtas via <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Nylands förbunds</a> gränssnitt. Lägena är ungefärliga. $t(settings.uusimaa.usage). Utgivaren anger ingen särskild licens för kartverket.",
       "lounaistieto": "Lounaistietos WMS-tjänster tillhandahåller <a href='https://avoindata.suomi.fi/data/fi/dataset/kalmbergin-kartat-v-1856' target='_blank'>Kalmbergs kartverk</a> (Åbo universitet), <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-senaatin-kartasto' target='_blank'>senatskartor över Satakunta</a>, <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-maantiet-1900-luvun-alun-senaatinkartassa' target='_blank'>landsvägar</a> och <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rantaviiva-1900-luvun-alun-senaatinkartassa' target='_blank'>strandlinjen</a> (Satakuntaliitto) samt <a href='https://avoindata.suomi.fi/data/fi/dataset/varsinais-suomen-senaatin-kartat' target='_blank'>senatskartor över Egentliga Finland</a> (NTM-centralen i Egentliga Finland). Det regionala ansvarsmuseet i Egentliga Finland har digitaliserat de <a href='https://avoindata.suomi.fi/data/fi/dataset/maisemahistoria' target='_blank'>landskapshistoriska kartorna</a> främst utifrån storskifteskartor från omkring år 1800. Satakuntaliitto har digitaliserat områden, tätorter och objekt från inventeringen <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rakennusperinto-2005' target='_blank'>Satakunnan rakennusperintö 2005</a>. <a href='https://creativecommons.org/licenses/by/4.0/deed.sv' target='_blank'>CC BY 4.0</a>",
       "espoo": "Från Esbo stads WMS-tjänst hämtas <a href='https://hri.fi/data/fi/dataset/espoon-kartta-vuodelta-1958' target='_blank'>kartan från 1958</a>, guidekartorna från <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1973' target='_blank'>1973</a> och <a href='https://hri.fi/data/fi/dataset/espoon-opaskartta-vuodelta-1976' target='_blank'>1976</a> samt <a href='https://hri.fi/data/fi/dataset/espoon-ja-kauniaisten-ortoilmakuvat' target='_blank'>ortofoton</a>. © Esbo stad · 1950 © Puolustusvoimien Tiedustelukeskus · 1969 © BLOM (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
@@ -165,6 +165,15 @@
     }
   },
   "settings": {
+    "topics": {
+      "base": "Bakgrundskartor",
+      "culture": "Fornlämningar och kulturarv",
+      "buildings": "Byggnadsarv",
+      "maps": "Historiska kartor och flygbilder",
+      "land": "Historisk bebyggelse och markanvändning",
+      "soil": "Jordarter och forntida stränder",
+      "active": "aktiva"
+    },
     "title": "Inställningar",
     "common": {
       "transparency": "Transparens ({{transparency}} %)"
@@ -181,7 +190,18 @@
         }
       },
       "vanhatKartat": {
-        "title": "Gamla kartor över Finland",
+        "title": "Historiska kartserier 1863–2020",
+        "coverage": {
+          "intro": "Här finns översiktskartor, sockenkartor, ekonomiska och topografiska kartor samt terräng- och grundkartor. Täckningen varierar mellan områden och år.",
+          "mml_ven_topo_42k_1870_1944": "Delar av södra och sydvästra Finland, även kring Björneborg, Tammerfors och Villmanstrand.",
+          "mml_ven_topo_21k_1871_1919": "Främst Nyland, bland annat kring Helsingfors och Borgå. Enstaka kartblad även från Satakunta och trakten kring Villmanstrand.",
+          "mml_ven_topo_84k_1916-1917": "Delar av Savolax och Norra Karelen, bland annat kring Nyslott, Kides och Joensuu.",
+          "mml_ven_topo_42k_192x": "Delar av södra och sydvästra Finland, bland annat kring Åbo, Tavastehus och Kotka. Vissa kartblad saknas.",
+          "yleiskartta": "Översiktskartan över hela landet blev klar 1873.",
+          "pitäjänkartasto": "Södra Finland, Åland, delar av kusten och stora delar av Karelen. Kartblad finns också från Österbotten och Norra Savolax.",
+          "taloudellinenKartta": "Serien täcker delar av norra Finland, gamla Salla och Karelen.",
+          "maastokartat": "Grundkartan täckte östra och norra Finland i slutet av 1970-talet. Serien 1924–1948 innehåller även kartor över Petsamo och Karelen."
+        },
         "source": "Kartsamlingen har publicerats av Lantmäteriverket och finns i CSC:s <a href=\"https://paituli.csc.fi/\">Paituli-tjänst</a>. Källorna för de enskilda kartorna anges i <a href=\"https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf\">beskrivningen av samlingen</a>.",
         "section": {
           "topografisetKartat": "Topografiska kartor (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>information</a>)",
@@ -191,10 +211,10 @@
           "maastokartat": "Grundkartan 1:20 000/1:25 000 och Topografisk karta 1:50 000 (<a href='https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2024/04/Vanhatkartat2024_verkkoon.pdf' target='_blank'>information</a>)"
         },
         "layer": {
-          "mml_ven_topo_21k_1871_1919": "Ryska topografiska kartor, 1:21 000, 1871-1919",
-          "mml_ven_topo_42k_1870_1944": "Ryska topografiska kartor, 1:42 000, 1870-1944",
-          "mml_ven_topo_42k_192x": "Ryska topografiska kartor, 1:42 000, 192x",
-          "mml_ven_topo_84k_1916-1917": "Ryska topografiska kartor, 1:84 000, 1916-1917",
+          "mml_ven_topo_21k_1871_1919": "Ryska topografiska kartor, 1:21 000, 1871–1919",
+          "mml_ven_topo_42k_1870_1944": "Ryska topografiska kartor, 1:42 000, 1870–1944",
+          "mml_ven_topo_42k_192x": "Ryska topografiska kartor, 1:42 000, 1920-talet",
+          "mml_ven_topo_84k_1916-1917": "Ryska topografiska kartor, 1:84 000, 1916–1917",
           "mml_yleiskartta_400k_1863-1879": "Generalkartan (rutnät), 1:400 000, 1863-1879",
           "mml_yleiskartta_400k_1880-1899": "Generalkartan (rutnät), 1:400 000, 1880-1899",
           "mml_yleiskartta_400k_1900-1919": "Generalkartan (rutnät), 1:400 000, 1900-1919",
@@ -225,7 +245,7 @@
       "licence": "© Geologiska forskningscentralen"
     },
     "maannousuInfo": {
-      "title": "Landhöjning och forntida strandlinjer",
+      "title": "Landhöjning och forntida strandlinjer (Maannousu.info)",
       "info": "Landhöjningen beräknas med modellen <a href='https://maannousu.info/#:~:text=Maannousun%20laskentamalli'>Glacial Land Adjustment Regenerator (Glare)</a>.",
       "source": "Materialet finns på <a href='https://maannousu.info/'>Maannousu.info</a>.",
       "info2": "Landhöjningen kan följas under tidsperioden 10 000 f.v.t - 1900 e.v.t Året väljs längst ned på kartan. För åren 10 000 f.v.t - 8500 e.v.t visas även inlandsisen från istiden i Norden.",
@@ -234,7 +254,7 @@
       "placementSwitch": "Dölj objekt som hamnar under havsytan"
     },
     "museovirasto": {
-      "title": "Fornlämningar och skyddat kulturarv (Museiverket)",
+      "title": "Museiverkets register",
       "licence": "© Museiverket (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "filters": {
         "title": "Objekt från Fornlämningsregistret som visas på kartan",
@@ -245,11 +265,11 @@
       }
     },
     "ahvenanmaa": {
-      "title": "Ålands fornlämningar och maritima kulturarv",
+      "title": "Ålands kulturarv",
       "licence": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)"
     },
     "turku": {
-      "title": "Åbos historiska kartor och flygbilder",
+      "title": "Åbos historiska kartor och flygbilder 1939–1998",
       "address": "Adresskartor",
       "office": "Ämbetskartor",
       "master": "Generalplaner",
@@ -291,11 +311,12 @@
       "digitization": "Digitalisering"
     },
     "lounaistieto": {
-      "historicalMapsTitle": "Historiska kartverk över Sydvästra Finland",
+      "historicalMapsTitle": "Historiska kartverk över Sydvästra Finland 1856–1914",
       "chooseHistoricalMap": "Välj ett kartverk.",
-      "landscapeTitle": "Landskapshistoriska kartor över Egentliga Finland",
-      "satakuntaTitle": "Satakuntas byggnadsarv och historiska kartlager",
-      "satakuntaOverlaysTitle": "Historiska vägar och strandlinje",
+      "landscapeTitle": "Landskapshistoriska kartor över Egentliga Finland (ca 1800)",
+      "satakuntaTransparencyInfo": "Samma genomskinlighet gäller för Satakuntas byggnadsarv, vägar och strandlinje.",
+      "satakuntaTitle": "Satakuntas byggnadsarv",
+      "satakuntaOverlaysTitle": "Vägar och strandlinje i Satakunta i början av 1900-talet",
       "atlasSource": "Åbo universitet (Kalmbergs kartverk), Satakuntaliitto (senatskartorna över Satakunta) och NTM-centralen i Egentliga Finland (senatskartorna över Egentliga Finland)",
       "landscapeSource": "Material från det regionala ansvarsmuseet i Egentliga Finland och Egentliga Finlands förbund",
       "satakuntaSource": "Material från Satakuntaliitto",
@@ -456,7 +477,7 @@
       "satakunta_rantaviiva_1900": "Strandlinjen i Satakunta i början av 1900-talet"
     },
     "espoo": {
-      "title": "Esbos historiska kartor och flygbilder",
+      "title": "Esbos historiska kartor och flygbilder 1950–1996",
       "historicalMap": "Historiska kartor och flygbilder",
       "layer": {
         "Kartta_1958": "Karta över Esbo 1958",
@@ -469,7 +490,7 @@
       }
     },
     "vantaa": {
-      "title": "Vandas historiska kartor och flygbilder",
+      "title": "Vandas historiska kartor och flygbilder 1749–1980-talet",
       "historicalMap": "Historiska kartor",
       "layer": {
         "pitajankartta_1749": "Sockenkarta 1749",
@@ -487,7 +508,9 @@
     },
     "helsinki": {
       "historicalMap": "Historiska kartor och flygbilder",
-      "title": "Helsingfors historiska kartor, flygbilder och landbefästningar",
+      "transparencyInfo": "Samma genomskinlighet gäller för Helsingfors landbefästningar, kartor och flygbilder.",
+      "fortifications": "Helsingfors landbefästningar",
+      "title": "Gamla kartor och flygbilder över Helsingfors 1749–1999",
       "licence": "© Helsingfors stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "maps": "Historiska kartor",
       "plans": "Generalplaner och förslag",
@@ -499,10 +522,11 @@
       "title": "3D-modeller"
     },
     "maisemanMuisti": {
+      "shortTitle": "Maiseman muisti",
       "title": "Boken Maiseman muisti - Valtakunnallisesti merkittävät muinaisjäännökset"
     },
     "viabundus": {
-      "title": "Historiska vägar och bosättningar (Viabundus)",
+      "title": "Historiska vägar och bosättningar 1350–1650 (Viabundus)",
       "year": "År ({{selectedYear}})",
       "licence": "© Viabundus-projektet (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.sv'>CC BY-SA 4.0</a>)"
     }

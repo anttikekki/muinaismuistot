@@ -1,7 +1,6 @@
 import { Form } from "react-bootstrap"
 import { useTranslation, Trans } from "react-i18next"
 import {
-  inventoryGroups,
   inventoryLayers,
   LayerGroup,
   type InventoryGroup,
@@ -14,13 +13,7 @@ import { toggleSelection } from "../../../util"
 import { LayerPanel } from "./LayerPanel"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
-export function InventoryPanels() {
-  return inventoryGroups.map((group) => (
-    <InventorySelection key={group} group={group} />
-  ))
-}
-
-function InventorySelection({ group }: { group: InventoryGroup }) {
+export function InventorySelection({ group }: { group: InventoryGroup }) {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
   const { enabled, opacity, selectedLayers } = useAppSelector((s) => s[group])

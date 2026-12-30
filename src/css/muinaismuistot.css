@@ -193,3 +193,27 @@ body,
   top: initial;
   bottom: 0.5em;
 }
+
+.layer-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.layer-panel-header {
+  background: var(--bs-tertiary-bg);
+}
+
+.layer-panel-header:has(input:checked) {
+  background: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+}
+
+.layer-panel-header button {
+  color: inherit;
+  padding: 0.75rem 1rem 0.75rem 0.5rem;
+}
+
+.layer-panel-header input:enabled {
+  cursor: pointer;
+}
