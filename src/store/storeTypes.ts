@@ -2,6 +2,7 @@ import { ModelFeature } from "../common/3dModels.types"
 import {
   AhvenanmaaLayer,
   FeatureLayer,
+  inventoryLayers,
   UusimaaLayer,
   GtkLayer,
   HistoricalAtlasMap,
@@ -24,6 +25,12 @@ import {
   MuinaisjaannosAjoitus,
   MuinaisjaannosTyyppi
 } from "../common/museovirasto.types"
+
+interface InventorySettings<T extends Record<string,string>> {
+  selectedLayers: T[keyof T][]
+  opacity: number
+  enabled: boolean
+}
 
 export enum PageId {
   Search = "searchPage",
@@ -159,6 +166,9 @@ export interface Settings {
     opacity: number
     enabled: boolean
   }
+  mip: InventorySettings<typeof inventoryLayers.mip>
+  kioski: InventorySettings<typeof inventoryLayers.kioski>
+  esku: InventorySettings<typeof inventoryLayers.esku>
   uusimaa: {
     selectedLayers: UusimaaLayer[]
     opacity: number

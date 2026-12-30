@@ -1,5 +1,6 @@
 import {
   AhvenanmaaLayer,
+  inventoryLayers,
   UusimaaLayer,
   GtkLayer,
   historicalAtlasMaps,
@@ -167,6 +168,21 @@ export const initialSettings: Settings = {
       coverage: "https://geoserver.lounaistieto.fi/geoserver/maisema/ows"
     },
     selectedLayers: [landscapeHistoryLayers.Map],
+    opacity: 1,
+    enabled: false
+  },
+  mip: {
+    selectedLayers: [inventoryLayers.mip.sites],
+    opacity: 1,
+    enabled: false
+  },
+  kioski: {
+    selectedLayers: [inventoryLayers.kioski.sites],
+    opacity: 1,
+    enabled: false
+  },
+  esku: {
+    selectedLayers: [inventoryLayers.esku.sites],
     opacity: 1,
     enabled: false
   },

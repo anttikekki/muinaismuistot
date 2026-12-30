@@ -13,6 +13,9 @@ export enum LayerGroup {
   Ahvenanmaa = "Ahvenanmaa",
   HistoricalAtlases = "HistoricalAtlases",
   LandscapeHistory = "LandscapeHistory",
+  Mip = "mip",
+  Kioski = "kioski",
+  Esku = "esku",
   Uusimaa = "Uusimaa",
   SatakuntaHeritage = "SatakuntaHeritage",
   Helsinki = "Helsinki",
@@ -232,6 +235,29 @@ export enum LounaistietoHistoricalMap {
   VarsinaisSuomi = "varsinais-suomi_senaatinkartat"
 }
 
+export enum InventoryLayer {
+  MipSites = "mipSites",
+  MipAreas = "mipAreas",
+  MipValueAreas = "mipValueAreas",
+  KioskiSites = "kioskiSites",
+  KioskiAreas = "kioskiAreas",
+  EskuSites = "eskuSites",
+  EskuAreas = "eskuAreas"
+}
+
+export const inventoryLayers = {
+  mip: {
+    sites: InventoryLayer.MipSites,
+    areas: InventoryLayer.MipAreas,
+    valueAreas: InventoryLayer.MipValueAreas
+  },
+  kioski: { sites: InventoryLayer.KioskiSites, areas: InventoryLayer.KioskiAreas },
+  esku: { sites: InventoryLayer.EskuSites, areas: InventoryLayer.EskuAreas }
+} as const
+
+export const inventoryGroups = [LayerGroup.Mip, LayerGroup.Kioski, LayerGroup.Esku] as const
+export type InventoryGroup = (typeof inventoryGroups)[number]
+
 export enum UusimaaLayer {
   Places = "places",
   Roads = "roads",
@@ -373,6 +399,7 @@ export type FeatureLayer =
   | MaisemanMuistiLayer
   | HelsinkiFortificationLayer
   | ViabundusLayer
+  | InventoryLayer
   | UusimaaLayer
   | LounaistietoQueryLayer
 
@@ -382,6 +409,7 @@ const allFeatureLayers = [
   Object.values(ModelLayer),
   Object.values(MaisemanMuistiLayer),
   Object.values(HelsinkiFortificationLayer),
+  Object.values(InventoryLayer),
   Object.values(UusimaaLayer),
   ...queryableLounaistietoLayers,
   Object.values(ViabundusLayer)

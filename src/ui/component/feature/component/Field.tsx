@@ -26,6 +26,7 @@ export const Field: React.FC<Props> = ({
         xs={{ span: suffixColum ? 11 : 12, order: 1 }}
         sm={{ span: 3, order: 1 }}
         className="fw-bold"
+        style={{ hyphens: "auto", overflowWrap: "anywhere" }}
       >
         {label}
       </Form.Label>

@@ -211,6 +211,63 @@ export const fields = [
     opacity(LayerGroup.SatakuntaHeritage)
   ),
   field(
+    "mipLayer",
+    (s) => s.mip.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Mip,
+        layers
+      })
+  ),
+  field(
+    "mipEnabled",
+    (s) => s.mip.enabled,
+    enable(LayerGroup.Mip)
+  ),
+  field(
+    "mipOpacity",
+    (s) => s.mip.opacity,
+    opacity(LayerGroup.Mip)
+  ),
+  field(
+    "kioskiLayer",
+    (s) => s.kioski.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Kioski,
+        layers
+      })
+  ),
+  field(
+    "kioskiEnabled",
+    (s) => s.kioski.enabled,
+    enable(LayerGroup.Kioski)
+  ),
+  field(
+    "kioskiOpacity",
+    (s) => s.kioski.opacity,
+    opacity(LayerGroup.Kioski)
+  ),
+  field(
+    "eskuLayer",
+    (s) => s.esku.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Esku,
+        layers
+      })
+  ),
+  field(
+    "eskuEnabled",
+    (s) => s.esku.enabled,
+    enable(LayerGroup.Esku)
+  ),
+  field(
+    "eskuOpacity",
+    (s) => s.esku.opacity,
+    opacity(LayerGroup.Esku)
+  ),
+  field(
     "uusimaaLayer",
     (s) => s.uusimaa.selectedLayers,
     (layers) =>

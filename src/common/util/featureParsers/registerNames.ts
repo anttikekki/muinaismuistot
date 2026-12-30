@@ -4,6 +4,7 @@ import {
   type FeatureLayer,
   HelsinkiFortificationLayer,
   MaisemanMuistiLayer,
+  InventoryLayer,
   UusimaaLayer,
   LounaistietoLayer,
   LounaistietoHistoricalMap,
@@ -66,6 +67,16 @@ export const getLayerRegisterName = (
       return t(`data.register.name.maalinnoitus`)
     case LounaistietoHistoricalMap.LandscapeHistory:
       return t("settings.lounaistieto.maisemahistoria")
+    case InventoryLayer.MipSites:
+    case InventoryLayer.MipAreas:
+    case InventoryLayer.MipValueAreas:
+      return t("settings.inventory.mip")
+    case InventoryLayer.KioskiSites:
+    case InventoryLayer.KioskiAreas:
+      return t("settings.inventory.kioski")
+    case InventoryLayer.EskuSites:
+    case InventoryLayer.EskuAreas:
+      return t("settings.inventory.esku")
     case UusimaaLayer.Places:
     case UusimaaLayer.Roads:
     case UusimaaLayer.Areas:

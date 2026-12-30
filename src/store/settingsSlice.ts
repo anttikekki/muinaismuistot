@@ -29,6 +29,9 @@ function layerSettings(state: Settings) {
     [LayerGroup.Ahvenanmaa]: state.ahvenanmaa,
     [LayerGroup.HistoricalAtlases]: state.historicalAtlases,
     [LayerGroup.LandscapeHistory]: state.landscapeHistory,
+    [LayerGroup.Mip]: state.mip,
+    [LayerGroup.Kioski]: state.kioski,
+    [LayerGroup.Esku]: state.esku,
     [LayerGroup.Uusimaa]: state.uusimaa,
     [LayerGroup.SatakuntaHeritage]: state.satakuntaHeritage,
     [LayerGroup.Espoo]: state.espoo,
@@ -90,6 +93,15 @@ const settingsSlice = createSlice({
           break
         case LayerGroup.LandscapeHistory:
           state.landscapeHistory.selectedLayers = payload.layers
+          break
+        case LayerGroup.Mip:
+          state.mip.selectedLayers = payload.layers
+          break
+        case LayerGroup.Kioski:
+          state.kioski.selectedLayers = payload.layers
+          break
+        case LayerGroup.Esku:
+          state.esku.selectedLayers = payload.layers
           break
         case LayerGroup.Uusimaa:
           state.uusimaa.selectedLayers = payload.layers

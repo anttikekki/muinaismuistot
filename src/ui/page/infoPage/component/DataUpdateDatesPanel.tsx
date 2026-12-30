@@ -1,3 +1,4 @@
+import { inventoryGroups } from "../../../../common/layers.types"
 import React, { useEffect, useState } from "react"
 import { Accordion } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
@@ -94,6 +95,12 @@ export const DataUpdateDatesPanel: React.FC = () => {
             <b>{t(`common.organization.Helsingin kaupunki`)}:</b>{" "}
             {t(`info.dataUpdates.helsinki`)}
           </li>
+          {inventoryGroups.map((group) => (
+            <li key={group}>
+              <b>{t(`settings.inventory.${group}`)}:</b>{" "}
+              {t("settings.inventory.live")}
+            </li>
+          ))}
           <li>
             <b>{t("settings.uusimaa.source")}:</b>{" "}
             {t("info.dataUpdates.uusimaa")}

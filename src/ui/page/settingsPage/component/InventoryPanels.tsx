@@ -1,0 +1,90 @@
+import { Form } from "react-bootstrap"
+import { useTranslation, Trans } from "react-i18next"
+import {
+  inventoryGroups,
+  inventoryLayers,
+  LayerGroup,
+  type InventoryGroup,
+  type InventoryLayer
+} from "../../../../common/layers.types"
+import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
+import { actions } from "../../../../store/settingsSlice"
+import { LayerCheckbox } from "./LayerCheckbox"
+import { toggleSelection } from "../../../util"
+import { LayerPanel } from "./LayerPanel"
+import { LayerTransparencyInput } from "./LayerTransparencyInput"
+
+export function InventoryPanels() {
+  return inventoryGroups.map((group) => (
+    <InventorySelection key={group} group={group} />
+  ))
+}
+
+function InventorySelection({ group }: { group: InventoryGroup }) {
+  const { t } = useTranslation()
+  const dispatch = useAppDispatch()
+  const { enabled, opacity, selectedLayers } = useAppSelector((s) => s[group])
+  const selected: InventoryLayer[] = selectedLayers
+  function toggle(layer: InventoryLayer) {
+    const layers = toggleSelection(layer, selected)
+    function selection<T extends InventoryLayer>(values: Record<string, T>) {
+      return Object.values(values).filter((item) => layers.includes(item))
+    }
+    switch (group) {
+      case LayerGroup.Mip:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.mip)
+          })
+        )
+      case LayerGroup.Kioski:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.kioski)
+          })
+        )
+      case LayerGroup.Esku:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.esku)
+          })
+        )
+    }
+  }
+  return (
+    <LayerPanel
+      layerGroup={group}
+      enabled={enabled}
+      title={t(`settings.inventory.${group}`)}
+    >
+      <fieldset disabled={!enabled} className="mb-3">
+        {Object.values(inventoryLayers[group]).map((layer) => (
+          <LayerCheckbox
+            key={layer}
+            layer={layer}
+            selectedLayers={selected}
+            onSelectLayer={toggle}
+            label={t(`settings.inventory.${layer}`)}
+          />
+        ))}
+        {group === LayerGroup.Mip && (
+          <Form.Text>{t("settings.inventory.zoom")}</Form.Text>
+        )}
+      </fieldset>
+      <LayerTransparencyInput
+        layerGroup={group}
+        opacity={opacity}
+        disabled={!enabled}
+      />
+      <Form.Text>
+        <Trans
+          i18nKey={`mapAttribution.sources.${group}`}
+          components={{ a: <a target="_blank" rel="noreferrer" /> }}
+        />
+      </Form.Text>
+    </LayerPanel>
+  )
+}

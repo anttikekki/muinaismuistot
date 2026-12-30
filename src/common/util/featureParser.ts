@@ -2,6 +2,7 @@ import {
   getLandscapeHistoryLegendEntry,
   landscapeHistorySymbolGroup
 } from "../landscapeHistorySymbols"
+import { isInventoryFeature } from "../inventory"
 import { isAtlasFeature } from "../uusimaa"
 import { isLounaistietoFeature } from "../lounaistieto"
 import { getLayerRegisterName } from "./featureParsers/registerNames"
@@ -45,6 +46,23 @@ export { trim } from "./featureParsers/trim"
 function parseFeature(feature: MapFeature): ParsedFeature | undefined {
   if (isAhvenanmaaFeature(feature)) return parseAhvenanmaa(feature)
   if (!isGeoJSONFeature(feature)) return undefined
+  if (isInventoryFeature(feature)) {
+    const { inventoryLayer, name, municipality, type } = feature.properties
+    return {
+      layer: inventoryLayer,
+      registerId: feature.id,
+      uniqueId: feature.id,
+      name: () => name,
+      typeName: (t) =>
+        [
+          getLayerRegisterName(t, inventoryLayer),
+          type || t(`settings.inventory.${inventoryLayer}`)
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      municipality
+    }
+  }
   if (isAtlasFeature(feature)) {
     const { atlasLayer, NIMI, TYYPPI, TARKENNE } = feature.properties
     const category = TARKENNE?.trim() || TYYPPI?.trim()

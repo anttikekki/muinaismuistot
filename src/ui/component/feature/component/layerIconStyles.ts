@@ -1,3 +1,4 @@
+import { inventoryColors } from "../../../../common/inventory"
 import {
   AhvenanmaaLayer,
   FeatureLayer,
@@ -7,6 +8,7 @@ import {
   MaisemanMuistiLayer,
   ModelLayer,
   MuseovirastoLayer,
+  InventoryLayer,
   UusimaaLayer,
   ViabundusLayer
 } from "../../../../common/layers.types"
@@ -73,6 +75,13 @@ export function getAtlasIconStyle(layer: UusimaaLayer, type: string) {
 type SvgLayer = Exclude<FeatureLayer, ModelLayer | ViabundusLayer>
 
 export const layerIconStyles: Record<SvgLayer, IconStyle | null> = {
+  [InventoryLayer.MipSites]: square(inventoryColors[InventoryLayer.MipSites], "#fff"),
+  [InventoryLayer.MipAreas]: square(inventoryColors[InventoryLayer.MipAreas], "#fff"),
+  [InventoryLayer.MipValueAreas]: square(inventoryColors[InventoryLayer.MipValueAreas], "#fff"),
+  [InventoryLayer.KioskiSites]: square(inventoryColors[InventoryLayer.KioskiSites], "#fff"),
+  [InventoryLayer.KioskiAreas]: square(inventoryColors[InventoryLayer.KioskiAreas], "#fff"),
+  [InventoryLayer.EskuSites]: square(inventoryColors[InventoryLayer.EskuSites], "#fff"),
+  [InventoryLayer.EskuAreas]: square(inventoryColors[InventoryLayer.EskuAreas], "#fff"),
   [UusimaaLayer.Places]: circle("#222222"),
   [UusimaaLayer.Roads]: { type: "line", strokeColor: "#222222" },
   [UusimaaLayer.Areas]: square("#dfc77b"),

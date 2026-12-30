@@ -1,3 +1,4 @@
+import type { InventoryFeature } from "./inventory"
 import type { AtlasFeature } from "./uusimaa"
 import type { LounaistietoFeature } from "./lounaistieto"
 import type { ModelFeature } from "./3dModels.types"
@@ -15,6 +16,7 @@ export type GeoJSONFeature =
   | MaisemanMuistiFeature
   | ModelFeature
   | ViabundusFeature
+  | InventoryFeature
   | AtlasFeature
   | LounaistietoFeature
 

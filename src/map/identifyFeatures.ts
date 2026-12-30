@@ -5,7 +5,7 @@ import type { Coordinate } from "ol/coordinate"
 import GeoJSON from "ol/format/GeoJSON"
 import type { Pixel } from "ol/pixel"
 import { isModelFeature } from "../common/3dModels.types"
-import { MuseovirastoLayer } from "../common/layers.types"
+import { inventoryGroups, MuseovirastoLayer } from "../common/layers.types"
 import { isMaisemanMuistiFeature } from "../common/maisemanMuisti.types"
 import { isGeoJSONFeature } from "../common/mapFeature.types"
 import { isMuinaisjaannosPisteFeature } from "../common/museovirasto.types"
@@ -77,6 +77,9 @@ export async function identifyFeatures(
   const memories = settings.maisemanMuisti.enabled
     ? featuresAtPixel(layers.maisemanMuisti).filter(isMaisemanMuistiFeature)
     : []
+  const inventories = inventoryGroups.flatMap((group) =>
+    layers[group].identify(map, pixel)
+  )
   const roadsAndPlaces = settings.viabundus.enabled
     ? layers.viabundus.removeDuplicateRoadFeatures(
         featuresAtPixel(layers.viabundus).filter(isViabundusFeature)
@@ -112,6 +115,7 @@ export async function identifyFeatures(
     ...ahvenanmaa.results,
     ...museovirasto.features,
     ...helsinki,
+    ...inventories,
     ...uusimaa,
     ...satakuntaHeritage,
     ...landscapeHistory,

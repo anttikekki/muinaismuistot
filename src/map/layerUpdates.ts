@@ -28,6 +28,9 @@ export function registerLayerListeners(
     [LayerGroup.Ahvenanmaa]: [ahvenanmaa],
     [LayerGroup.HistoricalAtlases]: [layers.historicalAtlases],
     [LayerGroup.LandscapeHistory]: [layers.landscapeHistory],
+    [LayerGroup.Mip]: [layers.mip],
+    [LayerGroup.Kioski]: [layers.kioski],
+    [LayerGroup.Esku]: [layers.esku],
     [LayerGroup.Uusimaa]: [layers.uusimaa],
     [LayerGroup.SatakuntaHeritage]: [layers.satakuntaHeritage],
     [LayerGroup.Espoo]: [layers.espoo],
@@ -50,6 +53,9 @@ export function registerLayerListeners(
         break
       case LayerGroup.HistoricalAtlases:
       case LayerGroup.LandscapeHistory:
+      case LayerGroup.Mip:
+      case LayerGroup.Kioski:
+      case LayerGroup.Esku:
       case LayerGroup.Uusimaa:
       case LayerGroup.SatakuntaHeritage:
         groups[group][0].updateLayerVisibility(settings)

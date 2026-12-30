@@ -1,3 +1,5 @@
+import { isInventoryFeature } from "../../../common/inventory"
+import { BuiltHeritagePanel } from "./panel/BuiltHeritagePanel"
 import { isAtlasFeature } from "../../../common/uusimaa"
 import { AtlasPanel } from "./panel/AtlasPanel"
 import { isLounaistietoFeature } from "../../../common/lounaistieto"
@@ -160,6 +162,9 @@ export const FeatureList: React.FC<FeatureListProps> = ({
         
 
         if (isGeoJSONFeature(feature)) {
+          if (isInventoryFeature(feature)) {
+            return <BuiltHeritagePanel key={panelId} feature={feature} {...params} />
+          }
           if (isAtlasFeature(feature)) {
             return <AtlasPanel key={panelId} feature={feature} {...params} />
           }

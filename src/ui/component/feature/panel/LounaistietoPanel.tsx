@@ -1,4 +1,4 @@
-import { Alert, Col, Row } from "react-bootstrap"
+import { InventoryLink } from "../component/InventoryLink"
 import { useTranslation } from "react-i18next"
 import type { LounaistietoFeature } from "../../../../common/lounaistieto"
 import {
@@ -44,21 +44,9 @@ export function LounaistietoPanel({ feature, ...props }: Props) {
         </Field>
       ))}
       {yPakki && (yPakki.direct || !yPakki.excerpt) && (
-        <Row className="mt-2">
-          <Col>
-            <Alert variant="light" className="external-service-alert">
-              <i
-                className="bi bi-buildings external-service-logo fs-3 text-center"
-                aria-hidden="true"
-              />
-              <div>
-                <Alert.Link href={yPakki.url} target="_blank" rel="noreferrer">
-                  {t(`details.yPakki.${linkLabel}`)}
-                </Alert.Link>
-              </div>
-            </Alert>
-          </Col>
-        </Row>
+        <InventoryLink href={yPakki.url}>
+          {t(`details.yPakki.${linkLabel}`)}
+        </InventoryLink>
       )}
     </MapFeatureCollapsePanel>
   )

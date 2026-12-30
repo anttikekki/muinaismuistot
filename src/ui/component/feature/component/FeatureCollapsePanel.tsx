@@ -127,7 +127,9 @@ export const MapFeatureCollapsePanel: React.FC<
         </Container>
       </Accordion.Header>
       <Accordion.Body>
-        <div className="panel-body">{children}</div>
+        <div className="panel-body" lang={i18n.language}>
+          {children}
+        </div>
       </Accordion.Body>
     </Accordion.Item>
   )

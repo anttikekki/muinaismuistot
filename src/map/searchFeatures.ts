@@ -4,6 +4,7 @@ import { actions } from "../store/settingsSlice"
 import type { Settings } from "../store/storeTypes"
 import { enrichFeatures } from "./featureDetails"
 import { searchSatakuntaHeritage } from "./layer/satakuntaSearch"
+import { inventoryGroups } from "../common/layers.types"
 import type { MapLayers } from "./layers"
 
 async function searchFeatures(
@@ -19,6 +20,7 @@ async function searchFeatures(
     layers.museovirasto
       .findFeatures(searchText, settings, signal)
       .then(({ features }) => features),
+    ...inventoryGroups.map((group) => layers[group].search(searchText, signal)),
     layers.uusimaa.findFeatures(searchText, signal),
     searchSatakuntaHeritage(settings.satakuntaHeritage, searchText, signal)
   ])

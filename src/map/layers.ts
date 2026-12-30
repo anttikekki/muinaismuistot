@@ -1,5 +1,5 @@
 import type Map from "ol/Map"
-import { MaannousuInfoLayerIndex } from "../common/layers.types"
+import { LayerGroup, MaannousuInfoLayerIndex } from "../common/layers.types"
 import { MuseovirastoDataSource, type Settings } from "../store/storeTypes"
 import AhvenanmaaTileLayer from "./layer/AhvenanmaaTileLayer"
 import CurrentPositionAndSelectedLocationMarkerLayer from "./layer/CurrentPositionAndSelectedLocationMarkerLayer"
@@ -14,6 +14,7 @@ import ModelsLayer from "./layer/ModelsLayer"
 import MuseovirastoTileLayer from "./layer/MuseovirastoTileLayer"
 import MuseovirastoVectorTileLayer from "./layer/MuseovirastoVectorTileLayer"
 import CityHistoricalMapLayer from "./layer/CityHistoricalMapLayer"
+import { InventoryLayers } from "./layer/InventoryLayers"
 import UusimaaAtlas from "./layer/UusimaaAtlas"
 import ViabundusLayer from "./layer/ViabundusLayer"
 
@@ -49,7 +50,10 @@ export function createLayers(
           settings.museovirasto.url.worker
         )
       : new MuseovirastoTileLayer(settings, updateTileLoadingStatus)
-  const lounaistieto = createLounaistietoLayers(settings, updateTileLoadingStatus)
+  const lounaistieto = createLounaistietoLayers(
+    settings,
+    updateTileLoadingStatus
+  )
   const espoo = new CityHistoricalMapLayer(
     "espoo",
     settings,
@@ -68,6 +72,19 @@ export function createLayers(
   const helsinki = new HelsinkiTileLayer(settings, updateTileLoadingStatus)
   const maisemanMuisti = new MaisemanMuistiLayer(settings)
   const models = new ModelsLayer(settings)
+  const inventories = {
+    mip: new InventoryLayers(LayerGroup.Mip, settings, updateTileLoadingStatus),
+    kioski: new InventoryLayers(
+      LayerGroup.Kioski,
+      settings,
+      updateTileLoadingStatus
+    ),
+    esku: new InventoryLayers(
+      LayerGroup.Esku,
+      settings,
+      updateTileLoadingStatus
+    )
+  }
   const uusimaa = new UusimaaAtlas(settings, updateTileLoadingStatus)
   const viabundus = new ViabundusLayer(settings, updateTileLoadingStatus)
   const markers = new CurrentPositionAndSelectedLocationMarkerLayer(settings)
@@ -82,6 +99,7 @@ export function createLayers(
     vantaa,
     turku,
     uusimaa,
+    ...Object.values(inventories),
     ahvenanmaa,
     museovirasto,
     helsinki,
@@ -110,6 +128,7 @@ export function createLayers(
     gtk,
     historical,
     ...lounaistieto,
+    ...inventories,
     espoo,
     vantaa,
     turku,

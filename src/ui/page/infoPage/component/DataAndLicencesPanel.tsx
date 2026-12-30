@@ -1,3 +1,4 @@
+import { inventoryGroups } from "../../../../common/layers.types"
 import React from "react"
 import { Accordion } from "react-bootstrap"
 import { Trans, useTranslation } from "react-i18next"
@@ -44,6 +45,17 @@ export const DataAndLicencesPanel: React.FC = () => {
         <p>
           <Trans i18nKey="info.licences.helsinki" components={{ a: <a /> }} />
         </p>
+        {inventoryGroups.map((group) => (
+          <React.Fragment key={group}>
+            <h6>{t(`settings.inventory.${group}`)}</h6>
+            <p>
+              <Trans
+                i18nKey={`info.licences.${group}`}
+                components={{ a: <a /> }}
+              />
+            </p>
+          </React.Fragment>
+        ))}
         <h6>{t("settings.uusimaa.source")}</h6>
         <p>
           <Trans i18nKey="info.licences.uusimaa" components={{ a: <a /> }} />
