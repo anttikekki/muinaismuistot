@@ -172,17 +172,17 @@ export const initialSettings: Settings = {
     enabled: false
   },
   mip: {
-    selectedLayers: [inventoryLayers.mip.sites],
+    selectedLayers: Object.values(inventoryLayers.mip),
     opacity: 1,
     enabled: false
   },
   kioski: {
-    selectedLayers: [inventoryLayers.kioski.sites],
+    selectedLayers: Object.values(inventoryLayers.kioski),
     opacity: 1,
     enabled: false
   },
   esku: {
-    selectedLayers: [inventoryLayers.esku.sites],
+    selectedLayers: Object.values(inventoryLayers.esku),
     opacity: 1,
     enabled: false
   },
