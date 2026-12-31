@@ -5,11 +5,13 @@ import sv from "../src/common/translations/sv.json"
 import en from "../src/common/translations/en.json"
 import {
   AhvenanmaaLayer,
+  InventoryLayer,
   HelsinkiFortificationLayer,
   Language,
   MuseovirastoLayer,
   ViabundusLayer
 } from "../src/common/layers.types"
+import { readInventoryFeature } from "../src/common/inventory"
 import type { MapFeature } from "../src/common/mapFeature.types"
 import type { MuseovirastoFeature } from "../src/common/museovirasto.types"
 import {
@@ -300,4 +302,27 @@ test("GeoJSON and Ahvenanmaa ESRI polygons give the same map location", () => {
   expect(getFeatureLocation(point("muinaisjaannos_piste.1", {}))).toEqual([
     0, 0
   ])
+})
+
+test("Åland heritage types follow the current language and keep compound terms intact", () => {
+  const [feature] = readInventoryFeature(
+    {
+      type: "Feature",
+      id: 1,
+      geometry: { type: "Polygon", coordinates: [] },
+      properties: {
+        By_: "Bartsgårda",
+        Objektets_art: "By, odlings-, hag-, betesmark, väg"
+      }
+    },
+    InventoryLayer.AlandEnvironments
+  )
+  const label = (lang: string) => getFeatureTypeName(i18n.getFixedT(lang), feature)
+  expect(label("fi")).toContain("Kylä, viljely-, haka- ja laidunmaa, tie")
+  expect(label("en")).toContain("Village, farmland, wood pasture and grazing land, road")
+  expect(label("sv")).toContain("By, odlings-, hag-, betesmark, väg")
+  feature.properties.type = "Bebvggelse, odlingslandskap,\nlövängar"
+  expect(label("fi")).toContain("Asutus, viljelymaisema, lehdesniityt")
+  feature.properties.type = "Kyrka, ny typ"
+  expect(label("en")).toContain("Church, ny typ")
 })

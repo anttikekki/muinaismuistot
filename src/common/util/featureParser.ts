@@ -2,6 +2,7 @@ import {
   getLandscapeHistoryLegendEntry,
   landscapeHistorySymbolGroup
 } from "../landscapeHistorySymbols"
+import { getInventoryType } from "./featureParsers/inventory"
 import { isInventoryFeature } from "../inventory"
 import { isAtlasFeature } from "../uusimaa"
 import { isLounaistietoFeature } from "../lounaistieto"
@@ -47,7 +48,7 @@ function parseFeature(feature: MapFeature): ParsedFeature | undefined {
   if (isAhvenanmaaFeature(feature)) return parseAhvenanmaa(feature)
   if (!isGeoJSONFeature(feature)) return undefined
   if (isInventoryFeature(feature)) {
-    const { inventoryLayer, name, municipality, type } = feature.properties
+    const { inventoryLayer, name, municipality } = feature.properties
     return {
       layer: inventoryLayer,
       registerId: feature.id,
@@ -56,7 +57,8 @@ function parseFeature(feature: MapFeature): ParsedFeature | undefined {
       typeName: (t) =>
         [
           getLayerRegisterName(t, inventoryLayer),
-          type || t(`settings.inventory.${inventoryLayer}`)
+          getInventoryType(t, feature.properties) ||
+            t(`settings.inventory.${inventoryLayer}`)
         ]
           .filter(Boolean)
           .join(" · "),

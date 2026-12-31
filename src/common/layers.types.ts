@@ -20,6 +20,7 @@ export enum LayerGroup {
   PohjoisSavo = "pohjoisSavo",
   Pirkanmaa = "pirkanmaa",
   Pohjanmaa = "pohjanmaa",
+  AlandHeritage = "alandHeritage",
   KantaHame = "kantaHame",
   Uusimaa = "Uusimaa",
   SatakuntaHeritage = "SatakuntaHeritage",
@@ -254,6 +255,10 @@ export enum InventoryLayer {
   PohjoisSavoModern = "pohjoisSavoModern",
   PohjoisSavoOrthodox = "pohjoisSavoOrthodox",
   PirkanmaaAreas = "pirkanmaaAreas",
+  AlandMonuments = "alandMonuments",
+  AlandChurches = "alandChurches",
+  AlandEnvironments = "alandEnvironments",
+  AlandLandscapes = "alandLandscapes",
   PohjanmaaAreas = "pohjanmaaAreas",
   KantaHameSites = "kantaHameSites",
   KantaHameRoutes = "kantaHameRoutes",
@@ -278,6 +283,12 @@ export const inventoryLayers = {
     orthodox: InventoryLayer.PohjoisSavoOrthodox
   },
   pirkanmaa: { areas: InventoryLayer.PirkanmaaAreas },
+  alandHeritage: {
+    monuments: InventoryLayer.AlandMonuments,
+    churches: InventoryLayer.AlandChurches,
+    environments: InventoryLayer.AlandEnvironments,
+    landscapes: InventoryLayer.AlandLandscapes
+  },
   pohjanmaa: { areas: InventoryLayer.PohjanmaaAreas },
   kantaHame: {
     sites: InventoryLayer.KantaHameSites,
@@ -294,6 +305,7 @@ export const inventoryGroups = [
   LayerGroup.PohjoisSavo,
   LayerGroup.Pirkanmaa,
   LayerGroup.Pohjanmaa,
+  LayerGroup.AlandHeritage,
   LayerGroup.KantaHame
 ] as const
 export type InventoryGroup = (typeof inventoryGroups)[number]

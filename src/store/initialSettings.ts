@@ -206,6 +206,11 @@ export const initialSettings: Settings = {
     opacity: 1,
     enabled: false
   },
+  alandHeritage: {
+    selectedLayers: Object.values(inventoryLayers.alandHeritage),
+    opacity: 1,
+    enabled: false
+  },
   kantaHame: {
     selectedLayers: Object.values(inventoryLayers.kantaHame),
     opacity: 1,

@@ -320,16 +320,16 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö/, "etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisSavo heritage mip"],
-    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo heritage esku etelaPohjanmaa pohjanmaa"],
-    ["en", /^Built heritage/, "kioski kantaHame pohjoisSavo pohjanmaa pirkanmaa heritage etelaPohjanmaa esku mip"]
+    ["fi", /^Rakennusperintö/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisSavo heritage mip"],
+    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage/, "alandHeritage kioski kantaHame pohjoisSavo pohjanmaa pirkanmaa heritage etelaPohjanmaa esku mip"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
     await page.locator("#map-button-settings button").click()
     await page.getByRole("button", { name: heading }).click()
     const switches = page.locator(".layer-panel-header input:visible")
-    await expect(switches).toHaveCount(9)
+    await expect(switches).toHaveCount(10)
     expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
       .toEqual(order.split(" ").map(id => "switch-" + id))
   }
@@ -349,7 +349,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/9")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/10")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -539,4 +539,39 @@ test("North Savo shares a single web map and displays popup text safely", async 
   await expect(page.locator("#unsafe-image")).toHaveCount(0)
   await expect(page.locator(".external-service-alert a")).toHaveCount(0)
   expect(requests).toBe(1)
+})
+
+test("Åland heritage only loads on activation and is independent of archaeology", async ({ page }) => {
+  const requests: string[] = []
+  await page.route("**/ByggnadsarvKulturmiljo/MapServer/*/query?*", async route => {
+    const layer = new URL(route.request().url()).pathname.split("/").at(-2) ?? ""
+    requests.push(layer)
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: layer === "4" ? [{
+        type: "Feature",
+        id: 1,
+        geometry: { type: "Polygon", coordinates: [[[111700,6703500],[111770,6703500],[111770,6703570],[111700,6703570],[111700,6703500]]] },
+        properties: { By_: "Bartsgårda", Kommun: "Finström", KmID: "Fi 2.1", Objektets_art: "Sommarstugor", Beskrivning: "Villa<br>Uthus" }
+      }] : []
+    } })
+  })
+  await page.goto("/#lang=fi&center=111735,6703535&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  await page.getByRole("button", { name: "Ahvenanmaan rakennusperintö" }).click()
+  await expect(page.locator("#options-alandHeritage fieldset input:checked")).toHaveCount(4)
+  const toggle = page.locator("#switch-alandHeritage")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toEqual([])
+  await toggle.check()
+  await expect.poll(() => [...requests].sort()).toEqual(["2", "3", "4", "5"])
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("Villa Uthus")).toBeVisible()
+  await expect(page.getByText("Kesämökit", { exact: true })).toBeVisible()
+  await expect(page.getByText(/Ahvenanmaan rakennusperintö · Kesämökit/)).toBeVisible()
+  await expect(page.getByText("Fi 2.1", { exact: true })).toBeVisible()
+  expect(requests).toHaveLength(4)
 })

@@ -104,6 +104,11 @@ export function createLayers(
       settings,
       updateTileLoadingStatus
     ),
+    alandHeritage: new InventoryLayers(
+      LayerGroup.AlandHeritage,
+      settings,
+      updateTileLoadingStatus
+    ),
     kantaHame: new InventoryLayers(
       LayerGroup.KantaHame,
       settings,

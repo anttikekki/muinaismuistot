@@ -526,6 +526,11 @@ test("The three southwestern datasets preserve independent URL settings", () => 
 test("Regional inventories preserve visibility, layer selections and opacity independently", () => {
   const settings = {
     ...initialSettings,
+    alandHeritage: {
+      enabled: true,
+      selectedLayers: initialSettings.alandHeritage.selectedLayers.slice(1, 3),
+      opacity: 0.7
+    },
     pohjoisSavo: {
       enabled: true,
       selectedLayers: initialSettings.pohjoisSavo.selectedLayers.slice(1),

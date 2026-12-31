@@ -344,6 +344,25 @@ export const fields = [
     opacity(LayerGroup.Pohjanmaa)
   ),
   field(
+    "alandHeritageLayer",
+    (s) => s.alandHeritage.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.AlandHeritage,
+        layers
+      })
+  ),
+  field(
+    "alandHeritageEnabled",
+    (s) => s.alandHeritage.enabled,
+    enable(LayerGroup.AlandHeritage)
+  ),
+  field(
+    "alandHeritageOpacity",
+    (s) => s.alandHeritage.opacity,
+    opacity(LayerGroup.AlandHeritage)
+  ),
+  field(
     "kantaHameLayer",
     (s) => s.kantaHame.selectedLayers,
     (layers) =>

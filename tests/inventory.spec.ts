@@ -59,3 +59,61 @@ test("Kanta-Häme links only to matching municipal descriptions in the report", 
   expect(kantaHameReport("Hämeenlinna", "Hämeen linna")).toBeUndefined()
   expect(kantaHameReport(undefined, "Hämeen Härkätie")).toBeUndefined()
 })
+
+test("Åland distinguishes identical inventory codes and preserves Swedish descriptions", () => {
+  const read = (
+    id: number,
+    properties: Record<string, unknown>,
+    layer = Layer.AlandEnvironments
+  ) =>
+    readInventoryFeature(
+      {
+        type: "Feature",
+        id,
+        geometry: { type: "Polygon", coordinates: [] },
+        properties
+      },
+      layer
+    )[0]
+  const village = read(1, {
+    Kommun: "Finström",
+    By_: "Bartsgårda",
+    KmID: "Fi 2.1",
+    InveteringsAr: 1980,
+    Beskrivning: "Villa<br>Uthus",
+    Värdering: "Välbevarad"
+  })
+  expect(village.properties).toMatchObject({
+    name: "Bartsgårda",
+    municipality: "Finström",
+    siteId: "Fi 2.1",
+    aland: {
+      inventoryYear: "1980",
+      description: "Villa\nUthus",
+      assessment: "Välbevarad"
+    }
+  })
+  expect(read(2, { KmID: "Fi 2.1" }).id).not.toBe(village.id)
+  expect(read(151, { KmID: "Fö 4.1" }).properties.name).toBe("Fö 4.1")
+  const church = read(
+    1,
+    {
+      Kommun: 35,
+      Benamning: "S:t Jakobs kapell",
+      Skyddsform: "Kyrkolagen",
+      SkyddetsOmfattning: "Exteriör",
+      SkyddadDatum: "28.02.2005"
+    },
+    Layer.AlandChurches
+  )
+  expect(church.id).not.toBe(village.id)
+  expect(church.properties).toMatchObject({
+    name: "S:t Jakobs kapell",
+    municipality: "Brändö",
+    aland: {
+      protectionType: "Kyrkolagen",
+      protectionScope: "Exteriör",
+      protectionDate: "28.02.2005"
+    }
+  })
+})

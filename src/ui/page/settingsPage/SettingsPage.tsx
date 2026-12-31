@@ -48,6 +48,9 @@ export const SettingsPage: React.FC = () => {
   function row(id: LayerGroup, panel: React.ReactNode) {
     return { id, panel, enabled: layers[id].enabled }
   }
+  // Swedish uses both "i" and "på" before the region name.
+  const regionName = (title: string) =>
+    title.replace(/^Byggnadsarv (i|på) /, "")
   const sections = [
     {
       key: "base",
@@ -80,7 +83,9 @@ export const SettingsPage: React.FC = () => {
           enabled: heritage.enabled,
           panel: <SatakuntaHeritagePanel {...heritage} />
         }
-      ].sort((a, b) => a.title.localeCompare(b.title, i18n.language))
+      ].sort((a, b) =>
+        regionName(a.title).localeCompare(regionName(b.title), i18n.language)
+      )
     },
     {
       key: "maps",

@@ -257,7 +257,13 @@ export class InventoryLayers {
           .filter(
             (item) =>
               item.properties.name.toLowerCase().includes(query) ||
-              item.properties.siteId?.toLowerCase() === query
+              item.properties.siteId?.toLowerCase() === query ||
+              (this.region === "alandHeritage" &&
+                [
+                  item.properties.municipality,
+                  item.properties.village,
+                  item.properties.identifier
+                ].some((value) => value?.toLowerCase().includes(query)))
           )
           .slice(0, 50)
       })

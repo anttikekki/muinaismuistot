@@ -1,3 +1,4 @@
+import { getInventoryType } from "../../../../common/util/featureParsers/inventory"
 import { useTranslation } from "react-i18next"
 import {
   isEtelaPohjanmaaLayer,
@@ -66,7 +67,11 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
           "summary"
         ] as const
       ).map((key) => (
-        <Field key={key} label={t(`details.field.${key}`)} value={data[key]} />
+        <Field
+          key={key}
+          label={t(`details.field.${key}`)}
+          value={key === "type" ? getInventoryType(t, data) : data[key]}
+        />
       ))}
       <Field
         label={t("settings.inventory.identifier")}
@@ -88,6 +93,30 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
           value={data[key]}
         />
       ))}
+      {data.aland &&
+        (
+          [
+            "inventoryYear",
+            "description",
+            "assessment",
+            "protectionType",
+            "protectionDecision",
+            "protectionDate",
+            "protectionScope",
+            "notes"
+          ] as const
+        ).map((key) => {
+          const value = data.aland?.[key]
+          return (
+            value && (
+              <Field key={key} label={t(`settings.inventory.${key}`)}>
+                <span lang="sv" style={{ whiteSpace: "pre-line" }}>
+                  {value}
+                </span>
+              </Field>
+            )
+          )
+        })}
       {data.rationale && (
         <Field label={t("settings.inventory.rationale")}>
           {data.rationale}

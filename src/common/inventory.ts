@@ -16,6 +16,10 @@ export const inventoryColors = {
   [Layer.PohjoisSavoModern]: "#a43756",
   [Layer.PohjoisSavoOrthodox]: "#3348a1",
   [Layer.PirkanmaaAreas]: "#985110",
+  [Layer.AlandMonuments]: "#8d313e",
+  [Layer.AlandChurches]: "#6443ac",
+  [Layer.AlandEnvironments]: "#036586",
+  [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
   [Layer.KantaHameSites]: "#086ca0",
   [Layer.KantaHameRoutes]: "#433b89",
@@ -50,6 +54,16 @@ export type InventoryFeature = Feature<
     current?: string
     project?: string
     inventoryDate?: string
+    aland?: {
+      inventoryYear?: string
+      description?: string
+      assessment?: string
+      protectionType?: string
+      protectionDecision?: string
+      protectionDate?: string
+      protectionScope?: string
+      notes?: string
+    }
     image?: string
     card?: string
     mainValue?: string
@@ -87,7 +101,16 @@ const southOstrobothnia =
   "https://services-eu1.arcgis.com/xM2WJiK1dblL5hkv/arcgis/rest/services"
 const hame =
   "https://services3.arcgis.com/FKyxmRjVML9mBaTR/arcgis/rest/services"
+const aland =
+  "https://kartor.regeringen.ax/arcgis/rest/services/Kulturarv/ByggnadsarvKulturmiljo/MapServer"
+const alandServices = {
+  [Layer.AlandMonuments]: aland + "/2",
+  [Layer.AlandChurches]: aland + "/3",
+  [Layer.AlandEnvironments]: aland + "/4",
+  [Layer.AlandLandscapes]: aland + "/5"
+}
 export const arcgisServices = {
+  ...alandServices,
   [Layer.PirkanmaaAreas]:
     "https://services-eu1.arcgis.com/Wd6XGXvnPuLuEzzr/arcgis/rest/services/MKY__Maakunnallisesti_arvokkaat_rakennetut_kulttuuriympäristöt_PL_2016/FeatureServer/9",
   [Layer.PohjanmaaAreas]:
@@ -105,6 +128,65 @@ export function isArcGISLayer(
   return layer in arcgisServices
 }
 
+// The building and church layers use Finnish municipality codes.
+const alandMunicipalities: Record<number, string> = {
+  35: "Brändö",
+  43: "Eckerö",
+  60: "Finström",
+  62: "Föglö",
+  65: "Geta",
+  76: "Hammarland",
+  170: "Jomala",
+  295: "Kumlinge",
+  318: "Kökar",
+  417: "Lemland",
+  438: "Lumparland",
+  478: "Mariehamn",
+  736: "Saltvik",
+  766: "Sottunga",
+  771: "Sund",
+  941: "Vårdö"
+}
+
+function readAlandProperties(
+  p: NonNullable<Feature["properties"]>,
+  inventoryLayer: Layer
+): InventoryFeature["properties"] | undefined {
+  const text = (value: unknown) =>
+    typeof value === "string"
+      ? value.replace(/<br\s*\/?>/gi, "\n").trim() || undefined
+      : undefined
+  const siteId = text(p.KmID)
+  const village = text(p.By_)
+  const name =
+    text(p.Benamning) ?? text(p.Namn) ?? text(p.Ortsnamn) ?? village ?? siteId
+  if (!name) return
+  return {
+    inventoryLayer,
+    name,
+    municipality:
+      typeof p.Kommun === "number"
+        ? alandMunicipalities[p.Kommun]
+        : text(p.Kommun),
+    village: village === name ? undefined : village,
+    siteId,
+    identifier: text(p.Fastighet),
+    type: text(p.Objekt) ?? text(p.Objektets_art),
+    project: text(p.Inventering),
+    aland: {
+      inventoryYear:
+        p.InveteringsAr != null ? String(p.InveteringsAr) : undefined,
+      description: text(p.Beskrivning),
+      assessment: text(p.Värdering),
+      protectionType: text(p.Skyddsform),
+      protectionDecision: text(p.Beslut),
+      protectionDate: text(p.SkyddadDatum),
+      protectionScope: text(p.SkyddetsOmfattning),
+      notes: text(p.Ovrigt)
+    }
+  }
+}
+
 // ArcGIS layers use different field names, including truncated names.
 function readArcGIS(
   feature: Feature,
@@ -112,6 +194,20 @@ function readArcGIS(
 ): InventoryFeature[] {
   const p = feature.properties
   if (!p || feature.id == null || !feature.geometry) return []
+  if (inventoryLayer in alandServices) {
+    const properties = readAlandProperties(p, inventoryLayer)
+    if (!properties) return []
+    return [
+      {
+        type: "Feature",
+        id: `${inventoryLayer}.${feature.id}`,
+        geometry: feature.geometry,
+        models: [],
+        maisemanMuisti: [],
+        properties
+      }
+    ]
+  }
   const text = (...fields: unknown[]) =>
     fields
       .map((value) => (typeof value === "string" ? value.trim() : ""))
