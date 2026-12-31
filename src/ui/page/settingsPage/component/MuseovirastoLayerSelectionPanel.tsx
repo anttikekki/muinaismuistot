@@ -160,6 +160,7 @@ export const MuseovirastoLayerSelectionPanel: React.FC = () => {
       title={title}
       enabled={enabled}
     >
+      <p className="small mb-2">{t("settings.museovirasto.description")}</p>
       <Form>
         {registers.map(({ register, layers }) => (
           <React.Fragment key={register}>

@@ -186,7 +186,7 @@
     "topics": {
       "base": "Pohjakartat",
       "culture": "Muinaisjäännökset ja kulttuuriperintö",
-      "buildings": "Rakennusperintö",
+      "buildings": "Rakennusperintö ja kulttuuriympäristöt",
       "maps": "Historialliset kartat ja ilmakuvat",
       "land": "Historiallinen asutus ja maankäyttö",
       "soil": "Maannousu, muinaisrannat ja maaperä",
@@ -272,7 +272,8 @@
       "placementSwitch": "Piilota merenpinnan alle jäävät kohteet"
     },
     "museovirasto": {
-      "title": "Museoviraston rekisterit",
+      "title": "Museoviraston muinaisjäännökset ja kulttuuriperintökohteet",
+      "description": "Museoviraston rekisterit sisältävät muinaisjäännöksiä, löytöpaikkoja, suojeltuja rakennuksia, valtakunnallisesti merkittäviä kulttuuriympäristöjä, arkeologisia kohteita ja maailmanperintökohteita.",
       "licence": "© Museovirasto (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "filters": {
         "title": "Kartalla näkyvät Muinaisjäännösrekisterin kohteet",
@@ -282,7 +283,7 @@
       }
     },
     "ahvenanmaa": {
-      "title": "Ahvenanmaan kulttuuriperintö",
+      "title": "Ahvenanmaan muinaisjäännökset ja hylyt",
       "licence": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
     },
     "turku": {
@@ -359,7 +360,8 @@
       "live": "Haetaan rajapinnasta"
     },
     "uusimaa": {
-      "title": "Uudenmaan Kuninkaan kartasto 1776–1805",
+      "title": "Uudenmaan maankäyttöanalyysi (Kuninkaan kartasto 1776–1805)",
+      "description": "Analyysi perustuu Kuninkaan kartastosta ja Kuninkaallisesta merikartastosta digitoituihin kohteisiin, teihin ja alueisiin.",
       "places": "Asutus, myllyt ja muut kohteet",
       "roads": "Tiet",
       "areas": "Pellot, niityt ja kaupunkialueet",
@@ -568,7 +570,7 @@
     "helsinki": {
       "historicalMap": "Historialliset kartat ja ilmakuvat",
       "transparencyInfo": "Sama läpinäkyvyys koskee Helsingin maalinnoituksia, karttoja ja ilmakuvia.",
-      "fortifications": "Helsingin maalinnoitukset",
+      "fortifications": "Helsingin ensimmäisen maailmansodan maalinnoitukset 1914–1918",
       "title": "Helsingin vanhat kartat ja ilmakuvat 1749–1999",
       "licence": "© Helsingin kaupunki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "maps": "Historialliset kartat",
@@ -583,10 +585,10 @@
       "licence": "© Viabundus-projekti (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)"
     },
     "3Dmodels": {
-      "title": "3D-mallit"
+      "title": "Kulttuuriperintökohteiden 3D-mallit"
     },
     "maisemanMuisti": {
-      "shortTitle": "Maiseman muisti",
+      "shortTitle": "Maiseman muisti (2001) – 205 merkittävää muinaisjäännöstä",
       "title": "Maiseman muisti - Valtakunnallisesti merkittävät muinaisjäännökset"
     }
   },

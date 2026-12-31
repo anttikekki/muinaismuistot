@@ -186,7 +186,7 @@
     "topics": {
       "base": "Bakgrundskartor",
       "culture": "Fornlämningar och kulturarv",
-      "buildings": "Byggnadsarv",
+      "buildings": "Byggnadsarv och kulturmiljöer",
       "maps": "Historiska kartor och flygbilder",
       "land": "Historisk bebyggelse och markanvändning",
       "soil": "Landhöjning, forntida stränder och jordarter",
@@ -272,7 +272,8 @@
       "placementSwitch": "Dölj objekt som hamnar under havsytan"
     },
     "museovirasto": {
-      "title": "Museiverkets register",
+      "title": "Museiverkets fornlämningar och kulturarvsobjekt",
+      "description": "Museiverkets register omfattar fornlämningar, fyndplatser, skyddade byggnader, kulturmiljöer av riksintresse, arkeologiska objekt och världsarvsobjekt.",
       "licence": "© Museiverket (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "filters": {
         "title": "Objekt från Fornlämningsregistret som visas på kartan",
@@ -283,7 +284,7 @@
       }
     },
     "ahvenanmaa": {
-      "title": "Ålands kulturarv",
+      "title": "Fornlämningar och vrak på Åland",
       "licence": "© Ålands landskapsregering (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)"
     },
     "turku": {
@@ -360,7 +361,8 @@
       "live": "Hämtas via gränssnittet"
     },
     "uusimaa": {
-      "title": "Kungens kartverk i Nyland 1776–1805",
+      "title": "Analys av markanvändningen i Nyland (Kungens kartverk 1776–1805)",
+      "description": "Analysen bygger på objekt, vägar och områden som digitaliserats från Kungens kartverk och det kungliga sjökortet.",
       "places": "Bebyggelse, kvarnar och andra objekt",
       "roads": "Vägar",
       "areas": "Åkrar, ängar och stadsområden",
@@ -569,7 +571,7 @@
     "helsinki": {
       "historicalMap": "Historiska kartor och flygbilder",
       "transparencyInfo": "Samma genomskinlighet gäller för Helsingfors landbefästningar, kartor och flygbilder.",
-      "fortifications": "Helsingfors landbefästningar",
+      "fortifications": "Helsingfors landbefästningar från första världskriget 1914–1918",
       "title": "Gamla kartor och flygbilder över Helsingfors 1749–1999",
       "licence": "© Helsingfors stad (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "maps": "Historiska kartor",
@@ -579,10 +581,10 @@
       "coverage": "Täckningen varierar från år till år. Bilden från 1954 täcker den norra delen och bilden från 1961 endast ett litet område i nordost."
     },
     "3Dmodels": {
-      "title": "3D-modeller"
+      "title": "3D-modeller av kulturarvsobjekt"
     },
     "maisemanMuisti": {
-      "shortTitle": "Maiseman muisti",
+      "shortTitle": "Maiseman muisti (2001) – 205 betydande fornlämningar",
       "title": "Boken Maiseman muisti - Valtakunnallisesti merkittävät muinaisjäännökset"
     },
     "viabundus": {

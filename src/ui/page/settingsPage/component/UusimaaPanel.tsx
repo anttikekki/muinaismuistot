@@ -18,6 +18,7 @@ export function UusimaaPanel() {
       enabled={enabled}
       title={t("settings.uusimaa.title")}
     >
+      <p className="small mb-2">{t("settings.uusimaa.description")}</p>
       <fieldset disabled={!enabled} className="mb-3">
         {Object.values(UusimaaLayer).map((layer) => (
           <Form.Check

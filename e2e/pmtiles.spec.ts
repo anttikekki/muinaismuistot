@@ -168,7 +168,7 @@ test("3D models open together without registry layers", async ({ page }) => {
 test("layer visibility survives reload and resetting it clears the URL override", async ({ page }) => {
   await page.goto("/#lang=fi&museovirastoEnabled=false&ahvenanmaaEnabled=false")
   const settings = page.locator("#map-button-settings button")
-  const models = page.getByRole("checkbox", { name: "3D-mallit", exact: true })
+  const models = page.getByRole("checkbox", { name: "Kulttuuriperintökohteiden 3D-mallit", exact: true })
   const culture = page.getByRole("button", { name: /Muinaisjäännökset ja kulttuuriperintö/ })
   await settings.click()
   await culture.click()
@@ -268,9 +268,11 @@ test("a new search cancels the previous request and keeps the latest results", a
 test("Museovirasto group selection restores only its own layers without duplicates", async ({ page }) => {
   await page.goto("/#lang=fi")
   await page.locator("#map-button-settings button").click()
-  const panel = page.locator(".layer-panel").filter({ hasText: "Museoviraston rekisterit" })
+  const panel = page.locator(".layer-panel").filter({ hasText: "Museoviraston muinaisjäännökset ja kulttuuriperintökohteet" })
   await page.getByRole("button", { name: /Muinaisjäännökset ja kulttuuriperintö/ }).click()
-  await panel.getByRole("button", { name: "Museoviraston rekisterit" }).click()
+  await panel.getByRole("button", { name: "Museoviraston muinaisjäännökset ja kulttuuriperintökohteet" }).click()
+  await expect(panel.getByText(/^Museoviraston rekisterit sisältävät/)).toBeVisible()
+  await expect(page.getByRole("button", { name: "Maiseman muisti (2001) – 205 merkittävää muinaisjäännöstä" })).toBeVisible()
   const worldHeritage = panel.getByRole("checkbox", { name: /Maailmanperintökohteet/ })
   const rky = panel.getByRole("checkbox", { name: /Valtakunnallisesti merkittävät rakennetut/ })
 
@@ -289,12 +291,12 @@ test("Museovirasto group selection restores only its own layers without duplicat
 test("archaeological filters survive reload and respect the layer switch", async ({ page }) => {
   await page.goto("/#lang=fi")
   const settings = page.locator("#map-button-settings button")
-  const panel = page.locator(".layer-panel").filter({ hasText: "Museoviraston rekisterit" })
+  const panel = page.locator(".layer-panel").filter({ hasText: "Museoviraston muinaisjäännökset ja kulttuuriperintökohteet" })
   const type = panel.getByLabel("asuinpaikat", { exact: true })
   const dating = panel.getByLabel("kivikautinen", { exact: true })
   await settings.click()
   await page.getByRole("button", { name: /Muinaisjäännökset ja kulttuuriperintö/ }).click()
-  await panel.getByRole("button", { name: "Museoviraston rekisterit" }).click()
+  await panel.getByRole("button", { name: "Museoviraston muinaisjäännökset ja kulttuuriperintökohteet" }).click()
   await type.uncheck()
   await dating.uncheck()
   await expect(page).toHaveURL(/muinaisjaannosTypes=/)
@@ -303,7 +305,7 @@ test("archaeological filters survive reload and respect the layer switch", async
   await page.reload()
   await settings.click()
   await page.getByRole("button", { name: /Muinaisjäännökset ja kulttuuriperintö/ }).click()
-  await panel.getByRole("button", { name: "Museoviraston rekisterit" }).click()
+  await panel.getByRole("button", { name: "Museoviraston muinaisjäännökset ja kulttuuriperintökohteet" }).click()
   await expect(type).not.toBeChecked()
   await expect(dating).not.toBeChecked()
   const toggle = panel.locator(".form-switch input")
@@ -320,9 +322,9 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
-    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
-    ["en", /^Built heritage/, "alandHeritage kioski kantaHame pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
+    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
+    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kioski pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski kantaHame pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
@@ -367,6 +369,9 @@ test("dataset headings expand independently of switches, one per topic", async (
   await expect(satakunta).toHaveAttribute("aria-expanded", "true")
   await satakunta.click()
   await expect(satakunta).toHaveAttribute("aria-expanded", "false")
+  await page.getByRole("button", { name: /^Historiallinen asutus ja maankäyttö/ }).click()
+  await page.getByRole("button", { name: "Uudenmaan maankäyttöanalyysi (Kuninkaan kartasto 1776–1805)" }).click()
+  await expect(page.getByText(/Analyysi perustuu Kuninkaan kartastosta ja Kuninkaallisesta merikartastosta digitoituihin/)).toBeVisible()
 })
 
 test("settings topic counts follow independent map switches", async ({ page }) => {

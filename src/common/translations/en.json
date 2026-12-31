@@ -186,7 +186,7 @@
     "topics": {
       "base": "Base maps",
       "culture": "Ancient monuments and cultural heritage",
-      "buildings": "Built heritage",
+      "buildings": "Built heritage and cultural environments",
       "maps": "Historical maps and aerial photos",
       "land": "Historical settlement and land use",
       "soil": "Land uplift, ancient shorelines and soils",
@@ -272,7 +272,8 @@
       "placementSwitch": "Hide sites located below sea level"
     },
     "museovirasto": {
-      "title": "Finnish Heritage Agency registers",
+      "title": "Ancient monuments and heritage sites of the Finnish Heritage Agency",
+      "description": "The Finnish Heritage Agency registers include ancient monuments, find sites, protected buildings, nationally significant cultural environments, archaeological sites and World Heritage Sites.",
       "licence": "© Finnish Heritage Agency (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "filters": {
         "title": "Sites from the Ancient Monument Register Shown on the Map",
@@ -282,7 +283,7 @@
       }
     },
     "ahvenanmaa": {
-      "title": "Åland cultural heritage",
+      "title": "Ancient monuments and shipwrecks in Åland",
       "licence": "© Government of Åland (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)"
     },
     "turku": {
@@ -359,7 +360,8 @@
       "live": "Retrieved from the data service"
     },
     "uusimaa": {
-      "title": "King’s Atlas of Uusimaa 1776–1805",
+      "title": "Land use analysis of Uusimaa (King’s Atlas 1776–1805)",
+      "description": "The analysis uses sites, roads and areas digitised from the King’s Atlas and the Royal Sea Atlas.",
       "places": "Settlements, mills and other sites",
       "roads": "Roads",
       "areas": "Fields, meadows and urban areas",
@@ -568,7 +570,7 @@
     "helsinki": {
       "historicalMap": "Historical maps and aerial photos",
       "transparencyInfo": "Transparency applies to Helsinki fortifications, maps and aerial photos.",
-      "fortifications": "Helsinki land fortifications",
+      "fortifications": "First World War land fortifications in Helsinki 1914–1918",
       "title": "Historical maps and aerial photos of Helsinki 1749–1999",
       "licence": "© City of Helsinki (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "maps": "Historical maps",
@@ -583,10 +585,10 @@
       "licence": "© Viabundus project (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)"
     },
     "3Dmodels": {
-      "title": "3D models"
+      "title": "3D models of cultural heritage sites"
     },
     "maisemanMuisti": {
-      "shortTitle": "Maiseman muisti",
+      "shortTitle": "Maiseman muisti (2001) – 205 significant ancient monuments",
       "title": "Memory of the Landscape – Nationally Significant Ancient Monuments"
     }
   },
