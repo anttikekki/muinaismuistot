@@ -10,6 +10,7 @@ import { bbox } from "ol/loadingstrategy"
 import { Fill, Stroke, Style, RegularShape } from "ol/style"
 import {
   isInventoryFeature,
+  isEtelaPohjanmaaLayer,
   inventoryColors,
   readInventoryFeature,
   type InventoryFeature
@@ -29,7 +30,7 @@ const municipalLayers = (suffix: string) =>
   towns
     .map((town) => `mip_julkaisut:${town}_rakennusinventoinnit_${suffix}`)
     .join(",")
-const names = {
+const wfsNames = {
   [Layer.MipSites]:
     "mip_julkaisut:Rakennetun ympäristön kohdeinventoinnit Varsinais-Suomessa kiinteisto",
   [Layer.MipAreas]: municipalLayers("alue"),
@@ -39,31 +40,52 @@ const names = {
   [Layer.EskuSites]: "RKY:Inventointipisteet_Etela_Savo_points",
   [Layer.EskuAreas]: "RKY:Inventointialueet_Etela_Savo"
 }
+const arcgisServices = {
+  [Layer.EtelaPohjanmaaSites]: "MKY_piste",
+  [Layer.EtelaPohjanmaaAreas]: "MKY_ALUE2",
+  [Layer.EtelaPohjanmaaRoads]: "MKY_viiva"
+}
 const format = new GeoJSON()
 
-async function fetchInventory(
-  layer: Layer,
-  filter: Record<string, string>,
-  signal?: AbortSignal
-) {
-  const host = names[layer].startsWith("mip_julkaisut:")
+function inventoryUrl(layer: Layer, filter: Record<string, string>) {
+  if (isEtelaPohjanmaaLayer(layer)) {
+    const service = arcgisServices[layer]
+    const params = new URLSearchParams({
+      where: "1=1",
+      outFields: "*",
+      outSR: "3067",
+      f: "geojson"
+    })
+    return `https://services-eu1.arcgis.com/xM2WJiK1dblL5hkv/arcgis/rest/services/${service}/FeatureServer/0/query?${params}`
+  }
+  const host = wfsNames[layer].startsWith("mip_julkaisut:")
     ? "kartat-mip.turku.fi"
     : "geoserver.museovirasto.fi"
   const params = new URLSearchParams({
     service: "WFS",
     version: "1.0.0",
     request: "GetFeature",
-    typeName: names[layer],
+    typeName: wfsNames[layer],
     outputFormat: "application/json",
     srsName: "EPSG:3067",
     ...filter
   })
+  return `https://${host}/geoserver/ows?${params}`
+}
+
+async function fetchInventory(
+  layer: Layer,
+  filter: Record<string, string>,
+  signal?: AbortSignal
+) {
   const timeout = AbortSignal.timeout(30000)
-  const response = await fetch(`https://${host}/geoserver/ows?${params}`, {
+  const response = await fetch(inventoryUrl(layer, filter), {
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout
   })
   if (!response.ok) throw new Error(response.statusText)
   const data: FeatureCollection = await response.json()
+  if (!Array.isArray(data.features))
+    throw new Error(`Invalid inventory response for ${layer}`)
   const records = data.features.flatMap((item) =>
     readInventoryFeature(item, layer)
   )
@@ -93,8 +115,14 @@ export class InventoryLayers {
   constructor(
     private readonly region: InventoryGroup,
     settings: Settings,
-    onLoading: (loading: boolean) => void
+    private readonly onLoading: (loading: boolean) => void
   ) {
+    this.updateLayerVisibility(settings)
+    this.opacityChanged(settings)
+  }
+
+  private createLayers() {
+    const { region, onLoading } = this
     // Draw the points above the area polygons.
     for (const layer of Object.values(inventoryLayers[region]).reverse()) {
       const loadByExtent = layer === Layer.MipSites
@@ -131,8 +159,6 @@ export class InventoryLayers {
       this.layers.set(layer, vector)
       this.group.getLayers().push(vector)
     }
-    this.updateLayerVisibility(settings)
-    this.opacityChanged(settings)
   }
 
   private load(layer: Layer) {
@@ -155,7 +181,9 @@ export class InventoryLayers {
       enabled,
       selectedLayers
     }: { enabled: boolean; selectedLayers: Layer[] } = settings[this.region]
-    this.group.setVisible(enabled && selectedLayers.length > 0)
+    const visible = enabled && selectedLayers.length > 0
+    if (visible && !this.layers.size) this.createLayers()
+    this.group.setVisible(visible)
     for (const [key, layer] of this.layers)
       layer.setVisible(selectedLayers.includes(key))
   }

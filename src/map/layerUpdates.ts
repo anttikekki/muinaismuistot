@@ -31,6 +31,7 @@ export function registerLayerListeners(
     [LayerGroup.Mip]: [layers.mip],
     [LayerGroup.Kioski]: [layers.kioski],
     [LayerGroup.Esku]: [layers.esku],
+    [LayerGroup.EtelaPohjanmaa]: [layers.etelaPohjanmaa],
     [LayerGroup.Uusimaa]: [layers.uusimaa],
     [LayerGroup.SatakuntaHeritage]: [layers.satakuntaHeritage],
     [LayerGroup.Espoo]: [layers.espoo],
@@ -56,6 +57,7 @@ export function registerLayerListeners(
       case LayerGroup.Mip:
       case LayerGroup.Kioski:
       case LayerGroup.Esku:
+      case LayerGroup.EtelaPohjanmaa:
       case LayerGroup.Uusimaa:
       case LayerGroup.SatakuntaHeritage:
         groups[group][0].updateLayerVisibility(settings)

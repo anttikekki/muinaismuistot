@@ -332,7 +332,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/4")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/5")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -368,6 +368,62 @@ test("settings topic counts follow independent map switches", async ({ page }) =
   await expect(base.locator(".badge")).toHaveText("0/1")
   await page.locator("#switch-MMLVanhatKartat").uncheck()
   await expect(maps.locator(".badge")).toHaveText("0/6")
+})
+
+test("South Ostrobothnia loads on demand and links to the original sources", async ({ page }) => {
+  const requests: string[] = []
+  const photo = "https://etelapohjanmaa.maps.arcgis.com/sharing/rest/content/items/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/data"
+  let photoRequests = 0
+  await page.route(photo, async (route) => {
+    photoRequests++
+    await route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="80"/>' })
+  })
+  const report = "https://epliitto.fi/tiedostot/inventointi.pdf#page=12"
+  await page.route("**/arcgis/rest/services/MKY_*/FeatureServer/0/query?*", async (route) => {
+    const service = new URL(route.request().url()).pathname.split("/").at(-4) ?? ""
+    requests.push(service)
+    await route.fulfill({
+      json: {
+        type: "FeatureCollection",
+        features: service === "MKY_piste" ? [{
+          type: "Feature",
+          id: 1,
+          geometry: { type: "Point", coordinates: [344158, 6976831] },
+          properties: {
+            kohteenNimi: "Rantakankaan koulu",
+            KUNTA: "Alajärvi",
+            linkkiSelvitys: report,
+            kuvanURL: photo,
+            arvojenPerustelu: "Hirsirunkoinen koulu."
+          }
+        }] : []
+      }
+    })
+  })
+  await page.goto("/#lang=fi&center=344158,6976831&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  await page.getByRole("button", { name: "Etelä-Pohjanmaan rakennusperintö" }).click()
+  const toggle = page.locator("#switch-etelaPohjanmaa")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toEqual([])
+  await toggle.check()
+  await expect.poll(() => [...requests].sort()).toEqual(["MKY_ALUE2", "MKY_piste", "MKY_viiva"])
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  expect(photoRequests).toBe(0)
+  await clickMapCenter(page)
+  await expect(page.getByText("Hirsirunkoinen koulu.")).toBeVisible()
+  const image = page.getByRole("img", { name: "Rantakankaan koulu" })
+  await expect(image).toBeVisible()
+  await expect(image).toHaveAttribute("src", photo)
+  await expect(page.locator("figcaption a")).toHaveText("Kuvan lähde – Etelä-Pohjanmaan liitto")
+  await expect(page.locator("figcaption a")).toHaveAttribute("href", photo)
+  expect(photoRequests).toBe(1)
+  const links = page.locator(".external-service-alert a")
+  await expect(links.first()).toHaveAttribute("href", report)
+  await expect(links.last()).toHaveAttribute("href", "https://epliitto.fi/kulttuuriympariston-teemakartta/")
+  expect(requests).toHaveLength(3)
 })
 
 test("Helsinki and Satakunta switches preserve independent visibility across reload", async ({ page }) => {

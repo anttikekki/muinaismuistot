@@ -169,6 +169,7 @@ export interface Settings {
   mip: InventorySettings<typeof inventoryLayers.mip>
   kioski: InventorySettings<typeof inventoryLayers.kioski>
   esku: InventorySettings<typeof inventoryLayers.esku>
+  etelaPohjanmaa: InventorySettings<typeof inventoryLayers.etelaPohjanmaa>
   uusimaa: {
     selectedLayers: UusimaaLayer[]
     opacity: number

@@ -83,6 +83,11 @@ export function createLayers(
       LayerGroup.Esku,
       settings,
       updateTileLoadingStatus
+    ),
+    etelaPohjanmaa: new InventoryLayers(
+      LayerGroup.EtelaPohjanmaa,
+      settings,
+      updateTileLoadingStatus
     )
   }
   const uusimaa = new UusimaaAtlas(settings, updateTileLoadingStatus)

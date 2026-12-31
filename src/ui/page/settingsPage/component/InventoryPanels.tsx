@@ -45,6 +45,13 @@ export function InventorySelection({ group }: { group: InventoryGroup }) {
             layers: selection(inventoryLayers.esku)
           })
         )
+      case LayerGroup.EtelaPohjanmaa:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.etelaPohjanmaa)
+          })
+        )
     }
   }
   return (

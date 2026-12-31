@@ -74,6 +74,10 @@ export const getLayerRegisterName = (
     case InventoryLayer.KioskiSites:
     case InventoryLayer.KioskiAreas:
       return t("settings.inventory.kioski")
+    case InventoryLayer.EtelaPohjanmaaSites:
+    case InventoryLayer.EtelaPohjanmaaAreas:
+    case InventoryLayer.EtelaPohjanmaaRoads:
+      return t("settings.inventory.etelaPohjanmaa")
     case InventoryLayer.EskuSites:
     case InventoryLayer.EskuAreas:
       return t("settings.inventory.esku")

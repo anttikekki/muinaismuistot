@@ -268,6 +268,25 @@ export const fields = [
     opacity(LayerGroup.Esku)
   ),
   field(
+    "etelaPohjanmaaLayer",
+    (s) => s.etelaPohjanmaa.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.EtelaPohjanmaa,
+        layers
+      })
+  ),
+  field(
+    "etelaPohjanmaaEnabled",
+    (s) => s.etelaPohjanmaa.enabled,
+    enable(LayerGroup.EtelaPohjanmaa)
+  ),
+  field(
+    "etelaPohjanmaaOpacity",
+    (s) => s.etelaPohjanmaa.opacity,
+    opacity(LayerGroup.EtelaPohjanmaa)
+  ),
+  field(
     "uusimaaLayer",
     (s) => s.uusimaa.selectedLayers,
     (layers) =>

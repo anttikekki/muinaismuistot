@@ -80,7 +80,11 @@ export const SettingsPage: React.FC = () => {
           LayerGroup.Kioski,
           <InventorySelection group={LayerGroup.Kioski} />
         ),
-        row(LayerGroup.Esku, <InventorySelection group={LayerGroup.Esku} />)
+        row(LayerGroup.Esku, <InventorySelection group={LayerGroup.Esku} />),
+        row(
+          LayerGroup.EtelaPohjanmaa,
+          <InventorySelection group={LayerGroup.EtelaPohjanmaa} />
+        )
       ]
     },
     {

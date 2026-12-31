@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next"
-import type { InventoryFeature } from "../../../../common/inventory"
+import {
+  isEtelaPohjanmaaLayer,
+  type InventoryFeature
+} from "../../../../common/inventory"
 import {
   type FeatureCollapsePanelCommonExternalProps,
   MapFeatureCollapsePanel
@@ -15,6 +18,7 @@ interface Props extends FeatureCollapsePanelCommonExternalProps {
 export function BuiltHeritagePanel({ feature, ...props }: Props) {
   const { t } = useTranslation()
   const data = feature.properties
+  const isEtelaPohjanmaa = isEtelaPohjanmaaLayer(data.inventoryLayer)
   const values = (data.values ?? "")
     .split(",")
     .map((value) => value.trim())
@@ -38,6 +42,7 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         label={t("settings.inventory.identifier")}
         value={data.identifier}
       />
+      <Field label={t("settings.inventory.mainValue")} value={data.mainValue} />
       {values.length > 0 && (
         <Field label={t("settings.inventory.values")}>
           <List data={values} contentFn={(value) => value} />
@@ -52,20 +57,48 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
           value={data[key]}
         />
       ))}
-      {data.image && (
+      {data.rationale && (
+        <Field label={t("settings.inventory.rationale")}>
+          {data.rationale}
+        </Field>
+      )}
+      {props.isOpen && data.image && (
         <figure className="my-2">
           <a href={data.image} target="_blank" rel="noreferrer">
             <img
               className="img-fluid rounded"
               loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={(event) => {
+                event.currentTarget.hidden = true
+              }}
               src={data.image}
               alt={data.name}
             />
           </a>
           <figcaption className="small">
-            {t("settings.inventory.photo")}
+            {isEtelaPohjanmaa ? (
+              <a href={data.image} target="_blank" rel="noreferrer">
+                {t("settings.inventory.etelaPohjanmaaPhoto")}
+              </a>
+            ) : (
+              t("settings.inventory.photo")
+            )}
           </figcaption>
         </figure>
+      )}
+      {data.reports?.map((url, index, reports) => (
+        <InventoryLink key={url} href={url}>
+          {t("settings.inventory.openReport", {
+            number: reports.length > 1 ? ` ${index + 1}` : ""
+          })}
+        </InventoryLink>
+      ))}
+      {isEtelaPohjanmaa && (
+        <InventoryLink href="https://epliitto.fi/kulttuuriympariston-teemakartta/">
+          {t("settings.inventory.openThemeMap")}
+        </InventoryLink>
       )}
       {data.card && (
         <InventoryLink href={data.card}>

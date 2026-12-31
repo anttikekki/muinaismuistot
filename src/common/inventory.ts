@@ -9,7 +9,10 @@ export const inventoryColors = {
   [Layer.KioskiSites]: "#00786e",
   [Layer.KioskiAreas]: "#006256",
   [Layer.EskuSites]: "#7845af",
-  [Layer.EskuAreas]: "#603488"
+  [Layer.EskuAreas]: "#603488",
+  [Layer.EtelaPohjanmaaSites]: "#b04612",
+  [Layer.EtelaPohjanmaaAreas]: "#9d3e12",
+  [Layer.EtelaPohjanmaaRoads]: "#73301b"
 }
 
 export type InventoryFeature = Feature<
@@ -32,6 +35,9 @@ export type InventoryFeature = Feature<
     inventoryDate?: string
     image?: string
     card?: string
+    mainValue?: string
+    rationale?: string
+    reports?: string[]
   }
 > &
   FeatureSupplementaryData & { id: string }
@@ -51,12 +57,97 @@ function decodeText(value: string) {
   return decoded.includes("�") ? value : decoded
 }
 
+export function isEtelaPohjanmaaLayer(layer: Layer) {
+  return (
+    layer === Layer.EtelaPohjanmaaSites ||
+    layer === Layer.EtelaPohjanmaaAreas ||
+    layer === Layer.EtelaPohjanmaaRoads
+  )
+}
+
+// The three ArcGIS layers use different field names, including truncated names.
+function readEtelaPohjanmaa(
+  feature: Feature,
+  inventoryLayer: Layer
+): InventoryFeature[] {
+  const p = feature.properties
+  if (!p || feature.id == null || !feature.geometry) return []
+  const text = (...fields: unknown[]) =>
+    fields
+      .map((value) => (typeof value === "string" ? value.trim() : ""))
+      .find((value) => value && value.toLowerCase() !== "null")
+  const name = text(p.kohteenNimi, p.kohteenNim, p.kohteenN_1)
+  if (!name) return []
+  const reports = [
+    p.linkkiSelvitys,
+    p.linkkiSelvitys1,
+    p.linkkiSe_1,
+    p.Linkki2_U,
+    p.linkkiSelv,
+    p.linkki
+  ]
+    .map((value) => text(value)?.replace(/\.pdff(?=#|$)/i, ".pdf"))
+    .filter(
+      (url): url is string =>
+        !!url &&
+        /^https:\/\/(?:epliitto\.fi|www\.obotnia\.fi)\/[^?#]+\.pdf(?:#page=\d+)?$/i.test(
+          url
+        )
+    )
+  const photo = text(p.kuvanURL, p.kuvanURL_U, p.Kuva)
+  const rationale = [
+    p.arvojenPerustelu,
+    p.ArvojenPerustelu,
+    p.arvojenP_1,
+    p.ArvojenP_2,
+    p.ArvojenP_3
+  ]
+    .map((value) => text(value))
+    .filter(Boolean)
+    .join(" ")
+  return [
+    {
+      type: "Feature",
+      id: `${inventoryLayer}.${feature.id}`,
+      geometry: feature.geometry,
+      models: [],
+      maisemanMuisti: [],
+      properties: {
+        inventoryLayer,
+        name,
+        municipality: text(p.KUNTA, p.Kunta, p.CONCATENAT),
+        type: text(p.Aluetyyppi, p.Aluetyyp_1),
+        mainValue: text(
+          p.Tarkein_arvoperuste,
+          p.Paa_arvo_U,
+          p.Paa_arvotusperuste
+        ),
+        values: text(p.Arvot, p.Arvot_U),
+        rationale:
+          rationale && p.arvojenP_1 && !/[.!?…]$/.test(rationale)
+            ? rationale + "…"
+            : rationale,
+        reports: [...new Set(reports)],
+        image:
+          photo &&
+          /^https:\/\/etelapohjanmaa\.maps\.arcgis\.com\/sharing\/rest\/content\/items\/[a-f0-9]{32}\/data$/i.test(
+            photo
+          )
+            ? photo
+            : undefined
+      }
+    }
+  ]
+}
+
 export function readInventoryFeature(
   feature: Feature,
   inventoryLayer: Layer
 ): InventoryFeature[] {
   const p = feature.properties
   if (!p) return []
+  if (isEtelaPohjanmaaLayer(inventoryLayer))
+    return readEtelaPohjanmaa(feature, inventoryLayer)
   const geometry = p.aluerajaus ?? feature.geometry
   const id = p.id ?? p.kohdetunnu ?? p.aluetunnus
   if (!geometry?.coordinates?.length || id == null) return []

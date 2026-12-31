@@ -186,6 +186,11 @@ export const initialSettings: Settings = {
     opacity: 1,
     enabled: false
   },
+  etelaPohjanmaa: {
+    selectedLayers: Object.values(inventoryLayers.etelaPohjanmaa),
+    opacity: 1,
+    enabled: false
+  },
   uusimaa: {
     selectedLayers: Object.values(UusimaaLayer),
     opacity: 1,

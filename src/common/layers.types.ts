@@ -16,6 +16,7 @@ export enum LayerGroup {
   Mip = "mip",
   Kioski = "kioski",
   Esku = "esku",
+  EtelaPohjanmaa = "etelaPohjanmaa",
   Uusimaa = "Uusimaa",
   SatakuntaHeritage = "SatakuntaHeritage",
   Helsinki = "Helsinki",
@@ -242,7 +243,10 @@ export enum InventoryLayer {
   KioskiSites = "kioskiSites",
   KioskiAreas = "kioskiAreas",
   EskuSites = "eskuSites",
-  EskuAreas = "eskuAreas"
+  EskuAreas = "eskuAreas",
+  EtelaPohjanmaaSites = "etelaPohjanmaaSites",
+  EtelaPohjanmaaAreas = "etelaPohjanmaaAreas",
+  EtelaPohjanmaaRoads = "etelaPohjanmaaRoads"
 }
 
 export const inventoryLayers = {
@@ -252,10 +256,20 @@ export const inventoryLayers = {
     valueAreas: InventoryLayer.MipValueAreas
   },
   kioski: { sites: InventoryLayer.KioskiSites, areas: InventoryLayer.KioskiAreas },
-  esku: { sites: InventoryLayer.EskuSites, areas: InventoryLayer.EskuAreas }
+  esku: { sites: InventoryLayer.EskuSites, areas: InventoryLayer.EskuAreas },
+  etelaPohjanmaa: {
+    sites: InventoryLayer.EtelaPohjanmaaSites,
+    roads: InventoryLayer.EtelaPohjanmaaRoads,
+    areas: InventoryLayer.EtelaPohjanmaaAreas
+  }
 } as const
 
-export const inventoryGroups = [LayerGroup.Mip, LayerGroup.Kioski, LayerGroup.Esku] as const
+export const inventoryGroups = [
+  LayerGroup.Mip,
+  LayerGroup.Kioski,
+  LayerGroup.Esku,
+  LayerGroup.EtelaPohjanmaa
+] as const
 export type InventoryGroup = (typeof inventoryGroups)[number]
 
 export enum UusimaaLayer {

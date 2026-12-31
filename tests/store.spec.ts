@@ -43,6 +43,7 @@ test("layer visibility changes only the requested group", () => {
     [LayerGroup.Mip]: (s: Settings) => s.mip,
     [LayerGroup.Kioski]: (s: Settings) => s.kioski,
     [LayerGroup.Esku]: (s: Settings) => s.esku,
+    [LayerGroup.EtelaPohjanmaa]: (s: Settings) => s.etelaPohjanmaa,
     [LayerGroup.Uusimaa]: (s: Settings) => s.uusimaa,
     [LayerGroup.SatakuntaHeritage]: (s: Settings) => s.satakuntaHeritage,
     [LayerGroup.Espoo]: (s: Settings) => s.espoo,
