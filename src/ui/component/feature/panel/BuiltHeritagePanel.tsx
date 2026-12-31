@@ -2,6 +2,7 @@ import { InventoryLayer } from "../../../../common/layers.types"
 import { getInventoryType } from "../../../../common/util/featureParsers/inventory"
 import { useTranslation } from "react-i18next"
 import {
+  isKeskiPohjanmaaLayer,
   isEtelaPohjanmaaLayer,
   isEtelaKarjalaLayer,
   type InventoryDetail,
@@ -51,6 +52,7 @@ interface Props extends FeatureCollapsePanelCommonExternalProps {
 export function BuiltHeritagePanel({ feature, ...props }: Props) {
   const { t, i18n } = useTranslation()
   const data = feature.properties
+  const isKeskiPohjanmaa = isKeskiPohjanmaaLayer(data.inventoryLayer)
   const isEtelaKarjala = isEtelaKarjalaLayer(data.inventoryLayer)
   const isEtelaPohjanmaa = isEtelaPohjanmaaLayer(data.inventoryLayer)
   const significance =
@@ -131,7 +133,7 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         <Field
           key={key}
           label={
-            isEtelaKarjala && key === "project"
+            (isEtelaKarjala || isKeskiPohjanmaa) && key === "project"
               ? t("settings.inventory.siteSource")
               : t(`settings.inventory.${key}`)
           }
@@ -198,19 +200,22 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
           </figcaption>
         </figure>
       )}
-      {data.reports?.map((url, index, reports) => (
-        <InventoryLink key={url} href={url}>
-          {isEtelaKarjala
+      {data.reports?.map((url, index, reports) => {
+        const label = isKeskiPohjanmaa
+          ? t("settings.inventory.planReport", { page: url.split("#page=")[1] })
+          : isEtelaKarjala
             ? t("settings.inventory.etelaKarjalaReport")
             : data.reportPage
-              ? t("settings.inventory.downloadReport", {
-                  page: data.reportPage
-                })
+              ? t("settings.inventory.downloadReport", { page: data.reportPage })
               : t("settings.inventory.openReport", {
                   number: reports.length > 1 ? ` ${index + 1}` : ""
-                })}
-        </InventoryLink>
-      ))}
+                })
+        return (
+          <InventoryLink key={url} href={url}>
+            {label}
+          </InventoryLink>
+        )
+      })}
       {isEtelaPohjanmaa && (
         <InventoryLink href="https://epliitto.fi/kulttuuriympariston-teemakartta/">
           {t("settings.inventory.openThemeMap")}

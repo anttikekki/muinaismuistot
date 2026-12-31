@@ -20,6 +20,7 @@ export enum LayerGroup {
   PohjoisSavo = "pohjoisSavo",
   Pirkanmaa = "pirkanmaa",
   Pohjanmaa = "pohjanmaa",
+  KeskiPohjanmaa = "keskiPohjanmaa",
   Kainuu = "kainuu",
   PohjoisKarjala = "pohjoisKarjala",
   EtelaKarjala = "etelaKarjala",
@@ -267,6 +268,9 @@ export enum InventoryLayer {
   AlandEnvironments = "alandEnvironments",
   AlandLandscapes = "alandLandscapes",
   PohjanmaaAreas = "pohjanmaaAreas",
+  KeskiPohjanmaaSites = "keskiPohjanmaaSites",
+  KeskiPohjanmaaRoutes = "keskiPohjanmaaRoutes",
+  KeskiPohjanmaaAreas = "keskiPohjanmaaAreas",
   KainuuSites = "kainuuSites",
   PohjoisKarjalaSites = "pohjoisKarjalaSites",
   PohjoisKarjalaAreas = "pohjoisKarjalaAreas",
@@ -309,6 +313,11 @@ export const inventoryLayers = {
     landscapes: InventoryLayer.AlandLandscapes
   },
   pohjanmaa: { areas: InventoryLayer.PohjanmaaAreas },
+  keskiPohjanmaa: {
+    sites: InventoryLayer.KeskiPohjanmaaSites,
+    routes: InventoryLayer.KeskiPohjanmaaRoutes,
+    areas: InventoryLayer.KeskiPohjanmaaAreas
+  },
   kainuu: { sites: InventoryLayer.KainuuSites },
   pohjoisKarjala: {
     sites: InventoryLayer.PohjoisKarjalaSites,
@@ -344,6 +353,7 @@ export const inventoryGroups = [
   LayerGroup.PohjoisSavo,
   LayerGroup.Pirkanmaa,
   LayerGroup.Pohjanmaa,
+  LayerGroup.KeskiPohjanmaa,
   LayerGroup.Kainuu,
   LayerGroup.PohjoisKarjala,
   LayerGroup.EtelaKarjala,

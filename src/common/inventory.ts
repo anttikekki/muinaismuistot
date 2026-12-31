@@ -22,6 +22,9 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.KeskiPohjanmaaSites]: "#704317",
+  [Layer.KeskiPohjanmaaRoutes]: "#9d4418",
+  [Layer.KeskiPohjanmaaAreas]: "#346d4b",
   [Layer.KainuuSites]: "#784094",
   [Layer.PohjoisKarjalaSites]: "#903838",
   [Layer.PohjoisKarjalaAreas]: "#14627b",
@@ -89,6 +92,14 @@ export type InventoryFeature = Feature<
   }
 > &
   FeatureSupplementaryData & { id: string }
+
+export function isKeskiPohjanmaaLayer(layer: Layer) {
+  return (
+    layer === Layer.KeskiPohjanmaaSites ||
+    layer === Layer.KeskiPohjanmaaRoutes ||
+    layer === Layer.KeskiPohjanmaaAreas
+  )
+}
 
 export function isInventoryFeature(
   feature: Feature

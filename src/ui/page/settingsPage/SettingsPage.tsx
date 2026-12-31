@@ -56,7 +56,7 @@ export const SettingsPage: React.FC = () => {
   }
   // Swedish uses both "i" and "på" before the region name.
   const regionName = (title: string) =>
-    title.replace(/^Byggnadsarv (i|på) /, "")
+    title.replace(/^(?:Byggnadsarv|Kulturmiljöer) (i|på) /, "")
   const sections = [
     {
       key: "base",

@@ -206,6 +206,11 @@ export const initialSettings: Settings = {
     opacity: 1,
     enabled: false
   },
+  keskiPohjanmaa: {
+    selectedLayers: Object.values(inventoryLayers.keskiPohjanmaa),
+    opacity: 1,
+    enabled: false
+  },
   kainuu: {
     selectedLayers: Object.values(inventoryLayers.kainuu),
     opacity: 1,

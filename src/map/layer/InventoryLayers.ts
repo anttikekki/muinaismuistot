@@ -12,6 +12,7 @@ import {
   isInventoryFeature,
   arcgisServices,
   isArcGISLayer,
+  isKeskiPohjanmaaLayer,
   isKymenlaaksoLayer,
   isPohjoisKarjalaLayer,
   isEtelaKarjalaLayer,
@@ -35,6 +36,12 @@ const municipalLayers = (suffix: string) =>
     .map((town) => `mip_julkaisut:${town}_rakennusinventoinnit_${suffix}`)
     .join(",")
 const wfsNames = {
+  [Layer.KeskiPohjanmaaSites]:
+    "hame_keski_pohjanmaa:keski_pohjanmaa_yhdelma_pisteet",
+  [Layer.KeskiPohjanmaaRoutes]:
+    "hame_keski_pohjanmaa:keski_pohjanmaa_yhdelma_viivat",
+  [Layer.KeskiPohjanmaaAreas]:
+    "hame_keski_pohjanmaa:keski_pohjanmaa_yhdelma_osa_alueet",
   [Layer.KainuuSites]: "hame_kainuu:Pisteet",
   [Layer.MipSites]:
     "mip_julkaisut:Rakennetun ympäristön kohdeinventoinnit Varsinais-Suomessa kiinteisto",
@@ -79,6 +86,10 @@ function inventoryUrl(layer: Layer, filter: Record<string, string>) {
     srsName: "EPSG:3067",
     ...filter
   })
+  if (isKeskiPohjanmaaLayer(layer)) {
+    params.set("cql_filter", "kaavaTunnus='m16004' AND kuvaus LIKE 'Maakun%'")
+    return `https://geoserver.lounaistieto.fi/geoserver/hame_keski_pohjanmaa/ows?${params}`
+  }
   if (layer === Layer.KainuuSites) {
     params.set("cql_filter", "kaavaMerkL IN ('rh/m','mkh')")
     return `https://geoserver.lounaistieto.fi/geoserver/hame_kainuu/ows?${params}`
@@ -99,9 +110,10 @@ async function fetchInventory(
   const data: FeatureCollection = await response.json()
   if (!Array.isArray(data.features))
     throw new Error(`Invalid inventory response for ${layer}`)
-  const records = data.features.flatMap((item) =>
-    readInventoryFeature(item, layer)
-  )
+  const read = isKeskiPohjanmaaLayer(layer)
+    ? (await import("./keskiPohjanmaaReport")).readKeskiPohjanmaaFeature
+    : readInventoryFeature
+  const records = data.features.flatMap((item) => read(item, layer))
   return [...new Map(records.map((record) => [record.id, record])).values()]
 }
 
@@ -324,6 +336,7 @@ export class InventoryLayers {
               item.properties.name.toLowerCase().includes(query) ||
               item.properties.siteId?.toLowerCase() === query ||
               ((this.region === "alandHeritage" ||
+                this.region === "keskiPohjanmaa" ||
                 this.region === "kainuu" ||
                 this.region === "pohjoisKarjala" ||
                 this.region === "etelaKarjala" ||

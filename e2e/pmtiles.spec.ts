@@ -322,16 +322,16 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaKarjala etelaPohjanmaa esku kainuu kantaHame kioski kymenlaakso pirkanmaa pohjanmaa pohjoisKarjala pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
-    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kainuu kymenlaakso kioski pohjoisKarjala pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage etelaKarjala esku etelaPohjanmaa alandHeritage pohjanmaa"],
-    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski kainuu kantaHame kymenlaakso pohjoisKarjala pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaKarjala etelaPohjanmaa esku mip uusimaaHeritage"]
+    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaKarjala etelaPohjanmaa esku kainuu kantaHame keskiPohjanmaa kioski kymenlaakso pirkanmaa pohjanmaa pohjoisKarjala pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
+    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kainuu kymenlaakso kioski keskiPohjanmaa pohjoisKarjala pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage etelaKarjala esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski keskiPohjanmaa kainuu kantaHame kymenlaakso pohjoisKarjala pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaKarjala etelaPohjanmaa esku mip uusimaaHeritage"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
     await page.locator("#map-button-settings button").click()
     await page.getByRole("button", { name: heading }).click()
     const switches = page.locator(".layer-panel-header input:visible")
-    await expect(switches).toHaveCount(17)
+    await expect(switches).toHaveCount(18)
     expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
       .toEqual(order.split(" ").map(id => "switch-" + id))
   }
@@ -351,7 +351,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/17")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/18")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -779,7 +779,7 @@ test("all building datasets can be toggled together without changing Satakunta o
   await sites.uncheck()
   await expect(all).not.toBeChecked()
   await all.check()
-  await expect(badge).toHaveText("17/17")
+  await expect(badge).toHaveText("18/18")
   await expect(sites).not.toBeChecked()
   await expect(page).toHaveURL(/pohjoisKarjalaEnabled=/)
   await page.reload()
@@ -787,7 +787,7 @@ test("all building datasets can be toggled together without changing Satakunta o
   await buildings.click()
   await expect(all).toBeChecked()
   await all.uncheck()
-  await expect(badge).toHaveText("0/17")
+  await expect(badge).toHaveText("0/18")
   await expect(page.locator("#switch-heritage")).not.toBeChecked()
   await history.click()
   await expect(overlays).toBeChecked()
@@ -863,4 +863,43 @@ test("Kainuu loads regional WFS points on demand and translates the survey crite
   await expect(page.getByText("Rakennushistoriallinen arvo", { exact: true })).toBeVisible()
   await expect(page.getByText("Visuaalinen arvo sekä identiteetti- ja symbolimerkitykset")).toBeVisible()
   await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /_2018\.pdf#page=23$/)
+})
+
+test("Central Ostrobothnia loads three regional layers on demand and links to the plan", async ({ page }) => {
+  const requests: string[] = []
+  await page.route("**/geoserver/hame_keski_pohjanmaa/ows?*", async route => {
+    const params = new URL(route.request().url()).searchParams
+    const name = params.get("typeName")?.split("yhdelma_")[1] ?? ""
+    requests.push(name)
+    expect(params.get("cql_filter")).toBe("kaavaTunnus='m16004' AND kuvaus LIKE 'Maakun%'")
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: name === "pisteet" ? [{
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [316503, 7085232] },
+        bbox: [316503, 7085232, 316503, 7085232],
+        properties: {
+          kaavaTunnus: "m16004",
+          kohdeTunnus: "m16004pi529",
+          kuvaus: "Maakunnallisesti tai seudullisesti merkittävä rakennettu kulttuuriympäristö"
+        }
+      }] : []
+    } })
+  })
+  await page.goto("/#lang=fi&center=316503,7085232&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  const toggle = page.locator("#switch-keskiPohjanmaa")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toEqual([])
+  await toggle.check()
+  await expect.poll(() => [...requests].sort()).toEqual(["osa_alueet", "pisteet", "viivat"])
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("Räbbin taloryhmä", { exact: true }).first()).toBeVisible()
+  await expect(page.getByText(/Sigma Konsultit/)).toBeVisible()
+  const link = page.locator(".external-service-alert a")
+  await expect(link).toHaveText("Avaa kaavaselostus (PDF, s. 49)")
+  await expect(link).toHaveAttribute("href", /vahvistettu22062016.pdf#page=49$/)
 })

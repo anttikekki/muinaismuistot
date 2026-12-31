@@ -344,6 +344,25 @@ export const fields = [
     opacity(LayerGroup.Pohjanmaa)
   ),
   field(
+    "keskiPohjanmaaLayer",
+    (s) => s.keskiPohjanmaa.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.KeskiPohjanmaa,
+        layers
+      })
+  ),
+  field(
+    "keskiPohjanmaaEnabled",
+    (s) => s.keskiPohjanmaa.enabled,
+    enable(LayerGroup.KeskiPohjanmaa)
+  ),
+  field(
+    "keskiPohjanmaaOpacity",
+    (s) => s.keskiPohjanmaa.opacity,
+    opacity(LayerGroup.KeskiPohjanmaa)
+  ),
+  field(
     "kainuuLayer",
     (s) => s.kainuu.selectedLayers,
     (layers) =>

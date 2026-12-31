@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
 import { uusimaaReport } from "../src/map/layer/uusimaaReport"
+import { readKeskiPohjanmaaFeature } from "../src/map/layer/keskiPohjanmaaReport"
 import { addKainuuReport } from "../src/map/layer/kainuuReport"
 import { addPohjoisKarjalaReport } from "../src/map/layer/pohjoisKarjalaReport"
 import { addEtelaKarjalaReport } from "../src/map/layer/etelaKarjalaReport"
@@ -445,4 +446,31 @@ test("Kainuu matches the 2018 survey only for known plan IDs and names", () => {
   expect(extra.properties.municipality).toBe("Kuhmo")
   expect(extra.properties.reports).toBeUndefined()
   expect(read("m18001pi337", name, "rh/v")).toEqual([])
+})
+
+test("Central Ostrobothnia checks plan IDs and locations before linking unnamed WFS features", () => {
+  const area: import("geojson").Feature = {
+    type: "Feature",
+    geometry: { type: "MultiPolygon", coordinates: [] },
+    bbox: [329588, 7035502, 341300, 7057300],
+    properties: {
+      kaavaTunnus: "m16004",
+      kohdeTunnus: "m16004os50",
+      kuvaus: "Maakunnallisesti tai seudullisesti arvokas maisema-alue",
+      SHAPE_Area: 45600000
+    }
+  }
+  const layer = Layer.KeskiPohjanmaaAreas
+  const [record] = readKeskiPohjanmaaFeature(area, layer)
+  expect(record.properties).toMatchObject({
+    name: "Perhonjoen kulttuurimaisema",
+    municipality: "Kaustinen, Veteli",
+    areaHa: 4560,
+    reports: [expect.stringMatching(/#page=48$/), expect.stringMatching(/#page=51$/)]
+  })
+  expect(readKeskiPohjanmaaFeature({ ...area, bbox: [0, 0, 1, 1] }, layer)).toEqual([])
+  expect(readKeskiPohjanmaaFeature({
+    ...area,
+    properties: { ...area.properties, kuvaus: "Valtakunnallisesti arvokas maisema-alue" }
+  }, layer)).toEqual([])
 })
