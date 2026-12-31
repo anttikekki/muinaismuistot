@@ -539,6 +539,11 @@ test("Regional inventories preserve visibility, layer selections and opacity ind
     pirkanmaa: { ...initialSettings.pirkanmaa, enabled: true },
     uusimaaHeritage: { ...initialSettings.uusimaaHeritage, enabled: true },
     paijatHame: { ...initialSettings.paijatHame, enabled: true, opacity: 0.6 },
+    etelaKarjala: {
+      enabled: true,
+      selectedLayers: initialSettings.etelaKarjala.selectedLayers.slice(1),
+      opacity: 0.6
+    },
     kymenlaakso: {
       enabled: true,
       selectedLayers: initialSettings.kymenlaakso.selectedLayers.slice(1),

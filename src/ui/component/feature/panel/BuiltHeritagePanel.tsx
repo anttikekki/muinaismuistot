@@ -3,6 +3,7 @@ import { getInventoryType } from "../../../../common/util/featureParsers/invento
 import { useTranslation } from "react-i18next"
 import {
   isEtelaPohjanmaaLayer,
+  isEtelaKarjalaLayer,
   type InventoryDetail,
   type InventoryFeature
 } from "../../../../common/inventory"
@@ -50,6 +51,7 @@ interface Props extends FeatureCollapsePanelCommonExternalProps {
 export function BuiltHeritagePanel({ feature, ...props }: Props) {
   const { t, i18n } = useTranslation()
   const data = feature.properties
+  const isEtelaKarjala = isEtelaKarjalaLayer(data.inventoryLayer)
   const isEtelaPohjanmaa = isEtelaPohjanmaaLayer(data.inventoryLayer)
   const significance =
     data.significance &&
@@ -121,7 +123,11 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
       ).map((key) => (
         <Field
           key={key}
-          label={t(`settings.inventory.${key}`)}
+          label={
+            isEtelaKarjala && key === "project"
+              ? t("settings.inventory.siteSource")
+              : t(`settings.inventory.${key}`)
+          }
           value={data[key]}
         />
       ))}
@@ -187,11 +193,15 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
       )}
       {data.reports?.map((url, index, reports) => (
         <InventoryLink key={url} href={url}>
-          {data.reportPage
-            ? t("settings.inventory.downloadReport", { page: data.reportPage })
-            : t("settings.inventory.openReport", {
-                number: reports.length > 1 ? ` ${index + 1}` : ""
-              })}
+          {isEtelaKarjala
+            ? t("settings.inventory.etelaKarjalaReport")
+            : data.reportPage
+              ? t("settings.inventory.downloadReport", {
+                  page: data.reportPage
+                })
+              : t("settings.inventory.openReport", {
+                  number: reports.length > 1 ? ` ${index + 1}` : ""
+                })}
         </InventoryLink>
       ))}
       {isEtelaPohjanmaa && (
@@ -201,7 +211,9 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
       )}
       {data.card && (
         <InventoryLink href={data.card}>
-          {t("settings.inventory.card")}
+          {isEtelaKarjala
+            ? t("settings.inventory.etelaKarjalaRegister")
+            : t("settings.inventory.card")}
         </InventoryLink>
       )}
     </MapFeatureCollapsePanel>

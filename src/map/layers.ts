@@ -104,6 +104,11 @@ export function createLayers(
       settings,
       updateTileLoadingStatus
     ),
+    etelaKarjala: new InventoryLayers(
+      LayerGroup.EtelaKarjala,
+      settings,
+      updateTileLoadingStatus
+    ),
     kymenlaakso: new InventoryLayers(
       LayerGroup.Kymenlaakso,
       settings,

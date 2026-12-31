@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
 import { uusimaaReport } from "../src/map/layer/uusimaaReport"
+import { addEtelaKarjalaReport } from "../src/map/layer/etelaKarjalaReport"
 import { addKymenlaaksoReport } from "../src/map/layer/kymenlaaksoReport"
 import { addPohjoisPohjanmaaReport } from "../src/map/layer/pohjoisPohjanmaaReport"
 import { paijatHameCard } from "../src/common/paijatHameCard"
@@ -285,4 +286,78 @@ test("Kymenlaakso excludes unrelated plan entries and avoids uncertain links", (
     properties: { ...feature.properties, kaavaMerkL: "ma/kv" }
   }
   expect(readInventoryFeature(other, Layer.KymenlaaksoAreas)).toEqual([])
+})
+
+test("South Karelia limits plan features to regional heritage and trusted register links", () => {
+  const card =
+    "https://www.kyppi.fi/palveluikkuna/rapea/read/asp/r_kohde_det.aspx?KOHDE_ID=201511"
+  const feature: import("geojson").Feature = {
+    type: "Feature",
+    id: 43,
+    geometry: { type: "Point", coordinates: [536147, 6785463] },
+    properties: {
+      kaavaMerkL: "mky",
+      kohteenNimi: "Olkkolan kartano",
+      kohdeTunnus: "m09004pi43",
+      Lisatieto: card
+    }
+  }
+  const [site] = readInventoryFeature(feature, Layer.EtelaKarjalaSites)
+  addEtelaKarjalaReport(site)
+  expect(site.properties).toMatchObject({
+    municipality: "Savitaipale",
+    siteId: "m09004pi43",
+    reports: [expect.stringMatching(/Osa-5B_.*\.pdf#page=10$/)],
+    card
+  })
+  const [untrusted] = readInventoryFeature(
+    {
+      ...feature,
+      properties: { ...feature.properties, Lisatieto: "https://example.com/" }
+    },
+    Layer.EtelaKarjalaSites
+  )
+  expect(untrusted.properties.card).toBeUndefined()
+  expect(
+    readInventoryFeature(
+      { ...feature, properties: { ...feature.properties, kaavaMerkL: "vky" } },
+      Layer.EtelaKarjalaSites
+    )
+  ).toEqual([])
+})
+
+test("South Karelia preserves area and route measurements without guessing reports", () => {
+  const [area] = readInventoryFeature(
+    {
+      type: "Feature",
+      id: 3248,
+      geometry: { type: "Polygon", coordinates: [] },
+      properties: {
+        kaavaMerkL: "mky",
+        kohteenNimi: "Tykin alue ja Armilan koulukeskus",
+        Shape__Area: 179270
+      }
+    },
+    Layer.EtelaKarjalaAreas
+  )
+  addEtelaKarjalaReport(area)
+  expect(area.properties.areaHa).toBe(17.927)
+  expect(area.properties.reports?.[0]).toMatch(/Osa-5A_.*\.pdf#page=5$/)
+  const [road] = readInventoryFeature(
+    {
+      type: "Feature",
+      id: 2554,
+      geometry: { type: "LineString", coordinates: [] },
+      properties: {
+        kaavaMerkL: "mky",
+        kohteenNimi: "Miettiläntie",
+        Shape__Length: 13555
+      }
+    },
+    Layer.EtelaKarjalaRoutes
+  )
+  addEtelaKarjalaReport(road)
+  expect(road.properties.lengthM).toBe(13555)
+  expect(road.properties.municipality).toBe("Rautjärvi")
+  expect(road.properties.reports).toBeUndefined()
 })

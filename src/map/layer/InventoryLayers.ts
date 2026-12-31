@@ -13,6 +13,7 @@ import {
   arcgisServices,
   isArcGISLayer,
   isKymenlaaksoLayer,
+  isEtelaKarjalaLayer,
   inventoryColors,
   readInventoryFeature,
   type InventoryFeature
@@ -51,7 +52,11 @@ function inventoryUrl(layer: Layer, filter: Record<string, string>) {
     const service = arcgisServices[layer]
     const isKymenlaakso = isKymenlaaksoLayer(layer)
     const params = new URLSearchParams({
-      where: isKymenlaakso ? "kaavaMerkL='ma/km'" : "1=1",
+      where: isKymenlaakso
+        ? "kaavaMerkL='ma/km'"
+        : isEtelaKarjalaLayer(layer)
+          ? "kaavaMerkL='mky'"
+          : "1=1",
       outFields: isKymenlaakso ? "OBJECTID,kohteenNimi,kaavaMerkL,kuvaus" : "*",
       outSR: "3067",
       f: "geojson"
@@ -177,6 +182,14 @@ export class InventoryLayers {
         })
       return (await this.webMap).get(layer) ?? []
     }
+    if (this.region === "etelaKarjala") {
+      const [records, { addEtelaKarjalaReport }] = await Promise.all([
+        fetchInventory(layer, {}),
+        import("./etelaKarjalaReport")
+      ])
+      for (const record of records) addEtelaKarjalaReport(record)
+      return records
+    }
     if (this.region === "kymenlaakso") {
       const [records, { addKymenlaaksoReport }] = await Promise.all([
         fetchInventory(layer, {}),
@@ -288,6 +301,7 @@ export class InventoryLayers {
               item.properties.name.toLowerCase().includes(query) ||
               item.properties.siteId?.toLowerCase() === query ||
               ((this.region === "alandHeritage" ||
+                this.region === "etelaKarjala" ||
                 this.region === "kymenlaakso" ||
                 this.region === "pohjoisPohjanmaa") &&
                 [

@@ -322,16 +322,16 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaPohjanmaa esku kantaHame kioski kymenlaakso pirkanmaa pohjanmaa pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
-    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kymenlaakso kioski pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
-    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski kantaHame kymenlaakso pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
+    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaKarjala etelaPohjanmaa esku kantaHame kioski kymenlaakso pirkanmaa pohjanmaa pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
+    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kymenlaakso kioski pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage etelaKarjala esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski kantaHame kymenlaakso pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaKarjala etelaPohjanmaa esku mip uusimaaHeritage"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
     await page.locator("#map-button-settings button").click()
     await page.getByRole("button", { name: heading }).click()
     const switches = page.locator(".layer-panel-header input:visible")
-    await expect(switches).toHaveCount(14)
+    await expect(switches).toHaveCount(15)
     expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
       .toEqual(order.split(" ").map(id => "switch-" + id))
   }
@@ -351,7 +351,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/14")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/15")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -720,4 +720,42 @@ test("Kymenlaakso loads only regional heritage and displays the PDF page", async
   await expect(link).toHaveText("Lataa selvitys (PDF, s. 50)")
   await expect(link).toHaveAttribute("href", /2026#page=50$/)
   expect(requests).toHaveLength(2)
+})
+
+test("South Karelia loads the three regional layers on demand and shows source links", async ({ page }) => {
+  const requests: string[] = []
+  const card = "https://www.kyppi.fi/palveluikkuna/rapea/read/asp/r_kohde_det.aspx?KOHDE_ID=201511"
+  await page.route("**/EKMK20240LuonnosAGOLIIN_12_2026/FeatureServer/*/query?*", async route => {
+    const url = new URL(route.request().url())
+    expect(url.searchParams.get("where")).toBe("kaavaMerkL='mky'")
+    const layer = url.pathname.split("/").at(-2) ?? ""
+    requests.push(layer)
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: layer === "2" ? [{
+        type: "Feature",
+        id: 43,
+        geometry: { type: "Point", coordinates: [536147,6785463] },
+        properties: { kaavaMerkL: "mky", kohteenNimi: "Olkkolan kartano", Lisatieto: card, lahde: "EKMK 2011" }
+      }] : []
+    } })
+  })
+  await page.goto("/#lang=fi&center=536147,6785463&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  const toggle = page.locator("#switch-etelaKarjala")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toEqual([])
+  await toggle.check()
+  await expect.poll(() => [...requests].sort()).toEqual(["2", "3", "4"])
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("Savitaipale", { exact: true })).toBeVisible()
+  await expect(page.getByText("Kohdetiedon lähde", { exact: true })).toBeVisible()
+  const links = page.locator(".external-service-alert a")
+  await expect(links).toHaveText(["Avaa vuoden 2008 selvitys (PDF)", "Avaa rakennusperintörekisterissä"])
+  await expect(links.first()).toHaveAttribute("href", /Osa-5B_.*\.pdf#page=10$/)
+  await expect(links.last()).toHaveAttribute("href", card)
+  expect(requests).toHaveLength(3)
 })

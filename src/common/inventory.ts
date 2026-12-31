@@ -22,6 +22,9 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.EtelaKarjalaSites]: "#9d3f66",
+  [Layer.EtelaKarjalaRoutes]: "#914811",
+  [Layer.EtelaKarjalaAreas]: "#03695d",
   [Layer.KymenlaaksoSites]: "#9d3e13",
   [Layer.KymenlaaksoAreas]: "#306b82",
   [Layer.PohjoisPohjanmaaAreas]: "#75518f",
@@ -144,7 +147,21 @@ export function isKymenlaaksoLayer(layer: Layer) {
   return layer === Layer.KymenlaaksoSites || layer === Layer.KymenlaaksoAreas
 }
 
+const etelaKarjala =
+  "https://services-eu1.arcgis.com/SQ1Ia83RjrWo1L7w/arcgis/rest/services/EKMK20240LuonnosAGOLIIN_12_2026/FeatureServer"
+
+export function isEtelaKarjalaLayer(layer: Layer) {
+  return (
+    layer === Layer.EtelaKarjalaSites ||
+    layer === Layer.EtelaKarjalaAreas ||
+    layer === Layer.EtelaKarjalaRoutes
+  )
+}
+
 export const arcgisServices = {
+  [Layer.EtelaKarjalaSites]: etelaKarjala + "/2",
+  [Layer.EtelaKarjalaAreas]: etelaKarjala + "/3",
+  [Layer.EtelaKarjalaRoutes]: etelaKarjala + "/4",
   [Layer.KymenlaaksoSites]: kymenlaakso + "/1",
   [Layer.KymenlaaksoAreas]: kymenlaakso + "/3",
   [Layer.PohjoisPohjanmaaAreas]: pohjoisPohjanmaa + "/36",
@@ -255,6 +272,54 @@ function readArcGIS(
     fields
       .map((value) => (typeof value === "string" ? value.trim() : ""))
       .find((value) => value && value.toLowerCase() !== "null")
+  if (isEtelaKarjalaLayer(inventoryLayer)) {
+    const name = text(p.kohteenNimi)
+    if (!name || p.kaavaMerkL !== "mky") return []
+    const info = text(p.Lisatieto)
+    const source = text(p.lahde)
+    const card =
+      info &&
+      /^https:\/\/www\.kyppi\.fi\/palveluikkuna\/rapea\/read\/asp\/r_kohde_det\.aspx\?KOHDE_ID=\d+$/.test(
+        info
+      )
+        ? info
+        : undefined
+    const description = text(p.kuvaus)
+    return [
+      {
+        type: "Feature",
+        id: `${inventoryLayer}.${feature.id}`,
+        geometry: feature.geometry,
+        models: [],
+        maisemanMuisti: [],
+        properties: {
+          inventoryLayer,
+          name,
+          siteId: text(p.kohdeTunnus),
+          project: source?.startsWith("EK Museo/ Kioski")
+            ? "Etelä-Karjalan museo"
+            : source
+                ?.replace("EKMK 2011", "Etelä-Karjalan maakuntakaava 2011")
+                .replace("2008/ ", "2008, ")
+                .replace("2022-2024", "2022–2024"),
+          summary: description?.startsWith("Rakennussuojelukohde")
+            ? description
+            : info?.startsWith("Saimaa Geopark")
+              ? info
+              : undefined,
+          areaHa:
+            inventoryLayer === Layer.EtelaKarjalaAreas && p.Shape__Area > 0
+              ? p.Shape__Area / 10000
+              : undefined,
+          lengthM:
+            inventoryLayer === Layer.EtelaKarjalaRoutes && p.Shape__Length > 0
+              ? p.Shape__Length
+              : undefined,
+          card
+        }
+      }
+    ]
+  }
   if (isKymenlaaksoLayer(inventoryLayer)) {
     const name = text(p.kohteenNimi)?.replace(/\s+/g, " ")
     if (!name || p.kaavaMerkL !== "ma/km") return []
