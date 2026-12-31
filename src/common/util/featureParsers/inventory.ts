@@ -1,12 +1,15 @@
 import type { TFunction } from "i18next"
+import { InventoryLayer } from "../../layers.types"
 import type { InventoryFeature } from "../../inventory"
 
 // Åland combines Swedish terms in one field. Commas after a hyphen
 // belong to a compound such as "odlings-, hag-, betesmark".
 export function getInventoryType(
   t: TFunction,
-  { aland, type }: InventoryFeature["properties"]
+  { aland, type, inventoryLayer }: InventoryFeature["properties"]
 ) {
+  if (inventoryLayer === InventoryLayer.PaijatHameAreas && type)
+    return t(`data.paijatHameTypes.${type}`, type)
   if (!aland || !type) return type
   const translated = type
     .replace(/\s+/g, " ")

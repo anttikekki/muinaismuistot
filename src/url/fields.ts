@@ -344,6 +344,25 @@ export const fields = [
     opacity(LayerGroup.Pohjanmaa)
   ),
   field(
+    "paijatHameLayer",
+    (s) => s.paijatHame.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.PaijatHame,
+        layers
+      })
+  ),
+  field(
+    "paijatHameEnabled",
+    (s) => s.paijatHame.enabled,
+    enable(LayerGroup.PaijatHame)
+  ),
+  field(
+    "paijatHameOpacity",
+    (s) => s.paijatHame.opacity,
+    opacity(LayerGroup.PaijatHame)
+  ),
+  field(
     "uusimaaHeritageLayer",
     (s) => s.uusimaaHeritage.selectedLayers,
     (layers) =>

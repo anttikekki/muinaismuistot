@@ -320,16 +320,16 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisSavo heritage uusimaaHeritage mip"],
-    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo uusimaaHeritage heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
-    ["en", /^Built heritage/, "alandHeritage kioski kantaHame pohjoisSavo pohjanmaa pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
+    ["fi", /^Rakennusperintö/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
+    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo uusimaaHeritage paijatHame heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage/, "alandHeritage kioski kantaHame pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
     await page.locator("#map-button-settings button").click()
     await page.getByRole("button", { name: heading }).click()
     const switches = page.locator(".layer-panel-header input:visible")
-    await expect(switches).toHaveCount(11)
+    await expect(switches).toHaveCount(12)
     expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
       .toEqual(order.split(" ").map(id => "switch-" + id))
   }
@@ -349,7 +349,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/11")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/12")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -611,5 +611,40 @@ test("Uusimaa heritage loads on activation and links to the area description", a
   await expect(page.getByText("Majakka ja merilinnoitteita.")).toBeVisible()
   await expect(page.getByText("Merenkulun historia.")).toBeVisible()
   await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /\.pdf#page=51$/)
+  expect(requests).toBe(1)
+})
+
+test("Päijät-Häme heritage loads on activation and links to the area description", async ({ page }) => {
+  let requests = 0
+  await page.route("**/FKyxmRjVML9mBaTR/arcgis/rest/services/*_PH/FeatureServer/0/query?*", async route => {
+    requests++
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: [{
+        type: "Feature",
+        id: 1,
+        geometry: { type: "Polygon", coordinates: [[[272200,6632800],[272340,6632800],[272340,6632930],[272200,6632930],[272200,6632800]]] },
+        properties: {
+          ALUE_NIMI: "Savisuon uudisasutusalue",
+          ALUE_ID: 80,
+          SIJAINTI: "Iitti",
+          ALUETYYPPI: "agraari"
+        }
+      }]
+    } })
+  })
+  await page.goto("/#lang=fi&center=272270,6632863&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  const toggle = page.locator("#switch-paijatHame")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toBe(0)
+  await toggle.check()
+  await expect.poll(() => requests).toBe(1)
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("Maatalous", { exact: true })).toBeVisible()
+  await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /Iitti\.pdf#page=37$/)
   expect(requests).toBe(1)
 })

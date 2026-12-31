@@ -1,3 +1,4 @@
+import { paijatHameCard } from "./paijatHameCard"
 import type { Feature, Geometry } from "geojson"
 import type { FeatureSupplementaryData } from "./featureSupplementaryData.types"
 import { InventoryLayer as Layer } from "./layers.types"
@@ -21,6 +22,7 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.PaijatHameAreas]: "#87580d",
   [Layer.UusimaaHeritageAreas]: "#a32e68",
   [Layer.KantaHameSites]: "#086ca0",
   [Layer.KantaHameRoutes]: "#433b89",
@@ -117,6 +119,8 @@ export const arcgisServices = {
     "https://services-eu1.arcgis.com/Wd6XGXvnPuLuEzzr/arcgis/rest/services/MKY__Maakunnallisesti_arvokkaat_rakennetut_kulttuuriympäristöt_PL_2016/FeatureServer/9",
   [Layer.UusimaaHeritageAreas]:
     "https://kartta.uudenmaanliitto.fi/arcgis/rest/services/AvoimetAineistot/Kulttuuriympäristöt/MapServer/1",
+  [Layer.PaijatHameAreas]:
+    "https://services3.arcgis.com/FKyxmRjVML9mBaTR/arcgis/rest/services/Maakunnallisesti_merkittävä_rakennettu_kulttuuriympäristö_PH/FeatureServer/0",
   [Layer.PohjanmaaAreas]:
     "https://services-eu1.arcgis.com/z24C2b6GIPePq4fS/arcgis/rest/services/Kulturmiljöobjektens_områdesavgränsning/FeatureServer/0",
   [Layer.KantaHameSites]: hame + "/KH_MRKY_2019_pisteet/FeatureServer/0",
@@ -216,6 +220,27 @@ function readArcGIS(
     fields
       .map((value) => (typeof value === "string" ? value.trim() : ""))
       .find((value) => value && value.toLowerCase() !== "null")
+  if (inventoryLayer === Layer.PaijatHameAreas) {
+    const name = text(p.ALUE_NIMI)
+    if (!name) return []
+    return [
+      {
+        type: "Feature",
+        id: `${inventoryLayer}.${feature.id}`,
+        geometry: feature.geometry,
+        models: [],
+        maisemanMuisti: [],
+        properties: {
+          inventoryLayer,
+          name,
+          municipality: text(p.SIJAINTI)?.replace(/1$/, ""),
+          type: text(p.ALUETYYPPI),
+          siteId: Number.isInteger(p.ALUE_ID) ? String(p.ALUE_ID) : undefined,
+          card: paijatHameCard(p.ALUE_ID)
+        }
+      }
+    ]
+  }
   const fi = text(p.kohteenNimi, p.kohteenNim, p.kohteenN_1, p.NIMI, p.Nimi)
   const sv = text(p.objektsNamn)
   const name = fi && sv && fi !== sv ? fi + " / " + sv : fi || sv

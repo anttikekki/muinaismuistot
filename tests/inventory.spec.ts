@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
 import { uusimaaReport } from "../src/map/layer/uusimaaReport"
+import { paijatHameCard } from "../src/common/paijatHameCard"
 import { readInventoryFeature } from "../src/common/inventory"
 import { InventoryLayer as Layer } from "../src/common/layers.types"
 
@@ -151,4 +152,34 @@ test("Uusimaa keeps descriptions, optional hectares and matching PDF pages", () 
     /\.pdf#page=102$/
   )
   expect(uusimaaReport("Helsingin edustan merimaisema")).toBeUndefined()
+})
+
+test("Päijät-Häme uses the survey ID for cards and cleans municipality suffixes", () => {
+  const [record] = readInventoryFeature(
+    {
+      type: "Feature",
+      id: 700,
+      geometry: { type: "Polygon", coordinates: [] },
+      properties: {
+        ALUE_NIMI: "Veljeskylän asuinalue",
+        ALUE_ID: 33,
+        SIJAINTI: "Heinola1",
+        ALUETYYPPI: "asuinalue"
+      }
+    },
+    Layer.PaijatHameAreas
+  )
+  expect(record.properties).toMatchObject({
+    name: "Veljeskylän asuinalue",
+    municipality: "Heinola",
+    type: "asuinalue",
+    siteId: "33",
+    card: expect.stringMatching(/Heinola\.pdf#page=23$/)
+  })
+  const cards = Array.from({ length: 210 }, (_, i) => paijatHameCard(i + 1))
+  expect(cards).not.toContain(undefined)
+  expect(new Set(cards).size).toBe(210)
+  expect(paijatHameCard(56)).toMatch(/Hollola\.pdf#page=30$/)
+  expect(paijatHameCard(175)).toMatch(/Orimattila\.pdf#page=52$/)
+  expect(paijatHameCard(211)).toBeUndefined()
 })
