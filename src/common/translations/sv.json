@@ -78,6 +78,7 @@
       "kymenlaakso": "<a href='https://www.kymenlaakso.fi/aluesuunnittelu/maakuntakaava/selvitykset-mkk' target='_blank' rel='noreferrer'>Kymmenedalens förbund</a> · Utkast till etapplandskapsplan 2060 · Utredning 2026",
       "etelaKarjala": "<a href='https://liitto.ekarjala.fi/maakuntasuunnittelu/luonto-ja-ymparisto/kulttuuriymparisto/' target='_blank' rel='noreferrer'>Södra Karelens förbund</a> · Utkast till landskapsplan 2040",
       "pohjoisKarjala": "<a href='https://www.pohjois-karjala.fi/vaihekaava1/' target='_blank' rel='noreferrer'>Norra Karelens landskapsförbund</a>",
+      "kainuu": "<a href='https://avoindata.suomi.fi/data/fi/dataset/kainuun-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame' target='_blank' rel='noreferrer'>Kajanalands förbund</a>",
       "pohjanmaa": "<a href='https://www.arcgis.com/home/item.html?id=dedcb3e213ae4d4b9a814cff33e2bda6' target='_blank' rel='noreferrer'>Österbottens förbund</a>",
       "kantaHame": "<a href='https://www.arcgis.com/apps/mapviewer/index.html?webmap=e8dca7f854974a16b2db8509c50e663e' target='_blank' rel='noreferrer'>Tavastlands förbund</a>",
       "uusimaa": "© Nylands förbund · <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>$t(settings.uusimaa.usage)</a>",
@@ -151,6 +152,7 @@
       "kymenlaakso": "<a href='https://www.kymenlaakso.fi/aluesuunnittelu/maakuntakaava/selvitykset-mkk' target='_blank' rel='noreferrer'>Kymmenedalens förbund</a>. Objekt, områden och beskrivningar från utkastet till etapplandskapsplan 2060. Länkarna går till kulturmiljöutredningen 2026. Ingen licens anges i gränssnittet. Kommunuppgifterna bygger på utredningen och Statistikcentralens kommungränser 2026 (1:1 000 000, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>).",
       "etelaKarjala": "<a href='https://liitto.ekarjala.fi/maakuntasuunnittelu/luonto-ja-ymparisto/kulttuuriymparisto/' target='_blank' rel='noreferrer'>Södra Karelens förbund</a>. Utkast till landskapsplan 2040. Regionalt betydelsefulla byggda kulturmiljöer, inklusive objekt från den kompletterande utredningen 2022–2024. PDF-länkarna går till landskaps- och kulturmiljöutredningen från 2008. Ingen licens anges i gränssnittet. Kommunuppgifterna bygger på Statistikcentralens kommungränser 2026 (1:1 000 000, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>).",
       "pohjoisKarjala": "<a href='https://www.pohjois-karjala.fi/vaihekaava1/' target='_blank' rel='noreferrer'>Norra Karelens landskapsförbund</a>. Byggda kulturmiljöer i landskapsplanesammanställningen. Uppgifterna och PDF-länkarna bygger på utredningen från 2014, kommunvisa objektkort och bilagan till planbeskrivningen för Heinävesi. Ingen licens anges i gränssnittet. Kommunerna har bestämts utifrån Statistikcentralens kommungränser 2026 (1:1 000 000, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>).",
+      "kainuu": "<a href='https://avoindata.suomi.fi/data/fi/dataset/kainuun-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame' target='_blank' rel='noreferrer'>Kajanalands förbund</a>. Objekt i landskapsplanesammanställningen (rh/m och mkh) via Lounaistieto, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>. Namnuppgifterna har kompletterats med uppgifter från utredningen från 2018, som också är källan till teman och värderingsgrunder.",
       "pohjanmaa": "<a href='https://www.arcgis.com/home/item.html?id=dedcb3e213ae4d4b9a814cff33e2bda6' target='_blank' rel='noreferrer'>Österbottens förbund</a>. Avgränsningar av byggda kulturmiljöer i landskapsplan 2040. Källan anger ingen öppen licens.",
       "kantaHame": "<a href='https://www.arcgis.com/apps/mapviewer/index.html?webmap=e8dca7f854974a16b2db8509c50e663e' target='_blank' rel='noreferrer'>Tavastlands förbund</a>. Regionalt betydelsefulla byggda kulturmiljöer (2019). Källan anger ingen öppen licens.",
       "uusimaa": "Objekt, vägar och områden som digitaliserats från Kungens kartverk (1776–1805) och det kungliga sjökortet (1791–1796) hämtas via <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Nylands förbunds</a> gränssnitt. Lägena är ungefärliga. $t(settings.uusimaa.usage). Utgivaren anger ingen särskild licens för kartverket.",
@@ -345,6 +347,8 @@
       "pohjoisKarjalaSites": "Regionalt betydelsefulla objekt",
       "pohjoisKarjalaAreas": "Regionalt betydelsefulla områden",
       "allDatasets": "Alla datamängder",
+      "kainuu": "Byggnadsarv i Kajanaland",
+      "kainuuSites": "Kulturhistoriskt värdefulla objekt av regional betydelse",
       "pohjanmaa": "Byggnadsarv i Österbotten",
       "kantaHame": "Byggnadsarv i Egentliga Tavastland",
       "pohjoisSavoModern": "Modern byggd kulturmiljö",
@@ -757,6 +761,26 @@
       "Asuinrakennukset": "Bostadshus",
       "Teollisuusympäristöt": "Industrimiljöer",
       "Muut kohteet": "Övriga objekt"
+    },
+    "kainuuTypes": {
+      "Kirkollishistoria": "Kyrkohistoria",
+      "Metsätalous": "Skogsbruk",
+      "Seuraintalot": "Föreningshus",
+      "Sivistyshistoria": "Bildningshistoria",
+      "Asuminen": "Boende",
+      "Matkailu ja vapaa-aika": "Turism och fritid",
+      "Kauppa": "Handel",
+      "Talonpoikaisrakentaminen": "Allmogebyggnader",
+      "Hallinto rajamaakunnassa": "Förvaltning i gränslandskapet",
+      "Teollisuus": "Industri",
+      "Liikenne": "Trafik",
+      "Terveydenhuolto": "Hälso- och sjukvård"
+    },
+    "kainuuValues": {
+      "H": "Historiskt värde",
+      "R": "Byggnadshistoriskt värde",
+      "M": "Landskapsvärde",
+      "I": "Visuellt värde samt identitets- och symbolvärden"
     },
     "pohjoisKarjalaTypes": {
       "Asemarakennukset": "Stationsbyggnader",

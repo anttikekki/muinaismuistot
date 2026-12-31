@@ -22,6 +22,7 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.KainuuSites]: "#784094",
   [Layer.PohjoisKarjalaSites]: "#903838",
   [Layer.PohjoisKarjalaAreas]: "#14627b",
   [Layer.EtelaKarjalaSites]: "#9d3f66",
@@ -506,6 +507,26 @@ export function readInventoryFeature(
   const p = feature.properties
   if (!p) return []
   if (isArcGISLayer(inventoryLayer)) return readArcGIS(feature, inventoryLayer)
+  if (inventoryLayer === Layer.KainuuSites) {
+    const name = p.kohteenNimi?.trim()
+    const siteId = p.kohdeTunnus?.trim()
+    if (
+      !name ||
+      !siteId ||
+      feature.geometry?.type !== "Point" ||
+      !["rh/m", "mkh"].includes(p.kaavaMerkL)
+    ) return []
+    return [
+      {
+        type: "Feature",
+        id: `${inventoryLayer}.${siteId}`,
+        geometry: feature.geometry,
+        models: [],
+        maisemanMuisti: [],
+        properties: { inventoryLayer, name, siteId }
+      }
+    ]
+  }
   const geometry = p.aluerajaus ?? feature.geometry
   const id = p.id ?? p.kohdetunnu ?? p.aluetunnus
   if (!geometry?.coordinates?.length || id == null) return []

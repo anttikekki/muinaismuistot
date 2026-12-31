@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
 import { uusimaaReport } from "../src/map/layer/uusimaaReport"
+import { addKainuuReport } from "../src/map/layer/kainuuReport"
 import { addPohjoisKarjalaReport } from "../src/map/layer/pohjoisKarjalaReport"
 import { addEtelaKarjalaReport } from "../src/map/layer/etelaKarjalaReport"
 import { addKymenlaaksoReport } from "../src/map/layer/kymenlaaksoReport"
@@ -412,4 +413,36 @@ test("North Karelia uses the separate Heinävesi appendix for Palokki", () => {
     areaHa: 1.5,
     reports: [expect.stringMatching(/Heinaveden-.*\.pdf#page=14$/)]
   })
+})
+
+test("Kainuu matches the 2018 survey only for known plan IDs and names", () => {
+  function read(kohdeTunnus: string, kohteenNimi: string, kaavaMerkL: string) {
+    return readInventoryFeature(
+      {
+        type: "Feature",
+        id: "Pisteet.338",
+        geometry: { type: "Point", coordinates: [571415, 7173111, 0] },
+        properties: { kohdeTunnus, kohteenNimi, kaavaMerkL }
+      },
+      Layer.KainuuSites
+    )
+  }
+  const name = "Kivio, metsanhoitajan virkatalo"
+  const [site] = read("m18001pi337", name, "rh/m")
+  addKainuuReport(site)
+  expect(site.properties).toMatchObject({
+    name: "Kiviö, metsänhoitajan virkatalo",
+    municipality: "Hyrynsalmi",
+    type: "Metsätalous",
+    values: "H",
+    reports: [expect.stringMatching(/_2018\.pdf#page=24$/)]
+  })
+  const [changed] = read("m18001pi337", "Uusi nimi", "rh/m")
+  addKainuuReport(changed)
+  expect(changed.properties.reports).toBeUndefined()
+  const [extra] = read("m18005pi419", "Jonkerin kivi", "mkh")
+  addKainuuReport(extra)
+  expect(extra.properties.municipality).toBe("Kuhmo")
+  expect(extra.properties.reports).toBeUndefined()
+  expect(read("m18001pi337", name, "rh/v")).toEqual([])
 })

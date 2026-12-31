@@ -115,7 +115,14 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
       <Field label={t("settings.inventory.mainValue")} value={data.mainValue} />
       {values.length > 0 && (
         <Field label={t("settings.inventory.values")}>
-          <List data={values} contentFn={(value) => value} />
+          <List
+            data={values}
+            contentFn={(value) =>
+              data.inventoryLayer === InventoryLayer.KainuuSites
+                ? t(`data.kainuuValues.${value}`, value)
+                : value
+            }
+          />
         </Field>
       )}
       {(

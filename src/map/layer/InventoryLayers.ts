@@ -35,6 +35,7 @@ const municipalLayers = (suffix: string) =>
     .map((town) => `mip_julkaisut:${town}_rakennusinventoinnit_${suffix}`)
     .join(",")
 const wfsNames = {
+  [Layer.KainuuSites]: "hame_kainuu:Pisteet",
   [Layer.MipSites]:
     "mip_julkaisut:Rakennetun ympäristön kohdeinventoinnit Varsinais-Suomessa kiinteisto",
   [Layer.MipAreas]: municipalLayers("alue"),
@@ -78,6 +79,10 @@ function inventoryUrl(layer: Layer, filter: Record<string, string>) {
     srsName: "EPSG:3067",
     ...filter
   })
+  if (layer === Layer.KainuuSites) {
+    params.set("cql_filter", "kaavaMerkL IN ('rh/m','mkh')")
+    return `https://geoserver.lounaistieto.fi/geoserver/hame_kainuu/ows?${params}`
+  }
   return `https://${host}/geoserver/ows?${params}`
 }
 
@@ -183,6 +188,14 @@ export class InventoryLayers {
           throw error
         })
       return (await this.webMap).get(layer) ?? []
+    }
+    if (layer === Layer.KainuuSites) {
+      const [records, { addKainuuReport }] = await Promise.all([
+        fetchInventory(layer, {}),
+        import("./kainuuReport")
+      ])
+      for (const record of records) addKainuuReport(record)
+      return records
     }
     if (this.region === "pohjoisKarjala") {
       const [records, { addPohjoisKarjalaReport }] = await Promise.all([
@@ -311,6 +324,7 @@ export class InventoryLayers {
               item.properties.name.toLowerCase().includes(query) ||
               item.properties.siteId?.toLowerCase() === query ||
               ((this.region === "alandHeritage" ||
+                this.region === "kainuu" ||
                 this.region === "pohjoisKarjala" ||
                 this.region === "etelaKarjala" ||
                 this.region === "kymenlaakso" ||

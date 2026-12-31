@@ -12,6 +12,8 @@ export function getInventoryType(
   t: TFunction,
   { aland, type, inventoryLayer }: InventoryFeature["properties"]
 ) {
+  if (inventoryLayer === InventoryLayer.KainuuSites && type)
+    return t(`data.kainuuTypes.${type}`, type)
   if (isPohjoisKarjalaLayer(inventoryLayer) && type)
     return t(`data.pohjoisKarjalaTypes.${type}`, type)
   if (isKymenlaaksoLayer(inventoryLayer) && type)

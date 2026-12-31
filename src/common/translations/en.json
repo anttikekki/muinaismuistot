@@ -78,6 +78,7 @@
       "kymenlaakso": "<a href='https://www.kymenlaakso.fi/aluesuunnittelu/maakuntakaava/selvitykset-mkk' target='_blank' rel='noreferrer'>Regional Council of Kymenlaakso</a> · Draft regional phase plan 2060 · Survey 2026",
       "etelaKarjala": "<a href='https://liitto.ekarjala.fi/maakuntasuunnittelu/luonto-ja-ymparisto/kulttuuriymparisto/' target='_blank' rel='noreferrer'>Regional Council of South Karelia</a> · Draft regional plan 2040",
       "pohjoisKarjala": "<a href='https://www.pohjois-karjala.fi/vaihekaava1/' target='_blank' rel='noreferrer'>Regional Council of North Karelia</a>",
+      "kainuu": "<a href='https://avoindata.suomi.fi/data/fi/dataset/kainuun-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame' target='_blank' rel='noreferrer'>Regional Council of Kainuu</a>",
       "pohjanmaa": "<a href='https://www.arcgis.com/home/item.html?id=dedcb3e213ae4d4b9a814cff33e2bda6' target='_blank' rel='noreferrer'>Regional Council of Ostrobothnia</a>",
       "kantaHame": "<a href='https://www.arcgis.com/apps/mapviewer/index.html?webmap=e8dca7f854974a16b2db8509c50e663e' target='_blank' rel='noreferrer'>Regional Council of Häme</a>",
       "uusimaa": "© Helsinki-Uusimaa Regional Council · <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>$t(settings.uusimaa.usage)</a>",
@@ -152,6 +153,7 @@
       "kymenlaakso": "<a href='https://www.kymenlaakso.fi/aluesuunnittelu/maakuntakaava/selvitykset-mkk' target='_blank' rel='noreferrer'>Regional Council of Kymenlaakso</a>. Sites, boundaries and descriptions from the draft regional phase plan 2060. Links refer to the 2026 cultural environment survey. No licence is specified in the API. Municipalities were identified using the survey and Statistics Finland’s 2026 municipal boundaries (1:1,000,000, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>).",
       "etelaKarjala": "<a href='https://liitto.ekarjala.fi/maakuntasuunnittelu/luonto-ja-ymparisto/kulttuuriymparisto/' target='_blank' rel='noreferrer'>Regional Council of South Karelia</a>. Draft regional plan 2040. Regionally significant built cultural environments, including sites from the 2022–2024 supplementary survey. PDF links lead to the 2008 landscape and cultural environment survey. No licence is specified in the API. Municipalities were identified using Statistics Finland’s 2026 municipal boundaries (1:1,000,000, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>).",
       "pohjoisKarjala": "<a href='https://www.pohjois-karjala.fi/vaihekaava1/' target='_blank' rel='noreferrer'>Regional Council of North Karelia</a>. Built cultural environments from the combined regional plan. Details and PDF links are based on the 2014 survey, municipal site records and the appendix to the Heinävesi plan. No licence is specified in the API. Municipalities were identified using Statistics Finland’s 2026 municipal boundaries (1:1,000,000, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>).",
+      "kainuu": "<a href='https://avoindata.suomi.fi/data/fi/dataset/kainuun-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame' target='_blank' rel='noreferrer'>Regional Council of Kainuu</a>. Combined regional plan sites (rh/m and mkh) via Lounaistieto, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>. The 2018 survey provides additional name information, themes and assessment criteria.",
       "pohjanmaa": "<a href='https://www.arcgis.com/home/item.html?id=dedcb3e213ae4d4b9a814cff33e2bda6' target='_blank' rel='noreferrer'>Regional Council of Ostrobothnia</a>. Built cultural environment boundaries in the 2040 regional plan. The source specifies no open licence.",
       "kantaHame": "<a href='https://www.arcgis.com/apps/mapviewer/index.html?webmap=e8dca7f854974a16b2db8509c50e663e' target='_blank' rel='noreferrer'>Regional Council of Häme</a>. Regionally significant built cultural environments (2019). The source specifies no open licence.",
       "uusimaa": "The <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Helsinki-Uusimaa Regional Council</a> provides sites, roads and areas digitised from the King’s Atlas (1776–1805) and the Royal Sea Atlas (1791–1796). Locations are approximate. $t(settings.uusimaa.usage). The publisher does not specify a separate licence for the atlas.",
@@ -344,6 +346,8 @@
       "pohjoisKarjalaSites": "Regionally significant sites",
       "pohjoisKarjalaAreas": "Regionally significant areas",
       "allDatasets": "All datasets",
+      "kainuu": "Kainuu built heritage",
+      "kainuuSites": "Sites of regional cultural and historical significance",
       "pohjanmaa": "Ostrobothnia built heritage",
       "kantaHame": "Kanta-Häme built heritage",
       "pohjoisSavoModern": "Modern built cultural environments",
@@ -756,6 +760,26 @@
       "Asuinrakennukset": "Residential buildings",
       "Teollisuusympäristöt": "Industrial environments",
       "Muut kohteet": "Other sites"
+    },
+    "kainuuTypes": {
+      "Kirkollishistoria": "Church history",
+      "Metsätalous": "Forestry",
+      "Seuraintalot": "Community halls",
+      "Sivistyshistoria": "History of education and culture",
+      "Asuminen": "Housing",
+      "Matkailu ja vapaa-aika": "Tourism and leisure",
+      "Kauppa": "Trade",
+      "Talonpoikaisrakentaminen": "Traditional farm buildings",
+      "Hallinto rajamaakunnassa": "Administration in the border region",
+      "Teollisuus": "Industry",
+      "Liikenne": "Transport",
+      "Terveydenhuolto": "Health care"
+    },
+    "kainuuValues": {
+      "H": "Historical value",
+      "R": "Architectural history",
+      "M": "Landscape value",
+      "I": "Visual value, identity and symbolism"
     },
     "pohjoisKarjalaTypes": {
       "Asemarakennukset": "Station buildings",
