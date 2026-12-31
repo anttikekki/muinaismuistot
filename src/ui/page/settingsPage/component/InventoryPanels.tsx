@@ -52,6 +52,34 @@ export function InventorySelection({ group }: { group: InventoryGroup }) {
             layers: selection(inventoryLayers.etelaPohjanmaa)
           })
         )
+      case LayerGroup.PohjoisSavo:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.pohjoisSavo)
+          })
+        )
+      case LayerGroup.Pirkanmaa:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.pirkanmaa)
+          })
+        )
+      case LayerGroup.Pohjanmaa:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.pohjanmaa)
+          })
+        )
+      case LayerGroup.KantaHame:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.kantaHame)
+          })
+        )
     }
   }
   return (

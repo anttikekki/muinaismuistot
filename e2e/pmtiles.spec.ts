@@ -318,6 +318,23 @@ test("archaeological filters survive reload and respect the layer switch", async
   await expect(page).not.toHaveURL(/muinaisjaannos(Types|Datings)=/)
 })
 
+test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
+  for (const [lang, heading, order] of [
+    ["fi", /^Rakennusperintö/, "etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisSavo heritage mip"],
+    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo heritage esku etelaPohjanmaa pohjanmaa"],
+    ["en", /^Built heritage/, "kioski kantaHame pohjoisSavo pohjanmaa pirkanmaa heritage etelaPohjanmaa esku mip"]
+  ] as const) {
+    await page.goto(`/#lang=${lang}`)
+    await page.reload()
+    await page.locator("#map-button-settings button").click()
+    await page.getByRole("button", { name: heading }).click()
+    const switches = page.locator(".layer-panel-header input:visible")
+    await expect(switches).toHaveCount(9)
+    expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
+      .toEqual(order.split(" ").map(id => "switch-" + id))
+  }
+})
+
 test("dataset headings expand independently of switches, one per topic", async ({ page }) => {
   await page.goto("/#lang=fi")
   await page.locator("#map-button-settings button").click()
@@ -332,7 +349,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/5")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/9")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -469,4 +486,57 @@ test("the first position centers a map opened without a destination", async ({ p
     const params = new URLSearchParams(new URL(page.url()).hash.slice(1))
     return Number(params.get("center")?.split(",")[0])
   }).toBeCloseTo(500000, 0)
+})
+
+test("North Savo shares a single web map and displays popup text safely", async ({ page }) => {
+  let requests = 0
+  await page.route("**/items/1ad675be10464919867fc9f989b7283e/data?*", async (route) => {
+    requests++
+    const point = {
+      geometry: { x: 3083612.29, y: 9117454.08, spatialReference: { latestWkid: 3857 } },
+      attributes: { title: "Siilinjärvi, Lehmitien käkikellotalot", OBJECTID: 22 },
+      popupInfo: { popupElements: [
+        { type: "text", text: `
+          <p><strong>Asuintalo 3 ja sauna</strong></p>
+          <ul><li>Rakennusvuosi: 1970</li></ul>
+          <p>Historia:<br>Korjattu vuonna 1990.</p>
+          <p>Lähteet: <a href="www.kiuruvesi.fi/selvitys" onclick="alert(1)">Selvitys</a></p>
+          <ol><li><i>Ensimmäinen</i></li><li>Toinen</li></ol>
+          <p>test@example.com</p><img id="unsafe-image">
+          <p><a href="javascript:alert(1)">Virheellinen linkki</a></p>
+        ` }
+      ] }
+    }
+    await route.fulfill({ json: {
+      operationalLayers: ["Moderni rakennettu kulttuuriympäristö", "Ortodoksinen rakennusperintö"].map((title, index) => ({
+        title,
+        featureCollection: { layers: [{ featureSet: { features: index ? [] : [point] } }] }
+      }))
+    } })
+  })
+  await page.goto("/#lang=fi&center=535400,6993590&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  for (const group of ["pohjoisSavo", "pirkanmaa", "pohjanmaa", "kantaHame"])
+    await expect(page.locator("#switch-" + group)).not.toBeChecked()
+  expect(requests).toBe(0)
+  await page.locator("#switch-pohjoisSavo").check()
+  await expect.poll(() => requests).toBe(1)
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  const details = page.locator('.offcanvas-body div[lang="fi"]').filter({ hasText: "Asuintalo 3 ja sauna" }).last()
+  await expect(details.locator("strong")).toHaveText(["Asuintalo 3 ja sauna", "Historia:", "Lähteet:"])
+  await expect(details.locator("ul li")).toHaveText("Rakennusvuosi: 1970")
+  await expect(details.locator("p br")).toHaveCount(1)
+  await expect(details.locator("ol li")).toHaveText(["Ensimmäinen", "Toinen"])
+  await expect(details.locator("ol i")).toHaveText("Ensimmäinen")
+  const source = details.getByRole("link", { name: "Selvitys" })
+  await expect(source).toHaveAttribute("href", "https://www.kiuruvesi.fi/selvitys")
+  await expect(source).not.toHaveAttribute("onclick")
+  await expect(details.getByRole("link")).toHaveCount(1)
+  await expect(page.getByText("test@example.com")).toHaveCount(0)
+  await expect(page.locator("#unsafe-image")).toHaveCount(0)
+  await expect(page.locator(".external-service-alert a")).toHaveCount(0)
+  expect(requests).toBe(1)
 })

@@ -12,8 +12,24 @@ export const inventoryColors = {
   [Layer.EskuAreas]: "#603488",
   [Layer.EtelaPohjanmaaSites]: "#b04612",
   [Layer.EtelaPohjanmaaAreas]: "#9d3e12",
-  [Layer.EtelaPohjanmaaRoads]: "#73301b"
+  [Layer.EtelaPohjanmaaRoads]: "#73301b",
+  [Layer.PohjoisSavoModern]: "#a43756",
+  [Layer.PohjoisSavoOrthodox]: "#3348a1",
+  [Layer.PirkanmaaAreas]: "#985110",
+  [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.KantaHameSites]: "#086ca0",
+  [Layer.KantaHameRoutes]: "#433b89",
+  [Layer.KantaHameAreas]: "#12546e"
 }
+
+export type InventoryDetail =
+  | string
+  | { tag: "br" | "hr" }
+  | { tag: "a"; href: string; children: InventoryDetail[] }
+  | {
+      tag: "p" | "ul" | "ol" | "li" | "strong" | "i"
+      children: InventoryDetail[]
+    }
 
 export type InventoryFeature = Feature<
   Geometry,
@@ -23,6 +39,7 @@ export type InventoryFeature = Feature<
     municipality?: string
     village?: string
     identifier?: string
+    siteId?: string
     type?: string
     dating?: string
     significance?: string
@@ -38,6 +55,7 @@ export type InventoryFeature = Feature<
     mainValue?: string
     rationale?: string
     reports?: string[]
+    details?: InventoryDetail[]
   }
 > &
   FeatureSupplementaryData & { id: string }
@@ -65,8 +83,30 @@ export function isEtelaPohjanmaaLayer(layer: Layer) {
   )
 }
 
-// The three ArcGIS layers use different field names, including truncated names.
-function readEtelaPohjanmaa(
+const southOstrobothnia =
+  "https://services-eu1.arcgis.com/xM2WJiK1dblL5hkv/arcgis/rest/services"
+const hame =
+  "https://services3.arcgis.com/FKyxmRjVML9mBaTR/arcgis/rest/services"
+export const arcgisServices = {
+  [Layer.PirkanmaaAreas]:
+    "https://services-eu1.arcgis.com/Wd6XGXvnPuLuEzzr/arcgis/rest/services/MKY__Maakunnallisesti_arvokkaat_rakennetut_kulttuuriympäristöt_PL_2016/FeatureServer/9",
+  [Layer.PohjanmaaAreas]:
+    "https://services-eu1.arcgis.com/z24C2b6GIPePq4fS/arcgis/rest/services/Kulturmiljöobjektens_områdesavgränsning/FeatureServer/0",
+  [Layer.KantaHameSites]: hame + "/KH_MRKY_2019_pisteet/FeatureServer/0",
+  [Layer.KantaHameRoutes]: hame + "/KH_MRKY_2019_viiva/FeatureServer/0",
+  [Layer.KantaHameAreas]: hame + "/KH_MRKY_2019_alueet/FeatureServer/0",
+  [Layer.EtelaPohjanmaaSites]: southOstrobothnia + "/MKY_piste/FeatureServer/0",
+  [Layer.EtelaPohjanmaaAreas]: southOstrobothnia + "/MKY_ALUE2/FeatureServer/0",
+  [Layer.EtelaPohjanmaaRoads]: southOstrobothnia + "/MKY_viiva/FeatureServer/0"
+}
+export function isArcGISLayer(
+  layer: Layer
+): layer is keyof typeof arcgisServices {
+  return layer in arcgisServices
+}
+
+// ArcGIS layers use different field names, including truncated names.
+function readArcGIS(
   feature: Feature,
   inventoryLayer: Layer
 ): InventoryFeature[] {
@@ -76,7 +116,9 @@ function readEtelaPohjanmaa(
     fields
       .map((value) => (typeof value === "string" ? value.trim() : ""))
       .find((value) => value && value.toLowerCase() !== "null")
-  const name = text(p.kohteenNimi, p.kohteenNim, p.kohteenN_1)
+  const fi = text(p.kohteenNimi, p.kohteenNim, p.kohteenN_1, p.NIMI, p.Nimi)
+  const sv = text(p.objektsNamn)
+  const name = fi && sv && fi !== sv ? fi + " / " + sv : fi || sv
   if (!name) return []
   const reports = [
     p.linkkiSelvitys,
@@ -84,13 +126,14 @@ function readEtelaPohjanmaa(
     p.linkkiSe_1,
     p.Linkki2_U,
     p.linkkiSelv,
-    p.linkki
+    p.linkki,
+    p.Kuvaus
   ]
-    .map((value) => text(value)?.replace(/\.pdff(?=#|$)/i, ".pdf"))
+    .map((value) => text(value)?.replace(/\.pdf(?:f|\.pdf)(?=#|$)/i, ".pdf"))
     .filter(
       (url): url is string =>
         !!url &&
-        /^https:\/\/(?:epliitto\.fi|www\.obotnia\.fi)\/[^?#]+\.pdf(?:#page=\d+)?$/i.test(
+        /^https:\/\/(?:epliitto\.fi|www\.obotnia\.fi|maakuntakaava2040\.pirkanmaa\.fi)\/[^?#]+\.pdf(?:#page=\d+)?$/i.test(
           url
         )
     )
@@ -116,7 +159,9 @@ function readEtelaPohjanmaa(
         inventoryLayer,
         name,
         municipality: text(p.KUNTA, p.Kunta, p.CONCATENAT),
-        type: text(p.Aluetyyppi, p.Aluetyyp_1),
+        siteId: text(p.kohdeTunnus, p.Numero),
+        project: text(p.Selvitys),
+        type: text(p.Aluetyyppi, p.Aluetyyp_1, p.kuvaus),
         mainValue: text(
           p.Tarkein_arvoperuste,
           p.Paa_arvo_U,
@@ -146,8 +191,7 @@ export function readInventoryFeature(
 ): InventoryFeature[] {
   const p = feature.properties
   if (!p) return []
-  if (isEtelaPohjanmaaLayer(inventoryLayer))
-    return readEtelaPohjanmaa(feature, inventoryLayer)
+  if (isArcGISLayer(inventoryLayer)) return readArcGIS(feature, inventoryLayer)
   const geometry = p.aluerajaus ?? feature.geometry
   const id = p.id ?? p.kohdetunnu ?? p.aluetunnus
   if (!geometry?.coordinates?.length || id == null) return []

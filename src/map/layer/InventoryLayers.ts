@@ -10,7 +10,8 @@ import { bbox } from "ol/loadingstrategy"
 import { Fill, Stroke, Style, RegularShape } from "ol/style"
 import {
   isInventoryFeature,
-  isEtelaPohjanmaaLayer,
+  arcgisServices,
+  isArcGISLayer,
   inventoryColors,
   readInventoryFeature,
   type InventoryFeature
@@ -40,15 +41,12 @@ const wfsNames = {
   [Layer.EskuSites]: "RKY:Inventointipisteet_Etela_Savo_points",
   [Layer.EskuAreas]: "RKY:Inventointialueet_Etela_Savo"
 }
-const arcgisServices = {
-  [Layer.EtelaPohjanmaaSites]: "MKY_piste",
-  [Layer.EtelaPohjanmaaAreas]: "MKY_ALUE2",
-  [Layer.EtelaPohjanmaaRoads]: "MKY_viiva"
-}
 const format = new GeoJSON()
 
 function inventoryUrl(layer: Layer, filter: Record<string, string>) {
-  if (isEtelaPohjanmaaLayer(layer)) {
+  if (layer === Layer.PohjoisSavoModern || layer === Layer.PohjoisSavoOrthodox)
+    throw new Error("Pohjois-Savo uses a shared web map")
+  if (isArcGISLayer(layer)) {
     const service = arcgisServices[layer]
     const params = new URLSearchParams({
       where: "1=1",
@@ -56,16 +54,17 @@ function inventoryUrl(layer: Layer, filter: Record<string, string>) {
       outSR: "3067",
       f: "geojson"
     })
-    return `https://services-eu1.arcgis.com/xM2WJiK1dblL5hkv/arcgis/rest/services/${service}/FeatureServer/0/query?${params}`
+    return `${service}/query?${params}`
   }
-  const host = wfsNames[layer].startsWith("mip_julkaisut:")
+  const typeName = wfsNames[layer]
+  const host = typeName.startsWith("mip_julkaisut:")
     ? "kartat-mip.turku.fi"
     : "geoserver.museovirasto.fi"
   const params = new URLSearchParams({
     service: "WFS",
     version: "1.0.0",
     request: "GetFeature",
-    typeName: wfsNames[layer],
+    typeName,
     outputFormat: "application/json",
     srsName: "EPSG:3067",
     ...filter
@@ -161,10 +160,39 @@ export class InventoryLayers {
     }
   }
 
+  private webMap?: Promise<Map<Layer, InventoryFeature[]>>
+
+  private async fetchLayer(layer: Layer) {
+    if (
+      layer === Layer.PohjoisSavoModern ||
+      layer === Layer.PohjoisSavoOrthodox
+    ) {
+      this.webMap ??= import("./pohjoisSavo")
+        .then(({ fetchPohjoisSavo }) => fetchPohjoisSavo())
+        .catch((error) => {
+          this.webMap = undefined
+          throw error
+        })
+      return (await this.webMap).get(layer) ?? []
+    }
+    if (this.region === "kantaHame") {
+      const [records, { kantaHameReport }] = await Promise.all([
+        fetchInventory(layer, {}),
+        import("./kantaHameReport")
+      ])
+      for (const { properties } of records) {
+        const report = kantaHameReport(properties.municipality, properties.name)
+        if (report) properties.reports = [report]
+      }
+      return records
+    }
+    return fetchInventory(layer, {})
+  }
+
   private load(layer: Layer) {
     const cached = this.records.get(layer)
     if (cached) return cached
-    const request = fetchInventory(layer, {}).catch((error) => {
+    const request = this.fetchLayer(layer).catch((error) => {
       this.records.delete(layer)
       throw error
     })
@@ -226,7 +254,11 @@ export class InventoryLayers {
         }
         const records = await this.load(key)
         return records
-          .filter((item) => item.properties.name.toLowerCase().includes(query))
+          .filter(
+            (item) =>
+              item.properties.name.toLowerCase().includes(query) ||
+              item.properties.siteId?.toLowerCase() === query
+          )
           .slice(0, 50)
       })
     const results = await Promise.allSettled(requests)

@@ -17,6 +17,10 @@ export enum LayerGroup {
   Kioski = "kioski",
   Esku = "esku",
   EtelaPohjanmaa = "etelaPohjanmaa",
+  PohjoisSavo = "pohjoisSavo",
+  Pirkanmaa = "pirkanmaa",
+  Pohjanmaa = "pohjanmaa",
+  KantaHame = "kantaHame",
   Uusimaa = "Uusimaa",
   SatakuntaHeritage = "SatakuntaHeritage",
   Helsinki = "Helsinki",
@@ -246,7 +250,14 @@ export enum InventoryLayer {
   EskuAreas = "eskuAreas",
   EtelaPohjanmaaSites = "etelaPohjanmaaSites",
   EtelaPohjanmaaAreas = "etelaPohjanmaaAreas",
-  EtelaPohjanmaaRoads = "etelaPohjanmaaRoads"
+  EtelaPohjanmaaRoads = "etelaPohjanmaaRoads",
+  PohjoisSavoModern = "pohjoisSavoModern",
+  PohjoisSavoOrthodox = "pohjoisSavoOrthodox",
+  PirkanmaaAreas = "pirkanmaaAreas",
+  PohjanmaaAreas = "pohjanmaaAreas",
+  KantaHameSites = "kantaHameSites",
+  KantaHameRoutes = "kantaHameRoutes",
+  KantaHameAreas = "kantaHameAreas"
 }
 
 export const inventoryLayers = {
@@ -261,6 +272,17 @@ export const inventoryLayers = {
     sites: InventoryLayer.EtelaPohjanmaaSites,
     roads: InventoryLayer.EtelaPohjanmaaRoads,
     areas: InventoryLayer.EtelaPohjanmaaAreas
+  },
+  pohjoisSavo: {
+    modern: InventoryLayer.PohjoisSavoModern,
+    orthodox: InventoryLayer.PohjoisSavoOrthodox
+  },
+  pirkanmaa: { areas: InventoryLayer.PirkanmaaAreas },
+  pohjanmaa: { areas: InventoryLayer.PohjanmaaAreas },
+  kantaHame: {
+    sites: InventoryLayer.KantaHameSites,
+    routes: InventoryLayer.KantaHameRoutes,
+    areas: InventoryLayer.KantaHameAreas
   }
 } as const
 
@@ -268,7 +290,11 @@ export const inventoryGroups = [
   LayerGroup.Mip,
   LayerGroup.Kioski,
   LayerGroup.Esku,
-  LayerGroup.EtelaPohjanmaa
+  LayerGroup.EtelaPohjanmaa,
+  LayerGroup.PohjoisSavo,
+  LayerGroup.Pirkanmaa,
+  LayerGroup.Pohjanmaa,
+  LayerGroup.KantaHame
 ] as const
 export type InventoryGroup = (typeof inventoryGroups)[number]
 

@@ -287,6 +287,82 @@ export const fields = [
     opacity(LayerGroup.EtelaPohjanmaa)
   ),
   field(
+    "pohjoisSavoLayer",
+    (s) => s.pohjoisSavo.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.PohjoisSavo,
+        layers
+      })
+  ),
+  field(
+    "pohjoisSavoEnabled",
+    (s) => s.pohjoisSavo.enabled,
+    enable(LayerGroup.PohjoisSavo)
+  ),
+  field(
+    "pohjoisSavoOpacity",
+    (s) => s.pohjoisSavo.opacity,
+    opacity(LayerGroup.PohjoisSavo)
+  ),
+  field(
+    "pirkanmaaLayer",
+    (s) => s.pirkanmaa.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Pirkanmaa,
+        layers
+      })
+  ),
+  field(
+    "pirkanmaaEnabled",
+    (s) => s.pirkanmaa.enabled,
+    enable(LayerGroup.Pirkanmaa)
+  ),
+  field(
+    "pirkanmaaOpacity",
+    (s) => s.pirkanmaa.opacity,
+    opacity(LayerGroup.Pirkanmaa)
+  ),
+  field(
+    "pohjanmaaLayer",
+    (s) => s.pohjanmaa.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Pohjanmaa,
+        layers
+      })
+  ),
+  field(
+    "pohjanmaaEnabled",
+    (s) => s.pohjanmaa.enabled,
+    enable(LayerGroup.Pohjanmaa)
+  ),
+  field(
+    "pohjanmaaOpacity",
+    (s) => s.pohjanmaa.opacity,
+    opacity(LayerGroup.Pohjanmaa)
+  ),
+  field(
+    "kantaHameLayer",
+    (s) => s.kantaHame.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.KantaHame,
+        layers
+      })
+  ),
+  field(
+    "kantaHameEnabled",
+    (s) => s.kantaHame.enabled,
+    enable(LayerGroup.KantaHame)
+  ),
+  field(
+    "kantaHameOpacity",
+    (s) => s.kantaHame.opacity,
+    opacity(LayerGroup.KantaHame)
+  ),
+  field(
     "uusimaaLayer",
     (s) => s.uusimaa.selectedLayers,
     (layers) =>

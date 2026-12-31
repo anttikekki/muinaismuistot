@@ -88,6 +88,26 @@ export function createLayers(
       LayerGroup.EtelaPohjanmaa,
       settings,
       updateTileLoadingStatus
+    ),
+    pohjoisSavo: new InventoryLayers(
+      LayerGroup.PohjoisSavo,
+      settings,
+      updateTileLoadingStatus
+    ),
+    pirkanmaa: new InventoryLayers(
+      LayerGroup.Pirkanmaa,
+      settings,
+      updateTileLoadingStatus
+    ),
+    pohjanmaa: new InventoryLayers(
+      LayerGroup.Pohjanmaa,
+      settings,
+      updateTileLoadingStatus
+    ),
+    kantaHame: new InventoryLayers(
+      LayerGroup.KantaHame,
+      settings,
+      updateTileLoadingStatus
     )
   }
   const uusimaa = new UusimaaAtlas(settings, updateTileLoadingStatus)

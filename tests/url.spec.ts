@@ -522,3 +522,23 @@ test("The three southwestern datasets preserve independent URL settings", () => 
   expect(restored.landscapeHistory).toEqual(landscapeHistory)
   expect(restored.satakuntaHeritage).toEqual(satakuntaHeritage)
 })
+
+test("Regional inventories preserve visibility, layer selections and opacity independently", () => {
+  const settings = {
+    ...initialSettings,
+    pohjoisSavo: {
+      enabled: true,
+      selectedLayers: initialSettings.pohjoisSavo.selectedLayers.slice(1),
+      opacity: 0.4
+    },
+    pirkanmaa: { ...initialSettings.pirkanmaa, enabled: true },
+    pohjanmaa: { ...initialSettings.pohjanmaa, opacity: 0.5 },
+    kantaHame: {
+      enabled: true,
+      selectedLayers: initialSettings.kantaHame.selectedLayers.slice(0, 2),
+      opacity: 0.6
+    }
+  }
+  updateSettingsToURL(initialSettings, settings)
+  expect(getSettingsFromURL()).toEqual(settings)
+})

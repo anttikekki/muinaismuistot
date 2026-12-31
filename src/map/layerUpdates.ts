@@ -32,6 +32,10 @@ export function registerLayerListeners(
     [LayerGroup.Kioski]: [layers.kioski],
     [LayerGroup.Esku]: [layers.esku],
     [LayerGroup.EtelaPohjanmaa]: [layers.etelaPohjanmaa],
+    [LayerGroup.PohjoisSavo]: [layers.pohjoisSavo],
+    [LayerGroup.Pirkanmaa]: [layers.pirkanmaa],
+    [LayerGroup.Pohjanmaa]: [layers.pohjanmaa],
+    [LayerGroup.KantaHame]: [layers.kantaHame],
     [LayerGroup.Uusimaa]: [layers.uusimaa],
     [LayerGroup.SatakuntaHeritage]: [layers.satakuntaHeritage],
     [LayerGroup.Espoo]: [layers.espoo],
@@ -58,6 +62,10 @@ export function registerLayerListeners(
       case LayerGroup.Kioski:
       case LayerGroup.Esku:
       case LayerGroup.EtelaPohjanmaa:
+      case LayerGroup.PohjoisSavo:
+      case LayerGroup.Pirkanmaa:
+      case LayerGroup.Pohjanmaa:
+      case LayerGroup.KantaHame:
       case LayerGroup.Uusimaa:
       case LayerGroup.SatakuntaHeritage:
         groups[group][0].updateLayerVisibility(settings)

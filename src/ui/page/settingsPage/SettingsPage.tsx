@@ -31,14 +31,14 @@ import { TurkuMapLayerSelectionPanel } from "./component/TurkuMapLayerSelectionP
 import { ViabundusMapLayerSelectionPanel } from "./component/ViabundusMapLayerSelectionPanel"
 
 import { shallowEqual } from "react-redux"
-import { LayerGroup } from "../../../common/layers.types"
+import { inventoryGroups, LayerGroup } from "../../../common/layers.types"
 import { useAppSelector } from "../../../store/hooks"
 import { layerSettings } from "../../../store/settingsSlice"
 import { LayerPanelContext } from "./component/LayerPanel"
 import { useSplitLayers } from "./useSplitLayers"
 
 export const SettingsPage: React.FC = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [openSections, setOpenSections] = useState<string[]>([])
   const [expanded, setExpanded] = useState<Record<string, string | undefined>>(
     {}
@@ -70,22 +70,17 @@ export const SettingsPage: React.FC = () => {
     {
       key: "buildings",
       rows: [
-        row(LayerGroup.Mip, <InventorySelection group={LayerGroup.Mip} />),
+        ...inventoryGroups.map((group) => ({
+          ...row(group, <InventorySelection group={group} />),
+          title: t(`settings.inventory.${group}`)
+        })),
         {
           id: "heritage",
+          title: t("settings.lounaistieto.satakuntaTitle"),
           enabled: heritage.enabled,
           panel: <SatakuntaHeritagePanel {...heritage} />
-        },
-        row(
-          LayerGroup.Kioski,
-          <InventorySelection group={LayerGroup.Kioski} />
-        ),
-        row(LayerGroup.Esku, <InventorySelection group={LayerGroup.Esku} />),
-        row(
-          LayerGroup.EtelaPohjanmaa,
-          <InventorySelection group={LayerGroup.EtelaPohjanmaa} />
-        )
-      ]
+        }
+      ].sort((a, b) => a.title.localeCompare(b.title, i18n.language))
     },
     {
       key: "maps",

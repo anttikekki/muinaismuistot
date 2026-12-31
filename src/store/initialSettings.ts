@@ -191,6 +191,26 @@ export const initialSettings: Settings = {
     opacity: 1,
     enabled: false
   },
+  pohjoisSavo: {
+    selectedLayers: Object.values(inventoryLayers.pohjoisSavo),
+    opacity: 1,
+    enabled: false
+  },
+  pirkanmaa: {
+    selectedLayers: Object.values(inventoryLayers.pirkanmaa),
+    opacity: 1,
+    enabled: false
+  },
+  pohjanmaa: {
+    selectedLayers: Object.values(inventoryLayers.pohjanmaa),
+    opacity: 1,
+    enabled: false
+  },
+  kantaHame: {
+    selectedLayers: Object.values(inventoryLayers.kantaHame),
+    opacity: 1,
+    enabled: false
+  },
   uusimaa: {
     selectedLayers: Object.values(UusimaaLayer),
     opacity: 1,

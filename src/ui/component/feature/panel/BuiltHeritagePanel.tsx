@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next"
 import {
   isEtelaPohjanmaaLayer,
+  type InventoryDetail,
   type InventoryFeature
 } from "../../../../common/inventory"
 import {
@@ -10,6 +11,35 @@ import {
 import { InventoryLink } from "../component/InventoryLink"
 import { Field } from "../component/Field"
 import { List } from "../component/List"
+
+function renderDetails(details: InventoryDetail[]): React.ReactNode {
+  return details.map((detail, index) => {
+    if (typeof detail === "string") return detail
+    const Tag = detail.tag
+    switch (detail.tag) {
+      case "br":
+      case "hr":
+        return <Tag key={index} />
+      case "a":
+        return (
+          <a
+            key={index}
+            href={detail.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {renderDetails(detail.children)}
+          </a>
+        )
+      default:
+        return (
+          <Tag key={index} className={Tag === "p" ? "mb-2" : undefined}>
+            {renderDetails(detail.children)}
+          </Tag>
+        )
+    }
+  })
+}
 
 interface Props extends FeatureCollapsePanelCommonExternalProps {
   feature: InventoryFeature
@@ -42,6 +72,7 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         label={t("settings.inventory.identifier")}
         value={data.identifier}
       />
+      <Field label={t("details.field.id")} value={data.siteId} />
       <Field label={t("settings.inventory.mainValue")} value={data.mainValue} />
       {values.length > 0 && (
         <Field label={t("settings.inventory.values")}>
@@ -61,6 +92,11 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         <Field label={t("settings.inventory.rationale")}>
           {data.rationale}
         </Field>
+      )}
+      {props.isOpen && data.details && (
+        <div className="mt-2 text-break" lang="fi">
+          {renderDetails(data.details)}
+        </div>
       )}
       {props.isOpen && data.image && (
         <figure className="my-2">

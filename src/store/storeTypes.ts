@@ -170,6 +170,10 @@ export interface Settings {
   kioski: InventorySettings<typeof inventoryLayers.kioski>
   esku: InventorySettings<typeof inventoryLayers.esku>
   etelaPohjanmaa: InventorySettings<typeof inventoryLayers.etelaPohjanmaa>
+  pohjoisSavo: InventorySettings<typeof inventoryLayers.pohjoisSavo>
+  pirkanmaa: InventorySettings<typeof inventoryLayers.pirkanmaa>
+  pohjanmaa: InventorySettings<typeof inventoryLayers.pohjanmaa>
+  kantaHame: InventorySettings<typeof inventoryLayers.kantaHame>
   uusimaa: {
     selectedLayers: UusimaaLayer[]
     opacity: number
