@@ -175,6 +175,14 @@ export class InventoryLayers {
         })
       return (await this.webMap).get(layer) ?? []
     }
+    if (this.region === "pohjoisPohjanmaa") {
+      const [records, { addPohjoisPohjanmaaReport }] = await Promise.all([
+        fetchInventory(layer, {}),
+        import("./pohjoisPohjanmaaReport")
+      ])
+      for (const record of records) addPohjoisPohjanmaaReport(record)
+      return records
+    }
     if (this.region === "uusimaaHeritage") {
       const [records, { uusimaaReport }] = await Promise.all([
         fetchInventory(layer, {}),
@@ -269,7 +277,8 @@ export class InventoryLayers {
             (item) =>
               item.properties.name.toLowerCase().includes(query) ||
               item.properties.siteId?.toLowerCase() === query ||
-              (this.region === "alandHeritage" &&
+              ((this.region === "alandHeritage" ||
+                this.region === "pohjoisPohjanmaa") &&
                 [
                   item.properties.municipality,
                   item.properties.village,

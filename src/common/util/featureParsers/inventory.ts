@@ -8,6 +8,8 @@ export function getInventoryType(
   t: TFunction,
   { aland, type, inventoryLayer }: InventoryFeature["properties"]
 ) {
+  if (inventoryLayer === InventoryLayer.PohjoisPohjanmaaAreas && type)
+    return t(`data.pohjoisPohjanmaaTypes.${type}`, type)
   if (inventoryLayer === InventoryLayer.PaijatHameAreas && type)
     return t(`data.paijatHameTypes.${type}`, type)
   if (!aland || !type) return type

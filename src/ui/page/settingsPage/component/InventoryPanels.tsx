@@ -73,6 +73,13 @@ export function InventorySelection({ group }: { group: InventoryGroup }) {
             layers: selection(inventoryLayers.pohjanmaa)
           })
         )
+      case LayerGroup.PohjoisPohjanmaa:
+        return dispatch(
+          actions.selectVisibleLayers({
+            layerGroup: group,
+            layers: selection(inventoryLayers.pohjoisPohjanmaa)
+          })
+        )
       case LayerGroup.PaijatHame:
         return dispatch(
           actions.selectVisibleLayers({

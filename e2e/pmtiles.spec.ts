@@ -320,16 +320,16 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
-    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo uusimaaHeritage paijatHame heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
-    ["en", /^Built heritage/, "alandHeritage kioski kantaHame pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
+    ["fi", /^Rakennusperintö/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
+    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage/, "alandHeritage kioski kantaHame pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
     await page.locator("#map-button-settings button").click()
     await page.getByRole("button", { name: heading }).click()
     const switches = page.locator(".layer-panel-header input:visible")
-    await expect(switches).toHaveCount(12)
+    await expect(switches).toHaveCount(13)
     expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
       .toEqual(order.split(" ").map(id => "switch-" + id))
   }
@@ -349,7 +349,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/12")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/13")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -647,4 +647,36 @@ test("Päijät-Häme heritage loads on activation and links to the area descript
   await expect(page.getByText("Maatalous", { exact: true })).toBeVisible()
   await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /Iitti\.pdf#page=37$/)
   expect(requests).toBe(1)
+})
+
+test("North Ostrobothnia loads both layers on activation and links to the survey", async ({ page }) => {
+  const requests: string[] = []
+  await page.route("**/Pohjois_Pohjanmaan_maakuntakaava_maiskultymp/FeatureServer/*/query?*", async route => {
+    const layer = new URL(route.request().url()).pathname.split("/").at(-2) ?? ""
+    requests.push(layer)
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: layer === "36" ? [{
+        type: "Feature",
+        id: 1,
+        geometry: { type: "Polygon", coordinates: [[[473300,7115800],[473500,7115800],[473500,7116000],[473300,7116000],[473300,7115800]]] },
+        properties: { ALUENIMI: "Tavastkenkä", ID: 20114, Shape__Area: 15335054 }
+      }] : []
+    } })
+  })
+  await page.goto("/#lang=fi&center=473404,7115894&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  const toggle = page.locator("#switch-pohjoisPohjanmaa")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toEqual([])
+  await toggle.check()
+  await expect.poll(() => [...requests].sort()).toEqual(["36", "37"])
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("Agraarimaisema", { exact: true })).toBeVisible()
+  await expect(page.getByText("Maakunnallisesti arvokas", { exact: true })).toBeVisible()
+  await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /4053\.pdf#page=5$/)
+  expect(requests).toHaveLength(2)
 })

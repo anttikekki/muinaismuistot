@@ -74,6 +74,7 @@
       "alandHeritage": "<a href='https://www.arcgis.com/home/item.html?id=6899f00690e848708e38f1eb6289bed6' target='_blank' rel='noreferrer'>Ahvenanmaan maakuntahallitus</a> · <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>",
       "uusimaaHeritage": "<a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Uudenmaan liitto</a> · $t(settings.uusimaa.usage)",
       "paijatHame": "<a href='https://storymaps.arcgis.com/stories/b59f4cb90f8149c08d1a103ff47a44b5' target='_blank' rel='noreferrer'>Päijät-Hämeen liitto</a> · Lahden museot · ProAgria",
+      "pohjoisPohjanmaa": "<a href='https://www.pohjois-pohjanmaa.fi/kehittaminen/maakuntakaava/2-vaihemaakuntakaava-lainvoimainen/' target='_blank' rel='noreferrer'>Pohjois-Pohjanmaan liitto</a> · Ramboll",
       "pohjanmaa": "<a href='https://www.arcgis.com/home/item.html?id=dedcb3e213ae4d4b9a814cff33e2bda6' target='_blank' rel='noreferrer'>Pohjanmaan liitto</a>",
       "kantaHame": "<a href='https://www.arcgis.com/apps/mapviewer/index.html?webmap=e8dca7f854974a16b2db8509c50e663e' target='_blank' rel='noreferrer'>Hämeen liitto</a>",
       "uusimaa": "© Uudenmaan liitto · <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>$t(settings.uusimaa.usage)</a>",
@@ -144,6 +145,7 @@
       "alandHeritage": "<a href='https://www.arcgis.com/home/item.html?id=6899f00690e848708e38f1eb6289bed6' target='_blank' rel='noreferrer'>Ahvenanmaan maakuntahallitus</a> · <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>. Rakennusperinnön ja kulttuuriympäristöjen aluerajaukset ja kohdetiedot. Kuntakoodit on muunnettu nimiksi.",
       "uusimaaHeritage": "<a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Uudenmaan liitto</a>. Missä maat on mainiommat – Uudenmaan kulttuuriympäristöt (2022). Aluerajaukset, kuvaukset ja arvotusperustelut. Liitto tarjoaa paikkatiedot maksutta julkiseen käyttöön. Erillistä lisenssiä ei ole ilmoitettu.",
       "paijatHame": "<a href='https://storymaps.arcgis.com/stories/b59f4cb90f8149c08d1a103ff47a44b5' target='_blank' rel='noreferrer'>Päijät-Hämeen liitto</a>. Lahden museoiden kulttuuriympäristöselvitys ja kuntakohtaiset kohdekortit (2024). Aluerajaukset ProAgrian julkaisemasta Päijät-Hämeen liiton paikkatietoaineistosta (2025). Rajapinnassa ei ilmoiteta lisenssiä.",
+      "pohjoisPohjanmaa": "<a href='https://www.pohjois-pohjanmaa.fi/kehittaminen/maakuntakaava/2-vaihemaakuntakaava-lainvoimainen/' target='_blank' rel='noreferrer'>Pohjois-Pohjanmaan liitto</a>. Maakuntakaavan aluerajaukset ja reitit Rambollin julkaisemasta aineistosta. Kohdetiedot ja PDF-linkit perustuvat vuoden 2015 inventointiin ja Vaalan päivitysinventointiin. Rajapinnassa ei ilmoiteta lisenssiä.",
       "pohjanmaa": "<a href='https://www.arcgis.com/home/item.html?id=dedcb3e213ae4d4b9a814cff33e2bda6' target='_blank' rel='noreferrer'>Pohjanmaan liitto</a>. Rakennetun kulttuuriympäristön aluerajaukset maakuntakaavassa 2040. Lähteessä ei ilmoiteta avointa lisenssiä.",
       "kantaHame": "<a href='https://www.arcgis.com/apps/mapviewer/index.html?webmap=e8dca7f854974a16b2db8509c50e663e' target='_blank' rel='noreferrer'>Hämeen liitto</a>. Maakunnallisesti merkittävät rakennetut kulttuuriympäristöt (2019). Lähteessä ei ilmoiteta avointa lisenssiä.",
       "uusimaa": "<a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Uudenmaan liiton</a> rajapinnasta haetaan Kuninkaan kartastosta (1776–1805) ja Kuninkaallisesta merikartastosta (1791–1796) digitoidut kohteet, tiet ja alueet. Historiallisten karttojen sijainnit ovat suuntaa antavia. $t(settings.uusimaa.usage). Julkaisija ei ilmoita kartastolle erillistä lisenssiä.",
@@ -316,6 +318,10 @@
       "areaHa": "Pinta-ala",
       "paijatHame": "Päijät-Hämeen rakennusperintö",
       "paijatHameAreas": "Maakunnallisesti merkittävät rakennetut kulttuuriympäristöt (2024)",
+      "pohjoisPohjanmaa": "Pohjois-Pohjanmaan rakennusperintö",
+      "pohjoisPohjanmaaAreas": "Arvokkaat rakennetut kulttuuriympäristöt",
+      "pohjoisPohjanmaaRoutes": "Historialliset tiet ja rautatiereitit",
+      "routeLength": "Reittiosuuden pituus",
       "pohjanmaa": "Pohjanmaan rakennusperintö",
       "kantaHame": "Kanta-Hämeen rakennusperintö",
       "pohjoisSavoModern": "Moderni rakennettu kulttuuriympäristö",
@@ -693,6 +699,26 @@
       "laitos": "Laitos",
       "liikunta": "Liikunta",
       "taajama": "Taajama"
+    },
+    "pohjoisPohjanmaaSignificance": {
+      "maakunnallisesti arvokas": "Maakunnallisesti arvokas",
+      "valtakunnallisesti arvokas": "Valtakunnallisesti arvokas"
+    },
+    "pohjoisPohjanmaaTypes": {
+      "kyläympäristö": "Kyläympäristö",
+      "agraarimaisema": "Agraarimaisema",
+      "liikenneympäristö": "Liikenneympäristö",
+      "kirkkoympäristö": "Kirkkoympäristö",
+      "taajamaympäristö": "Taajamaympäristö",
+      "teollisuusympäristö": "Teollisuusympäristö",
+      "kaupunkiympäristö": "Kaupunkiympäristö",
+      "laitosympäristö": "Laitosympäristö",
+      "saaristo- ja rannikkoympäristö": "Saaristo- ja rannikkoympäristö",
+      "esikaupunkiympäristö": "Esikaupunkiympäristö",
+      "vapaa-ajan ympäristö": "Vapaa-ajan ympäristö",
+      "viherympäristö": "Viherympäristö",
+      "kartanoympäristö": "Kartanoympäristö",
+      "metsämaisema": "Metsämaisema"
     },
     "alandHeritageTypes": {
       "allé": "puukuja",

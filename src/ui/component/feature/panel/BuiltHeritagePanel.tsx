@@ -1,3 +1,4 @@
+import { InventoryLayer } from "../../../../common/layers.types"
 import { getInventoryType } from "../../../../common/util/featureParsers/inventory"
 import { useTranslation } from "react-i18next"
 import {
@@ -50,6 +51,15 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
   const { t, i18n } = useTranslation()
   const data = feature.properties
   const isEtelaPohjanmaa = isEtelaPohjanmaaLayer(data.inventoryLayer)
+  const significance =
+    data.significance &&
+    (data.inventoryLayer === InventoryLayer.PohjoisPohjanmaaAreas ||
+      data.inventoryLayer === InventoryLayer.PohjoisPohjanmaaRoutes)
+      ? t(
+          `data.pohjoisPohjanmaaSignificance.${data.significance}`,
+          data.significance
+        )
+      : data.significance
   const values = (data.values ?? "")
     .split(",")
     .map((value) => value.trim())
@@ -70,7 +80,13 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         <Field
           key={key}
           label={t(`details.field.${key}`)}
-          value={key === "type" ? getInventoryType(t, data) : data[key]}
+          value={
+            key === "type"
+              ? getInventoryType(t, data)
+              : key === "significance"
+                ? significance
+                : data[key]
+          }
         />
       ))}
       <Field
@@ -78,11 +94,20 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         value={data.identifier}
       />
       <Field label={t("details.field.id")} value={data.siteId} />
+      {data.lengthM != null && (
+        <Field label={t("settings.inventory.routeLength")}>
+          {(data.lengthM / 1000).toLocaleString(i18n.language, {
+            maximumFractionDigits: 2
+          })}{" "}
+          km
+        </Field>
+      )}
       {data.areaHa != null && (
         <Field label={t("settings.inventory.areaHa")}>
           {data.areaHa.toLocaleString(i18n.language, {
             maximumFractionDigits: 2
-          })} ha
+          })}{" "}
+          ha
         </Field>
       )}
       <Field label={t("settings.inventory.mainValue")} value={data.mainValue} />

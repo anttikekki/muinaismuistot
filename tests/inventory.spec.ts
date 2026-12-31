@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
 import { uusimaaReport } from "../src/map/layer/uusimaaReport"
+import { addPohjoisPohjanmaaReport } from "../src/map/layer/pohjoisPohjanmaaReport"
 import { paijatHameCard } from "../src/common/paijatHameCard"
 import { readInventoryFeature } from "../src/common/inventory"
 import { InventoryLayer as Layer } from "../src/common/layers.types"
@@ -182,4 +183,52 @@ test("Päijät-Häme uses the survey ID for cards and cleans municipality suffix
   expect(paijatHameCard(56)).toMatch(/Hollola\.pdf#page=30$/)
   expect(paijatHameCard(175)).toMatch(/Orimattila\.pdf#page=52$/)
   expect(paijatHameCard(211)).toBeUndefined()
+})
+
+test("North Ostrobothnia matches surveyed areas by ID and name", () => {
+  const [area] = readInventoryFeature(
+    {
+      type: "Feature",
+      id: 1,
+      geometry: { type: "Polygon", coordinates: [] },
+      properties: { ALUENIMI: "Tavastkenkä", ID: 20114, Shape__Area: 15335054 }
+    },
+    Layer.PohjoisPohjanmaaAreas
+  )
+  addPohjoisPohjanmaaReport(area)
+  expect(area.properties).toMatchObject({
+    municipality: "Pyhäntä",
+    village: "Tavastkenkä",
+    type: "agraarimaisema",
+    areaHa: 1533.5054,
+    significance: "maakunnallisesti arvokas",
+    reports: [expect.stringMatching(/4053\.pdf#page=5$/)]
+  })
+  const changed = {
+    ...area,
+    properties: { ...area.properties, name: "Uusi alue", reports: [] }
+  }
+  addPohjoisPohjanmaaReport(changed)
+  expect(changed.properties.reports).toEqual([])
+})
+
+test("North Ostrobothnia road sections must match the surveyed stretch", () => {
+  for (const length of [4952.27, 8520]) {
+    const [route] = readInventoryFeature(
+      {
+        type: "Feature",
+        id: 1,
+        geometry: { type: "LineString", coordinates: [] },
+        properties: { NIMI: "Saviselkä - Piippola mus", Shape__Length: length }
+      },
+      Layer.PohjoisPohjanmaaRoutes
+    )
+    addPohjoisPohjanmaaReport(route)
+    expect(route.properties.name).toBe("Saviselkä–Piippola-museotie")
+    expect(route.properties.lengthM).toBe(length)
+    if (length === 4952.27) {
+      expect(route.properties.municipality).toBe("Kärsämäki")
+      expect(route.properties.reports?.[0]).toMatch(/3524\.pdf#page=112$/)
+    } else expect(route.properties.reports).toBeUndefined()
+  }
 })

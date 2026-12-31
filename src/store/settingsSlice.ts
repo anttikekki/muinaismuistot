@@ -36,6 +36,7 @@ export function layerSettings(state: Settings) {
     [LayerGroup.PohjoisSavo]: state.pohjoisSavo,
     [LayerGroup.Pirkanmaa]: state.pirkanmaa,
     [LayerGroup.Pohjanmaa]: state.pohjanmaa,
+    [LayerGroup.PohjoisPohjanmaa]: state.pohjoisPohjanmaa,
     [LayerGroup.PaijatHame]: state.paijatHame,
     [LayerGroup.UusimaaHeritage]: state.uusimaaHeritage,
     [LayerGroup.AlandHeritage]: state.alandHeritage,
@@ -122,6 +123,9 @@ const settingsSlice = createSlice({
           break
         case LayerGroup.Pohjanmaa:
           state.pohjanmaa.selectedLayers = payload.layers
+          break
+        case LayerGroup.PohjoisPohjanmaa:
+          state.pohjoisPohjanmaa.selectedLayers = payload.layers
           break
         case LayerGroup.PaijatHame:
           state.paijatHame.selectedLayers = payload.layers

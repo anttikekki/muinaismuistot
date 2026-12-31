@@ -47,6 +47,7 @@ test("layer visibility changes only the requested group", () => {
     [LayerGroup.PohjoisSavo]: (s: Settings) => s.pohjoisSavo,
     [LayerGroup.Pirkanmaa]: (s: Settings) => s.pirkanmaa,
     [LayerGroup.Pohjanmaa]: (s: Settings) => s.pohjanmaa,
+    [LayerGroup.PohjoisPohjanmaa]: (s: Settings) => s.pohjoisPohjanmaa,
     [LayerGroup.PaijatHame]: (s: Settings) => s.paijatHame,
     [LayerGroup.UusimaaHeritage]: (s: Settings) => s.uusimaaHeritage,
     [LayerGroup.AlandHeritage]: (s: Settings) => s.alandHeritage,

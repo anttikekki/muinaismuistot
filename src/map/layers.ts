@@ -104,6 +104,11 @@ export function createLayers(
       settings,
       updateTileLoadingStatus
     ),
+    pohjoisPohjanmaa: new InventoryLayers(
+      LayerGroup.PohjoisPohjanmaa,
+      settings,
+      updateTileLoadingStatus
+    ),
     paijatHame: new InventoryLayers(
       LayerGroup.PaijatHame,
       settings,

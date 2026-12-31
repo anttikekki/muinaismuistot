@@ -22,6 +22,8 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.PohjoisPohjanmaaAreas]: "#75518f",
+  [Layer.PohjoisPohjanmaaRoutes]: "#b54814",
   [Layer.PaijatHameAreas]: "#87580d",
   [Layer.UusimaaHeritageAreas]: "#a32e68",
   [Layer.KantaHameSites]: "#086ca0",
@@ -45,6 +47,7 @@ export type InventoryFeature = Feature<
     name: string
     municipality?: string
     areaHa?: number
+    lengthM?: number
     village?: string
     identifier?: string
     siteId?: string
@@ -113,7 +116,12 @@ const alandServices = {
   [Layer.AlandEnvironments]: aland + "/4",
   [Layer.AlandLandscapes]: aland + "/5"
 }
+const pohjoisPohjanmaa =
+  "https://services3.arcgis.com/NqGokVvI0NQ6O9Jf/arcgis/rest/services/Pohjois_Pohjanmaan_maakuntakaava_maiskultymp/FeatureServer"
+
 export const arcgisServices = {
+  [Layer.PohjoisPohjanmaaAreas]: pohjoisPohjanmaa + "/36",
+  [Layer.PohjoisPohjanmaaRoutes]: pohjoisPohjanmaa + "/37",
   ...alandServices,
   [Layer.PirkanmaaAreas]:
     "https://services-eu1.arcgis.com/Wd6XGXvnPuLuEzzr/arcgis/rest/services/MKY__Maakunnallisesti_arvokkaat_rakennetut_kulttuuriympäristöt_PL_2016/FeatureServer/9",
@@ -220,6 +228,33 @@ function readArcGIS(
     fields
       .map((value) => (typeof value === "string" ? value.trim() : ""))
       .find((value) => value && value.toLowerCase() !== "null")
+  const isRoute = inventoryLayer === Layer.PohjoisPohjanmaaRoutes
+  if (isRoute || inventoryLayer === Layer.PohjoisPohjanmaaAreas) {
+    const name = text(isRoute ? p.NIMI : p.ALUENIMI)
+    if (!name) return []
+    return [
+      {
+        type: "Feature",
+        id: `${inventoryLayer}.${feature.id}`,
+        geometry: feature.geometry,
+        models: [],
+        maisemanMuisti: [],
+        properties: {
+          inventoryLayer,
+          name:
+            isRoute &&
+            /^(Saviselkä - Piippola mus|Piippola-Saviselkä museo)$/.test(name)
+              ? "Saviselkä–Piippola-museotie"
+              : name,
+          siteId: !isRoute && Number.isInteger(p.ID) ? String(p.ID) : undefined,
+          // The source has a negative Pinta_ala for Lamujokivarsi.
+          areaHa:
+            !isRoute && p.Shape__Area > 0 ? p.Shape__Area / 10000 : undefined,
+          lengthM: isRoute && p.Shape__Length > 0 ? p.Shape__Length : undefined
+        }
+      }
+    ]
+  }
   if (inventoryLayer === Layer.PaijatHameAreas) {
     const name = text(p.ALUE_NIMI)
     if (!name) return []
