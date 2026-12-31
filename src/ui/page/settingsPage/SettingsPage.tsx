@@ -150,7 +150,9 @@ export const SettingsPage: React.FC = () => {
     return (
       <Accordion.Item key={key} eventKey={key}>
         <Accordion.Header>
-          <span className="flex-grow-1">{t(`settings.topics.${key}`)}</span>
+          <span className="flex-grow-1 fw-semibold">
+            {t(`settings.topics.${key}`)}
+          </span>
           <Badge
             pill
             bg={active ? "primary" : "secondary"}

@@ -543,8 +543,10 @@
   },
   "search": {
     "title": "Search sites",
-    "info": "You can search by site name (e.g. Turun linna) or register ID (e.g. 200284 or Sa 14.1). Search also covers enabled Satakunta built heritage layers and named sites and roads in the King’s Atlas of Uusimaa. Search also includes site names in enabled building inventories.",
-    "placeholder": "Enter the name or part of a name",
+    "info": "Site name, part of a name or register ID",
+    "placeholder": "At least 3 characters",
+    "examples": "E.g. Turun linna, 200284 or Sa 14.1",
+    "scope": "Search covers only active datasets. You can change your selection in the map settings.",
     "searchButton": "Search",
     "error": "The search term must contain at least three characters",
     "searchResultTitle": "Search Results",

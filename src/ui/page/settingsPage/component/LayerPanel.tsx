@@ -53,7 +53,7 @@ export function LayerPanel({
         />
         <button
           type="button"
-          className="d-flex align-items-center justify-content-between gap-2 flex-grow-1 border-0 bg-transparent text-start fw-semibold"
+          className="d-flex align-items-center justify-content-between gap-2 flex-grow-1 border-0 bg-transparent text-start"
           aria-expanded={open}
           aria-controls={`options-${id}`}
           onClick={(event) => {

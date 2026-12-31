@@ -543,8 +543,10 @@
   },
   "search": {
     "title": "Hae kohteita",
-    "info": "Voit hakea kohteen nimellä (esim. Turun linna) tai rekisterin tunnuksella (esim. 200284 tai Sa 14.1). Haku kattaa myös käytössä olevat Satakunnan rakennusperintötasot sekä Uudenmaan Kuninkaan kartaston nimetyt kohteet ja tiet. Haku kattaa myös käytössä olevien rakennusinventointien kohdenimet.",
-    "placeholder": "Kirjoita kohteen nimi tai sen osa",
+    "info": "Kohteen nimi, nimen osa tai rekisteritunnus",
+    "placeholder": "Vähintään 3 merkkiä",
+    "examples": "Esim. Turun linna, 200284 tai Sa 14.1",
+    "scope": "Haku kattaa vain käytössä olevat aineistot. Voit muuttaa valintoja kartan asetuksissa.",
     "searchButton": "Hae",
     "error": "Hakusanan pitää olla vähintään kolme merkkiä",
     "searchResultTitle": "Hakutulokset",

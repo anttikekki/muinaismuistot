@@ -544,8 +544,10 @@
   },
   "search": {
     "title": "Sök objekt",
-    "info": "Du kan söka med objektnamn (t.ex. Turun linna) eller objektets register-id (t.ex. 200284 eller Sa 14.1). Sökningen omfattar också aktiverade lager för Satakuntas byggnadsarv samt namngivna objekt och vägar i Kungens kartverk i Nyland. Sökningen omfattar också objektnamn i aktiverade byggnadsinventeringar.",
-    "placeholder": "Sök med namn eller beskrivning",
+    "info": "Objektets namn, en del av namnet eller register-ID",
+    "placeholder": "Minst 3 tecken",
+    "examples": "T.ex. Turun linna, 200284 eller Sa 14.1",
+    "scope": "Sökningen omfattar bara aktiva datamängder. Du kan ändra urvalet i kartans inställningar.",
     "searchButton": "Sök",
     "error": "Sökord behöver innehålla minst tre tecken",
     "searchResultTitle": "Sökresultat",

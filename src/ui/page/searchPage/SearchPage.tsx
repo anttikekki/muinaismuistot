@@ -78,9 +78,11 @@ export const SearchPage: React.FC = () => {
               <Alert variant="danger">{t(`search.error`)}</Alert>
             )}
 
-            <Form.Label>{t(`search.info`)}</Form.Label>
+            <Form.Label htmlFor="site-search">{t("search.info")}</Form.Label>
             <InputGroup>
               <Form.Control
+                id="site-search"
+                aria-describedby="search-examples search-scope"
                 type="text"
                 ref={inputRef}
                 placeholder={t(`search.placeholder`) ?? undefined}
@@ -91,6 +93,12 @@ export const SearchPage: React.FC = () => {
                 {t(`search.searchButton`)}
               </Button>
             </InputGroup>
+            <Form.Text id="search-examples" className="d-block">
+              {t("search.examples")}
+            </Form.Text>
+            <p id="search-scope" className="mt-3 mb-0">
+              {t("search.scope")}
+            </p>
           </Form>
         </Col>
       </Row>
