@@ -22,6 +22,8 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.PohjoisKarjalaSites]: "#903838",
+  [Layer.PohjoisKarjalaAreas]: "#14627b",
   [Layer.EtelaKarjalaSites]: "#9d3f66",
   [Layer.EtelaKarjalaRoutes]: "#914811",
   [Layer.EtelaKarjalaAreas]: "#03695d",
@@ -158,7 +160,18 @@ export function isEtelaKarjalaLayer(layer: Layer) {
   )
 }
 
+const pohjoisKarjala =
+  "https://services-eu1.arcgis.com/CgK8YL98yyUw8PlU/arcgis/rest/services/Maakuntakaavayhdistelmä/FeatureServer"
+
+export function isPohjoisKarjalaLayer(layer: Layer) {
+  return (
+    layer === Layer.PohjoisKarjalaSites || layer === Layer.PohjoisKarjalaAreas
+  )
+}
+
 export const arcgisServices = {
+  [Layer.PohjoisKarjalaSites]: pohjoisKarjala + "/1",
+  [Layer.PohjoisKarjalaAreas]: pohjoisKarjala + "/3",
   [Layer.EtelaKarjalaSites]: etelaKarjala + "/2",
   [Layer.EtelaKarjalaAreas]: etelaKarjala + "/3",
   [Layer.EtelaKarjalaRoutes]: etelaKarjala + "/4",
@@ -316,6 +329,28 @@ function readArcGIS(
               ? p.Shape__Length
               : undefined,
           card
+        }
+      }
+    ]
+  }
+  if (isPohjoisKarjalaLayer(inventoryLayer)) {
+    const name = text(p.kohteenNim)?.replace(/\s+/g, " ")
+    if (!name || p.kaavaMerkL !== "ma/km") return []
+    return [
+      {
+        type: "Feature",
+        id: `${inventoryLayer}.${feature.id}`,
+        geometry: feature.geometry,
+        models: [],
+        maisemanMuisti: [],
+        properties: {
+          inventoryLayer,
+          name,
+          siteId: text(p.kohdeTunnu),
+          areaHa:
+            inventoryLayer === Layer.PohjoisKarjalaAreas && p.Shape__Area > 0
+              ? p.Shape__Area / 10000
+              : undefined
         }
       }
     ]

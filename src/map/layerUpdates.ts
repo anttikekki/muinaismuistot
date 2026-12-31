@@ -1,4 +1,4 @@
-import { LayerGroup } from "../common/layers.types"
+import { inventoryGroups, LayerGroup } from "../common/layers.types"
 import type { StartListening } from "../store"
 import { actions } from "../store/settingsSlice"
 import type { Settings } from "../store/storeTypes"
@@ -35,6 +35,7 @@ export function registerLayerListeners(
     [LayerGroup.PohjoisSavo]: [layers.pohjoisSavo],
     [LayerGroup.Pirkanmaa]: [layers.pirkanmaa],
     [LayerGroup.Pohjanmaa]: [layers.pohjanmaa],
+    [LayerGroup.PohjoisKarjala]: [layers.pohjoisKarjala],
     [LayerGroup.EtelaKarjala]: [layers.etelaKarjala],
     [LayerGroup.Kymenlaakso]: [layers.kymenlaakso],
     [LayerGroup.PohjoisPohjanmaa]: [layers.pohjoisPohjanmaa],
@@ -71,6 +72,7 @@ export function registerLayerListeners(
       case LayerGroup.PohjoisSavo:
       case LayerGroup.Pirkanmaa:
       case LayerGroup.Pohjanmaa:
+      case LayerGroup.PohjoisKarjala:
       case LayerGroup.EtelaKarjala:
       case LayerGroup.Kymenlaakso:
       case LayerGroup.PohjoisPohjanmaa:
@@ -112,6 +114,14 @@ export function registerLayerListeners(
       for (const layer of groups[payload.layerGroup]) {
         if ("opacityChanged" in layer) layer.opacityChanged(api.getState())
       }
+    }
+  })
+  startListening({
+    actionCreator: actions.enableInventoryGroups,
+    effect: (_, api) => {
+      const settings = api.getState()
+      for (const group of inventoryGroups)
+        for (const layer of groups[group]) layer.updateLayerVisibility(settings)
     }
   })
   startListening({

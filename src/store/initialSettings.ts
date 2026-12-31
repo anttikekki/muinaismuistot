@@ -206,6 +206,11 @@ export const initialSettings: Settings = {
     opacity: 1,
     enabled: false
   },
+  pohjoisKarjala: {
+    selectedLayers: Object.values(inventoryLayers.pohjoisKarjala),
+    opacity: 1,
+    enabled: false
+  },
   etelaKarjala: {
     selectedLayers: Object.values(inventoryLayers.etelaKarjala),
     opacity: 1,

@@ -173,6 +173,7 @@ export interface Settings {
   pohjoisSavo: InventorySettings<typeof inventoryLayers.pohjoisSavo>
   pirkanmaa: InventorySettings<typeof inventoryLayers.pirkanmaa>
   pohjanmaa: InventorySettings<typeof inventoryLayers.pohjanmaa>
+  pohjoisKarjala: InventorySettings<typeof inventoryLayers.pohjoisKarjala>
   etelaKarjala: InventorySettings<typeof inventoryLayers.etelaKarjala>
   kymenlaakso: InventorySettings<typeof inventoryLayers.kymenlaakso>
   pohjoisPohjanmaa: InventorySettings<typeof inventoryLayers.pohjoisPohjanmaa>

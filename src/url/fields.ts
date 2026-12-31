@@ -344,6 +344,25 @@ export const fields = [
     opacity(LayerGroup.Pohjanmaa)
   ),
   field(
+    "pohjoisKarjalaLayer",
+    (s) => s.pohjoisKarjala.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.PohjoisKarjala,
+        layers
+      })
+  ),
+  field(
+    "pohjoisKarjalaEnabled",
+    (s) => s.pohjoisKarjala.enabled,
+    enable(LayerGroup.PohjoisKarjala)
+  ),
+  field(
+    "pohjoisKarjalaOpacity",
+    (s) => s.pohjoisKarjala.opacity,
+    opacity(LayerGroup.PohjoisKarjala)
+  ),
+  field(
     "etelaKarjalaLayer",
     (s) => s.etelaKarjala.selectedLayers,
     (layers) =>

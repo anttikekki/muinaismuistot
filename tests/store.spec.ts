@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 import {
+  inventoryGroups,
   LayerGroup,
   Language,
   MuseovirastoLayer,
@@ -47,6 +48,7 @@ test("layer visibility changes only the requested group", () => {
     [LayerGroup.PohjoisSavo]: (s: Settings) => s.pohjoisSavo,
     [LayerGroup.Pirkanmaa]: (s: Settings) => s.pirkanmaa,
     [LayerGroup.Pohjanmaa]: (s: Settings) => s.pohjanmaa,
+    [LayerGroup.PohjoisKarjala]: (s: Settings) => s.pohjoisKarjala,
     [LayerGroup.EtelaKarjala]: (s: Settings) => s.etelaKarjala,
     [LayerGroup.Kymenlaakso]: (s: Settings) => s.kymenlaakso,
     [LayerGroup.PohjoisPohjanmaa]: (s: Settings) => s.pohjoisPohjanmaa,
@@ -229,4 +231,21 @@ test("map commands do not update coordinates or zoom before OpenLayers responds"
     actions.identifyFeatures({ coordinates: [1, 2], requestTimestamp: 1 })
   )
   expect(store.getState()).toBe(initialSettings)
+})
+
+test("enabling all inventories restores empty selections and retains custom layers", () => {
+  const custom = initialSettings.pohjoisKarjala.selectedLayers.slice(0, 1)
+  const store = createStore({
+    ...initialSettings,
+    pohjoisKarjala: { ...initialSettings.pohjoisKarjala, selectedLayers: custom },
+    mip: { ...initialSettings.mip, enabled: true, selectedLayers: [] }
+  })
+  for (const enabled of [true, false]) {
+    store.dispatch(actions.enableInventoryGroups(enabled))
+    const state = store.getState()
+    for (const group of inventoryGroups) expect(state[group].enabled).toBe(enabled)
+    expect(state.mip.selectedLayers).toEqual(initialSettings.mip.selectedLayers)
+    expect(state.pohjoisKarjala.selectedLayers).toEqual(custom)
+    expect(state.museovirasto).toEqual(initialSettings.museovirasto)
+  }
 })

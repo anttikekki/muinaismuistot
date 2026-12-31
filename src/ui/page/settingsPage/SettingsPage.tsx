@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import type { AccordionEventKey } from "react-bootstrap/AccordionContext"
-import { Accordion, Badge } from "react-bootstrap"
+import { Accordion, Badge, Form } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import { PageId } from "../../../store/storeTypes"
 import { Page } from "../Page"
@@ -32,8 +32,8 @@ import { ViabundusMapLayerSelectionPanel } from "./component/ViabundusMapLayerSe
 
 import { shallowEqual } from "react-redux"
 import { inventoryGroups, LayerGroup } from "../../../common/layers.types"
-import { useAppSelector } from "../../../store/hooks"
-import { layerSettings } from "../../../store/settingsSlice"
+import { useAppDispatch, useAppSelector } from "../../../store/hooks"
+import { actions, layerSettings } from "../../../store/settingsSlice"
 import { LayerPanelContext } from "./component/LayerPanel"
 import { useSplitLayers } from "./useSplitLayers"
 
@@ -43,8 +43,14 @@ export const SettingsPage: React.FC = () => {
   const [expanded, setExpanded] = useState<Record<string, string | undefined>>(
     {}
   )
+  const dispatch = useAppDispatch()
   const layers = useAppSelector(layerSettings, shallowEqual)
   const { maps, fortifications, heritage, overlays } = useSplitLayers()
+  function toggleBuildings(enabled: boolean) {
+    dispatch(actions.enableInventoryGroups(enabled))
+    if (heritage.enabled !== enabled) heritage.onChange(enabled)
+  }
+
   function row(id: LayerGroup, panel: React.ReactNode) {
     return { id, panel, enabled: layers[id].enabled }
   }
@@ -74,7 +80,9 @@ export const SettingsPage: React.FC = () => {
       key: "buildings",
       rows: [
         ...inventoryGroups.map((group) => ({
-          ...row(group, <InventorySelection group={group} />),
+          id: group,
+          panel: <InventorySelection group={group} />,
+          enabled: layers[group].enabled && layers[group].selectedLayers.length > 0,
           title: t(`settings.inventory.${group}`)
         })),
         {
@@ -150,7 +158,7 @@ export const SettingsPage: React.FC = () => {
     return (
       <Accordion.Item key={key} eventKey={key}>
         <Accordion.Header>
-          <span className="flex-grow-1 fw-semibold">
+          <span className="flex-grow-1">
             {t(`settings.topics.${key}`)}
           </span>
           <Badge
@@ -166,6 +174,16 @@ export const SettingsPage: React.FC = () => {
         </Accordion.Header>
         <Accordion.Collapse eventKey={key} mountOnEnter>
           <div className="accordion-body d-grid gap-2 p-2 p-sm-3">
+            {key === "buildings" && (
+              <Form.Check
+                type="switch"
+                id="switch-all-building-datasets"
+                className="ms-3 mb-0"
+                label={t("settings.inventory.allDatasets")}
+                checked={active === rows.length}
+                onChange={(event) => toggleBuildings(event.target.checked)}
+              />
+            )}
             {rows.map(({ id, panel }) => (
               <LayerPanelContext.Provider
                 key={id}

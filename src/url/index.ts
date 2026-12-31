@@ -12,6 +12,7 @@ export function registerURLListener(startListening: StartListening) {
       actions.selectVisibleLayers,
       actions.selectHelsinkiHistoricalMap,
       actions.enableHelsinkiHistoricalMap,
+      actions.enableInventoryGroups,
       actions.enableLayerGroup,
       actions.selectTypes,
       actions.selectDatings,

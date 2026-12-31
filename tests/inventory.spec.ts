@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
 import { uusimaaReport } from "../src/map/layer/uusimaaReport"
+import { addPohjoisKarjalaReport } from "../src/map/layer/pohjoisKarjalaReport"
 import { addEtelaKarjalaReport } from "../src/map/layer/etelaKarjalaReport"
 import { addKymenlaaksoReport } from "../src/map/layer/kymenlaaksoReport"
 import { addPohjoisPohjanmaaReport } from "../src/map/layer/pohjoisPohjanmaaReport"
@@ -360,4 +361,55 @@ test("South Karelia preserves area and route measurements without guessing repor
   expect(road.properties.lengthM).toBe(13555)
   expect(road.properties.municipality).toBe("Rautjärvi")
   expect(road.properties.reports).toBeUndefined()
+})
+
+test("North Karelia matches regional cards by plan ID and original name", () => {
+  function site(kohteenNim: string, kaavaMerkL = "ma/km") {
+    return readInventoryFeature(
+      {
+        type: "Feature",
+        id: 1,
+        geometry: { type: "Point", coordinates: [0, 0] },
+        properties: { kaavaMerkL, kohteenNim, kohdeTunnu: "m11006pi1212" }
+      },
+      Layer.PohjoisKarjalaSites
+    )
+  }
+  const name = "SOK:n vanha konttori- ja varastorakennus"
+  const [record] = site(name + "_Joensuu")
+  addPohjoisKarjalaReport(record)
+  expect(record.properties).toMatchObject({
+    name,
+    municipality: "Joensuu",
+    dating: "1937",
+    type: "Myymälä- ja liikerakennukset",
+    reports: [expect.stringMatching(/Kohdekortit-Joensuu\.pdf#page=3$/)]
+  })
+  const [changed] = site("Toinen kohde")
+  addPohjoisKarjalaReport(changed)
+  expect(changed.properties.reports).toBeUndefined()
+  expect(site(name, "vky")).toEqual([])
+})
+
+test("North Karelia uses the separate Heinävesi appendix for Palokki", () => {
+  const [area] = readInventoryFeature(
+    {
+      type: "Feature",
+      id: 2,
+      geometry: { type: "Polygon", coordinates: [] },
+      properties: {
+        kaavaMerkL: "ma/km",
+        kohteenNim: "Palokin sahan alue ja koulu",
+        kohdeTunnu: "m11007oa33",
+        Shape__Area: 15000
+      }
+    },
+    Layer.PohjoisKarjalaAreas
+  )
+  addPohjoisKarjalaReport(area)
+  expect(area.properties).toMatchObject({
+    municipality: "Heinävesi",
+    areaHa: 1.5,
+    reports: [expect.stringMatching(/Heinaveden-.*\.pdf#page=14$/)]
+  })
 })

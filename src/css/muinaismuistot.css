@@ -213,10 +213,6 @@ body,
   color: var(--bs-primary-text-emphasis);
 }
 
-.layer-panel-header button[aria-expanded="true"] {
-  font-weight: 600;
-}
-
 .layer-panel-header button {
   color: inherit;
   padding: 0.75rem 1rem 0.75rem 0.5rem;

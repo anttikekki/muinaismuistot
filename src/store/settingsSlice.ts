@@ -1,5 +1,6 @@
 import { createAction, createSlice, type PayloadAction } from "@reduxjs/toolkit"
 import {
+  inventoryGroups,
   LayerGroup,
   type HelsinkiHistoricalMap,
   type Language,
@@ -36,6 +37,7 @@ export function layerSettings(state: Settings) {
     [LayerGroup.PohjoisSavo]: state.pohjoisSavo,
     [LayerGroup.Pirkanmaa]: state.pirkanmaa,
     [LayerGroup.Pohjanmaa]: state.pohjanmaa,
+    [LayerGroup.PohjoisKarjala]: state.pohjoisKarjala,
     [LayerGroup.EtelaKarjala]: state.etelaKarjala,
     [LayerGroup.Kymenlaakso]: state.kymenlaakso,
     [LayerGroup.PohjoisPohjanmaa]: state.pohjoisPohjanmaa,
@@ -69,6 +71,14 @@ const settingsSlice = createSlice({
   name: "settings",
   initialState: initialSettings,
   reducers: {
+    enableInventoryGroups(state, { payload: enabled }: PayloadAction<boolean>) {
+      for (const group of inventoryGroups) {
+        const settings = state[group]
+        settings.enabled = enabled
+        if (enabled && !settings.selectedLayers.length)
+          settings.selectedLayers = initialSettings[group].selectedLayers
+      }
+    },
     enableLayerGroup(
       state,
       { payload }: PayloadAction<{ layerGroup: LayerGroup; enabled: boolean }>
@@ -125,6 +135,9 @@ const settingsSlice = createSlice({
           break
         case LayerGroup.Pohjanmaa:
           state.pohjanmaa.selectedLayers = payload.layers
+          break
+        case LayerGroup.PohjoisKarjala:
+          state.pohjoisKarjala.selectedLayers = payload.layers
           break
         case LayerGroup.EtelaKarjala:
           state.etelaKarjala.selectedLayers = payload.layers

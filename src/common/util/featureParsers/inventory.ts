@@ -1,6 +1,10 @@
 import type { TFunction } from "i18next"
 import { InventoryLayer } from "../../layers.types"
-import { isKymenlaaksoLayer, type InventoryFeature } from "../../inventory"
+import {
+  isPohjoisKarjalaLayer,
+  isKymenlaaksoLayer,
+  type InventoryFeature
+} from "../../inventory"
 
 // Åland combines Swedish terms in one field. Commas after a hyphen
 // belong to a compound such as "odlings-, hag-, betesmark".
@@ -8,6 +12,8 @@ export function getInventoryType(
   t: TFunction,
   { aland, type, inventoryLayer }: InventoryFeature["properties"]
 ) {
+  if (isPohjoisKarjalaLayer(inventoryLayer) && type)
+    return t(`data.pohjoisKarjalaTypes.${type}`, type)
   if (isKymenlaaksoLayer(inventoryLayer) && type)
     return t(`data.kymenlaaksoTypes.${type}`, type)
   if (inventoryLayer === InventoryLayer.PohjoisPohjanmaaAreas && type)

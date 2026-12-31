@@ -93,6 +93,8 @@ export const layerIconStyles: Record<SvgLayer, IconStyle | null> = {
   [InventoryLayer.AlandEnvironments]: square(inventoryColors[InventoryLayer.AlandEnvironments]),
   [InventoryLayer.AlandLandscapes]: square(inventoryColors[InventoryLayer.AlandLandscapes]),
   [InventoryLayer.PohjanmaaAreas]: square(inventoryColors[InventoryLayer.PohjanmaaAreas]),
+  [InventoryLayer.PohjoisKarjalaSites]: square(inventoryColors[InventoryLayer.PohjoisKarjalaSites], "#fff"),
+  [InventoryLayer.PohjoisKarjalaAreas]: square(inventoryColors[InventoryLayer.PohjoisKarjalaAreas]),
   [InventoryLayer.EtelaKarjalaRoutes]: { type: "line", strokeColor: inventoryColors[InventoryLayer.EtelaKarjalaRoutes] },
   [InventoryLayer.EtelaKarjalaSites]: square(inventoryColors[InventoryLayer.EtelaKarjalaSites], "#fff"),
   [InventoryLayer.EtelaKarjalaAreas]: square(inventoryColors[InventoryLayer.EtelaKarjalaAreas]),
