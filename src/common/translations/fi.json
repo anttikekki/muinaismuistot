@@ -171,8 +171,8 @@
       "buildings": "Rakennusperintö",
       "maps": "Historialliset kartat ja ilmakuvat",
       "land": "Historiallinen asutus ja maankäyttö",
-      "soil": "Maaperä ja muinaisrannat",
-      "active": "käytössä"
+      "soil": "Maannousu, muinaisrannat ja maaperä",
+      "datasetCount": "Aineistoja käytössä {{active}}, yhteensä {{total}}"
     },
     "title": "Asetukset",
     "common": {

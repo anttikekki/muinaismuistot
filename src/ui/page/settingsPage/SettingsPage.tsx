@@ -39,7 +39,7 @@ import { useSplitLayers } from "./useSplitLayers"
 
 export const SettingsPage: React.FC = () => {
   const { t } = useTranslation()
-  const [openSections, setOpenSections] = useState<AccordionEventKey>([])
+  const [openSections, setOpenSections] = useState<string[]>([])
   const [expanded, setExpanded] = useState<Record<string, string | undefined>>(
     {}
   )
@@ -122,23 +122,41 @@ export const SettingsPage: React.FC = () => {
       ]
     }
   ] as const
+  function selectSections(selection: AccordionEventKey) {
+    const next = Array.isArray(selection)
+      ? selection
+      : selection
+        ? [selection]
+        : []
+    const opened = sections.find(
+      ({ key }) => next.includes(key) && !openSections.includes(key)
+    )
+    if (opened && opened.rows.length === 1) {
+      setExpanded((prev) => ({ ...prev, [opened.key]: opened.rows[0].id }))
+    }
+    setOpenSections(next)
+  }
+
   const topics = sections.map(({ key, rows }) => {
-    const active = rows.filter((row) => row.enabled)
+    const active = rows.filter((row) => row.enabled).length
+    const countLabel = t("settings.topics.datasetCount", {
+      active,
+      total: rows.length
+    })
     return (
       <Accordion.Item key={key} eventKey={key}>
         <Accordion.Header>
           <span className="flex-grow-1">{t(`settings.topics.${key}`)}</span>
           <Badge
             pill
-            bg={active.length ? "primary" : "secondary"}
+            bg={active ? "primary" : "secondary"}
             className="mx-2"
+            title={countLabel}
+            aria-hidden="true"
           >
-            {active.length}
-            <span className="visually-hidden">
-              {" "}
-              {t("settings.topics.active")}
-            </span>
+            {active}/{rows.length}
           </Badge>
+          <span className="visually-hidden">{countLabel}</span>
         </Accordion.Header>
         <Accordion.Collapse eventKey={key} mountOnEnter>
           <div className="accordion-body d-grid gap-2 p-2 p-sm-3">
@@ -169,7 +187,7 @@ export const SettingsPage: React.FC = () => {
       pageId={PageId.Settings}
       rememberScrollPosition
     >
-      <Accordion alwaysOpen activeKey={openSections} onSelect={setOpenSections}>
+      <Accordion alwaysOpen activeKey={openSections} onSelect={selectSections}>
         {topics}
       </Accordion>
     </Page>

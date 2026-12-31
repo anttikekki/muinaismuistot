@@ -171,8 +171,8 @@
       "buildings": "Byggnadsarv",
       "maps": "Historiska kartor och flygbilder",
       "land": "Historisk bebyggelse och markanvändning",
-      "soil": "Jordarter och forntida stränder",
-      "active": "aktiva"
+      "soil": "Landhöjning, forntida stränder och jordarter",
+      "datasetCount": "Aktiva datamängder {{active}} av {{total}}"
     },
     "title": "Inställningar",
     "common": {

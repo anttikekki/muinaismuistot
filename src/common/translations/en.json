@@ -171,8 +171,8 @@
       "buildings": "Built heritage",
       "maps": "Historical maps and aerial photos",
       "land": "Historical settlement and land use",
-      "soil": "Soils and ancient shorelines",
-      "active": "active"
+      "soil": "Land uplift, ancient shorelines and soils",
+      "datasetCount": "Active datasets {{active}} of {{total}}"
     },
     "title": "Settings",
     "common": {
