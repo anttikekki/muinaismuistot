@@ -320,16 +320,16 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisSavo heritage mip"],
-    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
-    ["en", /^Built heritage/, "alandHeritage kioski kantaHame pohjoisSavo pohjanmaa pirkanmaa heritage etelaPohjanmaa esku mip"]
+    ["fi", /^Rakennusperintö/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisSavo heritage uusimaaHeritage mip"],
+    ["sv", /^Byggnadsarv/, "pirkanmaa mip kantaHame kioski pohjoisSavo uusimaaHeritage heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage/, "alandHeritage kioski kantaHame pohjoisSavo pohjanmaa pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
     await page.locator("#map-button-settings button").click()
     await page.getByRole("button", { name: heading }).click()
     const switches = page.locator(".layer-panel-header input:visible")
-    await expect(switches).toHaveCount(10)
+    await expect(switches).toHaveCount(11)
     expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
       .toEqual(order.split(" ").map(id => "switch-" + id))
   }
@@ -349,7 +349,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/10")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/11")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -574,4 +574,42 @@ test("Åland heritage only loads on activation and is independent of archaeology
   await expect(page.getByText(/Ahvenanmaan rakennusperintö · Kesämökit/)).toBeVisible()
   await expect(page.getByText("Fi 2.1", { exact: true })).toBeVisible()
   expect(requests).toHaveLength(4)
+})
+
+test("Uusimaa heritage loads on activation and links to the area description", async ({ page }) => {
+  let requests = 0
+  await page.route("**/AvoimetAineistot/Kulttuuriymp*/MapServer/1/query?*", async route => {
+    requests++
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: [{
+        type: "Feature",
+        id: 1,
+        geometry: { type: "Polygon", coordinates: [[[272200,6632800],[272340,6632800],[272340,6632930],[272200,6632930],[272200,6632800]]] },
+        properties: {
+          Nimi: "Russarön majakka ja linnoituslaitteet",
+          Kunta: "Hanko",
+          Kuvaus: "Majakka ja merilinnoitteita.",
+          Perustelut: "Merenkulun historia.",
+          Pinta_ala_ha: 145.92079583367897
+        }
+      }]
+    } })
+  })
+  await page.goto("/#lang=fi&center=272270,6632863&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  const toggle = page.locator("#switch-uusimaaHeritage")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toBe(0)
+  await toggle.check()
+  await expect.poll(() => requests).toBe(1)
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("145,92 ha", { exact: true })).toBeVisible()
+  await expect(page.getByText("Majakka ja merilinnoitteita.")).toBeVisible()
+  await expect(page.getByText("Merenkulun historia.")).toBeVisible()
+  await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /\.pdf#page=51$/)
+  expect(requests).toBe(1)
 })

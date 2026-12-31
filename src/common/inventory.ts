@@ -21,6 +21,7 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.UusimaaHeritageAreas]: "#a32e68",
   [Layer.KantaHameSites]: "#086ca0",
   [Layer.KantaHameRoutes]: "#433b89",
   [Layer.KantaHameAreas]: "#12546e"
@@ -41,6 +42,7 @@ export type InventoryFeature = Feature<
     inventoryLayer: Layer
     name: string
     municipality?: string
+    areaHa?: number
     village?: string
     identifier?: string
     siteId?: string
@@ -113,6 +115,8 @@ export const arcgisServices = {
   ...alandServices,
   [Layer.PirkanmaaAreas]:
     "https://services-eu1.arcgis.com/Wd6XGXvnPuLuEzzr/arcgis/rest/services/MKY__Maakunnallisesti_arvokkaat_rakennetut_kulttuuriympäristöt_PL_2016/FeatureServer/9",
+  [Layer.UusimaaHeritageAreas]:
+    "https://kartta.uudenmaanliitto.fi/arcgis/rest/services/AvoimetAineistot/Kulttuuriympäristöt/MapServer/1",
   [Layer.PohjanmaaAreas]:
     "https://services-eu1.arcgis.com/z24C2b6GIPePq4fS/arcgis/rest/services/Kulturmiljöobjektens_områdesavgränsning/FeatureServer/0",
   [Layer.KantaHameSites]: hame + "/KH_MRKY_2019_pisteet/FeatureServer/0",
@@ -216,6 +220,7 @@ function readArcGIS(
   const sv = text(p.objektsNamn)
   const name = fi && sv && fi !== sv ? fi + " / " + sv : fi || sv
   if (!name) return []
+  const isUusimaa = inventoryLayer === Layer.UusimaaHeritageAreas
   const reports = [
     p.linkkiSelvitys,
     p.linkkiSelvitys1,
@@ -223,7 +228,7 @@ function readArcGIS(
     p.Linkki2_U,
     p.linkkiSelv,
     p.linkki,
-    p.Kuvaus
+    inventoryLayer === Layer.PirkanmaaAreas ? p.Kuvaus : undefined
   ]
     .map((value) => text(value)?.replace(/\.pdf(?:f|\.pdf)(?=#|$)/i, ".pdf"))
     .filter(
@@ -235,6 +240,7 @@ function readArcGIS(
     )
   const photo = text(p.kuvanURL, p.kuvanURL_U, p.Kuva)
   const rationale = [
+    isUusimaa ? p.Perustelut : undefined,
     p.arvojenPerustelu,
     p.ArvojenPerustelu,
     p.arvojenP_1,
@@ -255,6 +261,11 @@ function readArcGIS(
         inventoryLayer,
         name,
         municipality: text(p.KUNTA, p.Kunta, p.CONCATENAT),
+        areaHa:
+          isUusimaa && Number.isFinite(p.Pinta_ala_ha)
+            ? p.Pinta_ala_ha
+            : undefined,
+        summary: isUusimaa ? text(p.Kuvaus) : undefined,
         siteId: text(p.kohdeTunnus, p.Numero),
         project: text(p.Selvitys),
         type: text(p.Aluetyyppi, p.Aluetyyp_1, p.kuvaus),

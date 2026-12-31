@@ -47,7 +47,7 @@ interface Props extends FeatureCollapsePanelCommonExternalProps {
 }
 
 export function BuiltHeritagePanel({ feature, ...props }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const data = feature.properties
   const isEtelaPohjanmaa = isEtelaPohjanmaaLayer(data.inventoryLayer)
   const values = (data.values ?? "")
@@ -78,6 +78,13 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         value={data.identifier}
       />
       <Field label={t("details.field.id")} value={data.siteId} />
+      {data.areaHa != null && (
+        <Field label={t("settings.inventory.areaHa")}>
+          {data.areaHa.toLocaleString(i18n.language, {
+            maximumFractionDigits: 2
+          })} ha
+        </Field>
+      )}
       <Field label={t("settings.inventory.mainValue")} value={data.mainValue} />
       {values.length > 0 && (
         <Field label={t("settings.inventory.values")}>

@@ -104,6 +104,11 @@ export function createLayers(
       settings,
       updateTileLoadingStatus
     ),
+    uusimaaHeritage: new InventoryLayers(
+      LayerGroup.UusimaaHeritage,
+      settings,
+      updateTileLoadingStatus
+    ),
     alandHeritage: new InventoryLayers(
       LayerGroup.AlandHeritage,
       settings,

@@ -175,6 +175,17 @@ export class InventoryLayers {
         })
       return (await this.webMap).get(layer) ?? []
     }
+    if (this.region === "uusimaaHeritage") {
+      const [records, { uusimaaReport }] = await Promise.all([
+        fetchInventory(layer, {}),
+        import("./uusimaaReport")
+      ])
+      for (const { properties } of records) {
+        const report = uusimaaReport(properties.name)
+        if (report) properties.reports = [report]
+      }
+      return records
+    }
     if (this.region === "kantaHame") {
       const [records, { kantaHameReport }] = await Promise.all([
         fetchInventory(layer, {}),

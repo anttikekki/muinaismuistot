@@ -20,6 +20,7 @@ export enum LayerGroup {
   PohjoisSavo = "pohjoisSavo",
   Pirkanmaa = "pirkanmaa",
   Pohjanmaa = "pohjanmaa",
+  UusimaaHeritage = "uusimaaHeritage",
   AlandHeritage = "alandHeritage",
   KantaHame = "kantaHame",
   Uusimaa = "Uusimaa",
@@ -260,6 +261,7 @@ export enum InventoryLayer {
   AlandEnvironments = "alandEnvironments",
   AlandLandscapes = "alandLandscapes",
   PohjanmaaAreas = "pohjanmaaAreas",
+  UusimaaHeritageAreas = "uusimaaHeritageAreas",
   KantaHameSites = "kantaHameSites",
   KantaHameRoutes = "kantaHameRoutes",
   KantaHameAreas = "kantaHameAreas"
@@ -290,6 +292,7 @@ export const inventoryLayers = {
     landscapes: InventoryLayer.AlandLandscapes
   },
   pohjanmaa: { areas: InventoryLayer.PohjanmaaAreas },
+  uusimaaHeritage: { areas: InventoryLayer.UusimaaHeritageAreas },
   kantaHame: {
     sites: InventoryLayer.KantaHameSites,
     routes: InventoryLayer.KantaHameRoutes,
@@ -305,6 +308,7 @@ export const inventoryGroups = [
   LayerGroup.PohjoisSavo,
   LayerGroup.Pirkanmaa,
   LayerGroup.Pohjanmaa,
+  LayerGroup.UusimaaHeritage,
   LayerGroup.AlandHeritage,
   LayerGroup.KantaHame
 ] as const

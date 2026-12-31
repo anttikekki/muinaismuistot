@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
+import { uusimaaReport } from "../src/map/layer/uusimaaReport"
 import { readInventoryFeature } from "../src/common/inventory"
 import { InventoryLayer as Layer } from "../src/common/layers.types"
 
@@ -116,4 +117,38 @@ test("Åland distinguishes identical inventory codes and preserves Swedish descr
       protectionDate: "28.02.2005"
     }
   })
+})
+
+test("Uusimaa keeps descriptions, optional hectares and matching PDF pages", () => {
+  const name = "Russarön majakka ja linnoituslaitteet"
+  for (const area of [145.92079583367897, null]) {
+    const [record] = readInventoryFeature(
+      {
+        type: "Feature",
+        id: 1,
+        geometry: { type: "Polygon", coordinates: [] },
+        properties: {
+          Nimi: name,
+          Kunta: "Hanko",
+          Kuvaus: "Majakka ja merilinnoitteita.",
+          Perustelut: "Merenkulun historia.",
+          Pinta_ala_ha: area
+        }
+      },
+      Layer.UusimaaHeritageAreas
+    )
+    expect(record.properties).toMatchObject({
+      name,
+      municipality: "Hanko",
+      summary: "Majakka ja merilinnoitteita.",
+      rationale: "Merenkulun historia.",
+      areaHa: area ?? undefined,
+      reports: []
+    })
+  }
+  expect(uusimaaReport(name)).toMatch(/\.pdf#page=51$/)
+  expect(uusimaaReport("I maailmansodan linnoitteet - Katajaluoto")).toMatch(
+    /\.pdf#page=102$/
+  )
+  expect(uusimaaReport("Helsingin edustan merimaisema")).toBeUndefined()
 })

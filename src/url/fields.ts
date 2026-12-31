@@ -344,6 +344,25 @@ export const fields = [
     opacity(LayerGroup.Pohjanmaa)
   ),
   field(
+    "uusimaaHeritageLayer",
+    (s) => s.uusimaaHeritage.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.UusimaaHeritage,
+        layers
+      })
+  ),
+  field(
+    "uusimaaHeritageEnabled",
+    (s) => s.uusimaaHeritage.enabled,
+    enable(LayerGroup.UusimaaHeritage)
+  ),
+  field(
+    "uusimaaHeritageOpacity",
+    (s) => s.uusimaaHeritage.opacity,
+    opacity(LayerGroup.UusimaaHeritage)
+  ),
+  field(
     "alandHeritageLayer",
     (s) => s.alandHeritage.selectedLayers,
     (layers) =>
