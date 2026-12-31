@@ -322,16 +322,16 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaKarjala etelaPohjanmaa esku kainuu kantaHame keskiPohjanmaa kioski kymenlaakso pirkanmaa pohjanmaa pohjoisKarjala pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
-    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kainuu kymenlaakso kioski keskiPohjanmaa pohjoisKarjala pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage etelaKarjala esku etelaPohjanmaa alandHeritage pohjanmaa"],
-    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski keskiPohjanmaa kainuu kantaHame kymenlaakso pohjoisKarjala pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaKarjala etelaPohjanmaa esku mip uusimaaHeritage"]
+    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaKarjala etelaPohjanmaa esku kainuu kantaHame keskiPohjanmaa kioski kymenlaakso lappi pirkanmaa pohjanmaa pohjoisKarjala pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
+    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kainuu kymenlaakso lappi kioski keskiPohjanmaa pohjoisKarjala pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage etelaKarjala esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski keskiPohjanmaa kainuu kantaHame kymenlaakso lappi pohjoisKarjala pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaKarjala etelaPohjanmaa esku mip uusimaaHeritage"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
     await page.locator("#map-button-settings button").click()
     await page.getByRole("button", { name: heading }).click()
     const switches = page.locator(".layer-panel-header input:visible")
-    await expect(switches).toHaveCount(18)
+    await expect(switches).toHaveCount(19)
     expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
       .toEqual(order.split(" ").map(id => "switch-" + id))
   }
@@ -351,7 +351,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/18")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/19")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -779,7 +779,7 @@ test("all building datasets can be toggled together without changing Satakunta o
   await sites.uncheck()
   await expect(all).not.toBeChecked()
   await all.check()
-  await expect(badge).toHaveText("18/18")
+  await expect(badge).toHaveText("19/19")
   await expect(sites).not.toBeChecked()
   await expect(page).toHaveURL(/pohjoisKarjalaEnabled=/)
   await page.reload()
@@ -787,7 +787,7 @@ test("all building datasets can be toggled together without changing Satakunta o
   await buildings.click()
   await expect(all).toBeChecked()
   await all.uncheck()
-  await expect(badge).toHaveText("0/18")
+  await expect(badge).toHaveText("0/19")
   await expect(page.locator("#switch-heritage")).not.toBeChecked()
   await history.click()
   await expect(overlays).toBeChecked()
@@ -902,4 +902,43 @@ test("Central Ostrobothnia loads three regional layers on demand and links to th
   const link = page.locator(".external-service-alert a")
   await expect(link).toHaveText("Avaa kaavaselostus (PDF, s. 49)")
   await expect(link).toHaveAttribute("href", /vahvistettu22062016.pdf#page=49$/)
+})
+
+test("Lapland loads on demand and links to the corresponding area description", async ({ page }) => {
+  const requests: string[] = []
+  await page.route("**/geoserver/hame_lappi/ows?*", async route => {
+    const params = new URL(route.request().url()).searchParams
+    const name = params.get("typeName")?.split("yhdelma_")[1] ?? ""
+    requests.push(name)
+    expect(params.get("cql_filter")).toContain("'Sa-maV'")
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: name === "pisteet" ? [{
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [255226, 7668504] },
+        properties: {
+          kaavanNimi: "Tunturi-Lapin maakuntakaava",
+          kohdeTunnus: "m19007pi30",
+          kohteenNimi: "Aluetunnus SR 3080",
+          kaavaMerkL: "SR",
+          merkLisati: "3080"
+        }
+      }] : []
+    } })
+  })
+  await page.goto("/#lang=fi&center=255226,7668504&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  const toggle = page.locator("#switch-lappi")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toEqual([])
+  await toggle.check()
+  await expect.poll(() => [...requests].sort()).toEqual(["osa_alueet", "pisteet", "viivat"])
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("Kilpisjärven matkailuhotelli", { exact: true }).first()).toBeVisible()
+  await expect(page.getByText("Enontekiö", { exact: true })).toBeVisible()
+  const link = page.locator(".external-service-alert a")
+  await expect(link).toHaveAttribute("href", /Tunturi-Lapin-.*\.pdf#page=186$/)
 })

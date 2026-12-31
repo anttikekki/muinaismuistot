@@ -22,6 +22,9 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.LappiSites]: "#81458b",
+  [Layer.LappiRoutes]: "#a34228",
+  [Layer.LappiAreas]: "#096b71",
   [Layer.KeskiPohjanmaaSites]: "#704317",
   [Layer.KeskiPohjanmaaRoutes]: "#9d4418",
   [Layer.KeskiPohjanmaaAreas]: "#346d4b",
@@ -98,6 +101,14 @@ export function isKeskiPohjanmaaLayer(layer: Layer) {
     layer === Layer.KeskiPohjanmaaSites ||
     layer === Layer.KeskiPohjanmaaRoutes ||
     layer === Layer.KeskiPohjanmaaAreas
+  )
+}
+
+export function isLappiLayer(layer: Layer) {
+  return (
+    layer === Layer.LappiSites ||
+    layer === Layer.LappiRoutes ||
+    layer === Layer.LappiAreas
   )
 }
 

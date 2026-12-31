@@ -2,6 +2,7 @@ import { InventoryLayer } from "../../../../common/layers.types"
 import { getInventoryType } from "../../../../common/util/featureParsers/inventory"
 import { useTranslation } from "react-i18next"
 import {
+  isLappiLayer,
   isKeskiPohjanmaaLayer,
   isEtelaPohjanmaaLayer,
   isEtelaKarjalaLayer,
@@ -52,6 +53,7 @@ interface Props extends FeatureCollapsePanelCommonExternalProps {
 export function BuiltHeritagePanel({ feature, ...props }: Props) {
   const { t, i18n } = useTranslation()
   const data = feature.properties
+  const isLappi = isLappiLayer(data.inventoryLayer)
   const isKeskiPohjanmaa = isKeskiPohjanmaaLayer(data.inventoryLayer)
   const isEtelaKarjala = isEtelaKarjalaLayer(data.inventoryLayer)
   const isEtelaPohjanmaa = isEtelaPohjanmaaLayer(data.inventoryLayer)
@@ -133,7 +135,7 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         <Field
           key={key}
           label={
-            (isEtelaKarjala || isKeskiPohjanmaa) && key === "project"
+            (isLappi || isEtelaKarjala || isKeskiPohjanmaa) && key === "project"
               ? t("settings.inventory.siteSource")
               : t(`settings.inventory.${key}`)
           }
@@ -201,7 +203,7 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
         </figure>
       )}
       {data.reports?.map((url, index, reports) => {
-        const label = isKeskiPohjanmaa
+        const label = isKeskiPohjanmaa || isLappi
           ? t("settings.inventory.planReport", { page: url.split("#page=")[1] })
           : isEtelaKarjala
             ? t("settings.inventory.etelaKarjalaReport")

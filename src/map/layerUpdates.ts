@@ -35,6 +35,7 @@ export function registerLayerListeners(
     [LayerGroup.PohjoisSavo]: [layers.pohjoisSavo],
     [LayerGroup.Pirkanmaa]: [layers.pirkanmaa],
     [LayerGroup.Pohjanmaa]: [layers.pohjanmaa],
+    [LayerGroup.Lappi]: [layers.lappi],
     [LayerGroup.KeskiPohjanmaa]: [layers.keskiPohjanmaa],
     [LayerGroup.Kainuu]: [layers.kainuu],
     [LayerGroup.PohjoisKarjala]: [layers.pohjoisKarjala],
@@ -74,6 +75,7 @@ export function registerLayerListeners(
       case LayerGroup.PohjoisSavo:
       case LayerGroup.Pirkanmaa:
       case LayerGroup.Pohjanmaa:
+      case LayerGroup.Lappi:
       case LayerGroup.KeskiPohjanmaa:
       case LayerGroup.Kainuu:
       case LayerGroup.PohjoisKarjala:

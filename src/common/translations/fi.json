@@ -80,6 +80,7 @@
       "pohjoisKarjala": "<a href='https://www.pohjois-karjala.fi/vaihekaava1/' target='_blank' rel='noreferrer'>Pohjois-Karjalan maakuntaliitto</a>",
       "kainuu": "<a href='https://avoindata.suomi.fi/data/fi/dataset/kainuun-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame' target='_blank' rel='noreferrer'>Kainuun liitto</a>",
       "keskiPohjanmaa": "<a href='https://avoindata.suomi.fi/data/fi/dataset/keski-pohjanmaan-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa' target='_blank' rel='noreferrer'>Keski-Pohjanmaan liitto</a>",
+      "lappi": "<a href='https://avoindata.suomi.fi/data/fi/dataset/lapin-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame' target='_blank' rel='noreferrer'>Lapin liitto</a>",
       "pohjanmaa": "<a href='https://www.arcgis.com/home/item.html?id=dedcb3e213ae4d4b9a814cff33e2bda6' target='_blank' rel='noreferrer'>Pohjanmaan liitto</a>",
       "kantaHame": "<a href='https://www.arcgis.com/apps/mapviewer/index.html?webmap=e8dca7f854974a16b2db8509c50e663e' target='_blank' rel='noreferrer'>Hämeen liitto</a>",
       "uusimaa": "© Uudenmaan liitto · <a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>$t(settings.uusimaa.usage)</a>",
@@ -156,6 +157,7 @@
       "pohjoisKarjala": "<a href='https://www.pohjois-karjala.fi/vaihekaava1/' target='_blank' rel='noreferrer'>Pohjois-Karjalan maakuntaliitto</a>. Maakuntakaavayhdistelmän rakennetut kulttuuriympäristöt. Kohdetiedot ja PDF-linkit perustuvat vuoden 2014 selvitykseen, kuntakohtaisiin kohdekortteihin ja Heinäveden kaavaselostuksen liitteeseen. Rajapinnassa ei ilmoiteta lisenssiä. Kunnat on määritetty Tilastokeskuksen vuoden 2026 kuntarajoista (1:1 000 000, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>).",
       "kainuu": "<a href='https://avoindata.suomi.fi/data/fi/dataset/kainuun-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame' target='_blank' rel='noreferrer'>Kainuun liitto</a>. Maakuntakaavayhdistelmän kohteet (rh/m ja mkh) Lounaistiedon kautta, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>. Nimitietoja on täydennetty vuoden 2018 selvityksestä, josta ovat peräisin myös kohteiden teemat ja arvottamisperusteet.",
       "keskiPohjanmaa": "<a href='https://avoindata.suomi.fi/data/fi/dataset/keski-pohjanmaan-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa' target='_blank' rel='noreferrer'>Keski-Pohjanmaan liitto</a>. Neljännen vaihemaakuntakaavan (2016) maakunnallisesti tai seudullisesti merkittävät kohteet. Sijainnit ovat yleispiirteisiä (1:200 000). Paikkatiedot Lounaistiedon kautta, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>. Nimet ja kaavakoodit on yhdistetty kohteisiin kaavakartan ja kaavaselostuksen perusteella. PDF-linkit vievät kaavamerkintöjen perusteisiin.",
+      "lappi": "<a href='https://avoindata.suomi.fi/data/fi/dataset/lapin-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame' target='_blank' rel='noreferrer'>Lapin liitto</a>. Länsi-Lapin, Tunturi-Lapin, Pohjois-Lapin sekä Rovaniemen ja Itä-Lapin maakuntakaavat. Mukana on myös saamelaiskulttuurin ja sotahistorian kohteita. Sijainnit ovat yleispiirteisiä. Nimet ja PDF-linkit perustuvat kaavaselostuksiin ja niiden aluekuvauksiin. Paikkatiedot Lounaistiedon kautta, <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noreferrer'>CC BY 4.0</a>.",
       "pohjanmaa": "<a href='https://www.arcgis.com/home/item.html?id=dedcb3e213ae4d4b9a814cff33e2bda6' target='_blank' rel='noreferrer'>Pohjanmaan liitto</a>. Rakennetun kulttuuriympäristön aluerajaukset maakuntakaavassa 2040. Lähteessä ei ilmoiteta avointa lisenssiä.",
       "kantaHame": "<a href='https://www.arcgis.com/apps/mapviewer/index.html?webmap=e8dca7f854974a16b2db8509c50e663e' target='_blank' rel='noreferrer'>Hämeen liitto</a>. Maakunnallisesti merkittävät rakennetut kulttuuriympäristöt (2019). Lähteessä ei ilmoiteta avointa lisenssiä.",
       "uusimaa": "<a href='https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/' target='_blank' rel='noreferrer'>Uudenmaan liiton</a> rajapinnasta haetaan Kuninkaan kartastosta (1776–1805) ja Kuninkaallisesta merikartastosta (1791–1796) digitoidut kohteet, tiet ja alueet. Historiallisten karttojen sijainnit ovat suuntaa antavia. $t(settings.uusimaa.usage). Julkaisija ei ilmoita kartastolle erillistä lisenssiä.",
@@ -355,6 +357,10 @@
       "keskiPohjanmaaRoutes": "Kulttuurihistorialliset tiet ja reitit",
       "keskiPohjanmaaAreas": "Arvokkaat maisema-alueet",
       "planReport": "Avaa kaavaselostus (PDF, s. {{page}})",
+      "lappi": "Lapin kulttuuriympäristöt",
+      "lappiSites": "Rakennusperintö- ja kulttuuriympäristökohteet",
+      "lappiRoutes": "Historialliset tiet ja reitit",
+      "lappiAreas": "Kulttuuriympäristöt ja maisema-alueet",
       "pohjanmaa": "Pohjanmaan rakennusperintö",
       "kantaHame": "Kanta-Hämeen rakennusperintö",
       "pohjoisSavoModern": "Moderni rakennettu kulttuuriympäristö",
@@ -767,6 +773,16 @@
       "Asuinrakennukset": "Asuinrakennukset",
       "Teollisuusympäristöt": "Teollisuusympäristöt",
       "Muut kohteet": "Muut kohteet"
+    },
+    "lappiTypes": {
+      "buildings": "Rakennussuojelukohde",
+      "samiBuildings": "Saamelaiskulttuuriin liittyvä rakennussuojelukohde",
+      "roads": "Historiallinen tie tai reitti",
+      "military": "Toisen maailmansodan sotahistoriallinen kohde",
+      "samiNational": "Valtakunnallisesti arvokas saamelainen kulttuuriympäristö tai maisema",
+      "national": "Valtakunnallisesti arvokas kulttuuriympäristö tai maisema",
+      "sami": "Saamelainen kulttuuriympäristö tai maisema",
+      "environment": "Arvokas kulttuuriympäristö tai maisema"
     },
     "kainuuTypes": {
       "Kirkollishistoria": "Kirkollishistoria",

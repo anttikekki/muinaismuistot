@@ -550,6 +550,11 @@ test("Regional inventories preserve visibility, layer selections and opacity ind
       selectedLayers: initialSettings.keskiPohjanmaa.selectedLayers.slice(1),
       opacity: 0.6
     },
+    lappi: {
+      enabled: true,
+      selectedLayers: initialSettings.lappi.selectedLayers.slice(1),
+      opacity: 0.6
+    },
     pohjoisKarjala: {
       enabled: true,
       selectedLayers: initialSettings.pohjoisKarjala.selectedLayers.slice(1),

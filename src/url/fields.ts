@@ -344,6 +344,25 @@ export const fields = [
     opacity(LayerGroup.Pohjanmaa)
   ),
   field(
+    "lappiLayer",
+    (s) => s.lappi.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Lappi,
+        layers
+      })
+  ),
+  field(
+    "lappiEnabled",
+    (s) => s.lappi.enabled,
+    enable(LayerGroup.Lappi)
+  ),
+  field(
+    "lappiOpacity",
+    (s) => s.lappi.opacity,
+    opacity(LayerGroup.Lappi)
+  ),
+  field(
     "keskiPohjanmaaLayer",
     (s) => s.keskiPohjanmaa.selectedLayers,
     (layers) =>

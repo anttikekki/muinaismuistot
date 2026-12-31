@@ -104,6 +104,11 @@ export function createLayers(
       settings,
       updateTileLoadingStatus
     ),
+    lappi: new InventoryLayers(
+      LayerGroup.Lappi,
+      settings,
+      updateTileLoadingStatus
+    ),
     keskiPohjanmaa: new InventoryLayers(
       LayerGroup.KeskiPohjanmaa,
       settings,

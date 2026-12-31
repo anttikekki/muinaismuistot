@@ -1,6 +1,7 @@
 import type { TFunction } from "i18next"
 import { InventoryLayer } from "../../layers.types"
 import {
+  isLappiLayer,
   isPohjoisKarjalaLayer,
   isKymenlaaksoLayer,
   type InventoryFeature
@@ -12,6 +13,8 @@ export function getInventoryType(
   t: TFunction,
   { aland, type, inventoryLayer }: InventoryFeature["properties"]
 ) {
+  if (isLappiLayer(inventoryLayer) && type)
+    return t(`data.lappiTypes.${type}`, type)
   if (inventoryLayer === InventoryLayer.KainuuSites && type)
     return t(`data.kainuuTypes.${type}`, type)
   if (isPohjoisKarjalaLayer(inventoryLayer) && type)

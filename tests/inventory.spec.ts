@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
 import { uusimaaReport } from "../src/map/layer/uusimaaReport"
+import { readLappiFeatures } from "../src/map/layer/lappiReport"
 import { readKeskiPohjanmaaFeature } from "../src/map/layer/keskiPohjanmaaReport"
 import { addKainuuReport } from "../src/map/layer/kainuuReport"
 import { addPohjoisKarjalaReport } from "../src/map/layer/pohjoisKarjalaReport"
@@ -473,4 +474,63 @@ test("Central Ostrobothnia checks plan IDs and locations before linking unnamed 
     ...area,
     properties: { ...area.properties, kuvaus: "Valtakunnallisesti arvokas maisema-alue" }
   }, layer)).toEqual([])
+})
+
+test("Lapland keeps distinct sites at one point and checks the plan and designation", () => {
+  function point(kohdeTunnus: string, kaavaMerkL: string, merkLisati: string): import("geojson").Feature {
+    return {
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [519379, 7399719] },
+      properties: {
+        kaavanNimi: "Rovaniemen ja Itä-Lapin maakuntakaava",
+        kohdeTunnus,
+        kaavaMerkL,
+        merkLisati
+      }
+    }
+  }
+  const sites = readLappiFeatures([
+    point("m19012pi573", "SR1", "3121"),
+    point("m19012pi900", "SR", "3167"),
+    point("m19012pi900", "SR", "3168"),
+    point("m19007pi30", "SR", "3080"),
+    point("m19012pi936", "ma", "5785")
+  ], Layer.LappiSites)
+  expect(sites.map(s => s.properties.name)).toEqual([
+    "Kemijärven kirkon tapuli",
+    "Kemijärven kirkko",
+    "Rovaniemi · ma 5785"
+  ])
+  expect(sites[0].properties.reports?.[0]).toMatch(/Aluekuvaukset\.pdf#page=122$/)
+  expect(sites[2].properties.reports).toEqual([])
+})
+
+test("Lapland collapses only repeated area geometries for the same designation", () => {
+  function area(kohdeTunnus: string, x: number): import("geojson").Feature {
+    return {
+      type: "Feature",
+      geometry: {
+        type: "MultiPolygon",
+        coordinates: [[[[x, 0], [x, 1], [x + 1, 0], [x, 0]]]]
+      },
+      properties: {
+        kaavanNimi: "Rovaniemen ja Itä-Lapin maakuntakaava",
+        kohdeTunnus,
+        kaavaMerkL: "ma",
+        merkLisati: "5935",
+        SHAPE_Area: 12500
+      }
+    }
+  }
+  const areas = readLappiFeatures([
+    area("m19012os1103", 1),
+    area("m19012os1104", 1),
+    area("m19012os1105", 2)
+  ], Layer.LappiAreas)
+  expect(areas).toHaveLength(2)
+  expect(areas[0].properties).toMatchObject({
+    name: "Riutukan uittotukikohta",
+    municipality: "Salla",
+    areaHa: 1.25
+  })
 })

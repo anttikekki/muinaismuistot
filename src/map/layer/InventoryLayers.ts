@@ -12,6 +12,7 @@ import {
   isInventoryFeature,
   arcgisServices,
   isArcGISLayer,
+  isLappiLayer,
   isKeskiPohjanmaaLayer,
   isKymenlaaksoLayer,
   isPohjoisKarjalaLayer,
@@ -36,6 +37,9 @@ const municipalLayers = (suffix: string) =>
     .map((town) => `mip_julkaisut:${town}_rakennusinventoinnit_${suffix}`)
     .join(",")
 const wfsNames = {
+  [Layer.LappiSites]: "hame_lappi:lappi_yhdelma_pisteet",
+  [Layer.LappiRoutes]: "hame_lappi:lappi_yhdelma_viivat",
+  [Layer.LappiAreas]: "hame_lappi:lappi_yhdelma_osa_alueet",
   [Layer.KeskiPohjanmaaSites]:
     "hame_keski_pohjanmaa:keski_pohjanmaa_yhdelma_pisteet",
   [Layer.KeskiPohjanmaaRoutes]:
@@ -86,6 +90,13 @@ function inventoryUrl(layer: Layer, filter: Record<string, string>) {
     srsName: "EPSG:3067",
     ...filter
   })
+  if (isLappiLayer(layer)) {
+    params.set(
+      "cql_filter",
+      "kaavaMerkL IN ('SR','SR1','SRV','Sa-SR','Sa-SR1','Sa-SRV','Sa-ma','ma','maS','mas','maV','sma','Sa-maV','museotie')"
+    )
+    return `https://geoserver.lounaistieto.fi/geoserver/hame_lappi/ows?${params}`
+  }
   if (isKeskiPohjanmaaLayer(layer)) {
     params.set("cql_filter", "kaavaTunnus='m16004' AND kuvaus LIKE 'Maakun%'")
     return `https://geoserver.lounaistieto.fi/geoserver/hame_keski_pohjanmaa/ows?${params}`
@@ -110,6 +121,10 @@ async function fetchInventory(
   const data: FeatureCollection = await response.json()
   if (!Array.isArray(data.features))
     throw new Error(`Invalid inventory response for ${layer}`)
+  if (isLappiLayer(layer)) {
+    const { readLappiFeatures } = await import("./lappiReport")
+    return readLappiFeatures(data.features, layer)
+  }
   const read = isKeskiPohjanmaaLayer(layer)
     ? (await import("./keskiPohjanmaaReport")).readKeskiPohjanmaaFeature
     : readInventoryFeature
@@ -337,6 +352,7 @@ export class InventoryLayers {
               item.properties.siteId?.toLowerCase() === query ||
               ((this.region === "alandHeritage" ||
                 this.region === "keskiPohjanmaa" ||
+                this.region === "lappi" ||
                 this.region === "kainuu" ||
                 this.region === "pohjoisKarjala" ||
                 this.region === "etelaKarjala" ||
