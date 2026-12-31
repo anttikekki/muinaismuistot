@@ -175,6 +175,7 @@ export function SatakuntaHeritagePanel({
       layerGroup={layerGroup}
       enabled={enabled}
       onChange={onChange}
+      coatOfArms={overlays ? undefined : "satakunta"}
       title={
         overlays
           ? t("settings.lounaistieto.satakuntaOverlaysTitle")

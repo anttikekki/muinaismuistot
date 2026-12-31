@@ -337,6 +337,27 @@ test("Built heritage regions follow the selected language's alphabetical order",
   }
 })
 
+test("regional coats of arms fit narrow settings and open the dataset without enabling it", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 })
+  await page.goto("/#lang=fi")
+  await page.locator("#map-button-settings button").click()
+  const arms = page.locator(".layer-panel-header img")
+  await expect(arms).toHaveCount(0)
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  await expect(arms).toHaveCount(19)
+  await expect.poll(() => arms.evaluateAll(images => images.every(image =>
+    image instanceof HTMLImageElement && image.naturalWidth > 0 && image.alt === ""
+  ))).toBe(true)
+  expect(new Set(await arms.evaluateAll(images => images.map(image => image.getAttribute("src")))).size).toBe(19)
+  const satakunta = page.getByRole("button", { name: "Satakunnan rakennusperintö", exact: true })
+  await expect(satakunta.locator("img")).toHaveAttribute("src", "images/regions/satakunta.svg")
+  await satakunta.locator("img").click()
+  await expect(satakunta).toHaveAttribute("aria-expanded", "true")
+  await expect(page.locator("#switch-heritage")).not.toBeChecked()
+  const body = page.locator(".offcanvas-body")
+  expect(await body.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
+
 test("dataset headings expand independently of switches, one per topic", async ({ page }) => {
   await page.goto("/#lang=fi")
   await page.locator("#map-button-settings button").click()

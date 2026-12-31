@@ -13,6 +13,7 @@ export const LayerPanelContext = createContext<{
 interface Props {
   layerGroup: LayerGroup
   title: string
+  coatOfArms?: string
   enabled: boolean
   disabled?: boolean
   onChange?: (enabled: boolean) => void
@@ -22,6 +23,7 @@ interface Props {
 export function LayerPanel({
   layerGroup,
   title,
+  coatOfArms,
   enabled,
   disabled,
   onChange,
@@ -65,7 +67,16 @@ export function LayerPanel({
               )
           }}
         >
-          {title}
+          {coatOfArms && (
+            <img
+              src={`images/regions/${coatOfArms}.svg`}
+              alt=""
+              width={24}
+              height={24}
+              className="flex-shrink-0 object-fit-contain"
+            />
+          )}
+          <span className="flex-grow-1">{title}</span>
           <i
             className={`bi bi-chevron-${open ? "down" : "right"}`}
             aria-hidden="true"

@@ -13,6 +13,27 @@ import { toggleSelection } from "../../../util"
 import { LayerPanel } from "./LayerPanel"
 import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
+const coatsOfArms: Record<InventoryGroup, string> = {
+  alandHeritage: "aland",
+  etelaKarjala: "etela-karjala",
+  etelaPohjanmaa: "etela-pohjanmaa",
+  esku: "etela-savo",
+  kainuu: "kainuu",
+  kantaHame: "kanta-hame",
+  keskiPohjanmaa: "keski-pohjanmaa",
+  kioski: "keski-suomi",
+  kymenlaakso: "kymenlaakso",
+  lappi: "lappi",
+  pirkanmaa: "pirkanmaa",
+  pohjanmaa: "pohjanmaa",
+  pohjoisKarjala: "pohjois-karjala",
+  pohjoisPohjanmaa: "pohjois-pohjanmaa",
+  pohjoisSavo: "pohjois-savo",
+  paijatHame: "paijat-hame",
+  uusimaaHeritage: "uusimaa",
+  mip: "varsinais-suomi"
+}
+
 export function InventorySelection({ group }: { group: InventoryGroup }) {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
@@ -155,6 +176,7 @@ export function InventorySelection({ group }: { group: InventoryGroup }) {
   return (
     <LayerPanel
       layerGroup={group}
+      coatOfArms={coatsOfArms[group]}
       enabled={enabled}
       title={t(`settings.inventory.${group}`)}
     >
