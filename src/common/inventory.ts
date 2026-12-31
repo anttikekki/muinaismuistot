@@ -22,6 +22,8 @@ export const inventoryColors = {
   [Layer.AlandEnvironments]: "#036586",
   [Layer.AlandLandscapes]: "#456d39",
   [Layer.PohjanmaaAreas]: "#347128",
+  [Layer.KymenlaaksoSites]: "#9d3e13",
+  [Layer.KymenlaaksoAreas]: "#306b82",
   [Layer.PohjoisPohjanmaaAreas]: "#75518f",
   [Layer.PohjoisPohjanmaaRoutes]: "#b54814",
   [Layer.PaijatHameAreas]: "#87580d",
@@ -76,6 +78,7 @@ export type InventoryFeature = Feature<
     mainValue?: string
     rationale?: string
     reports?: string[]
+    reportPage?: number
     details?: InventoryDetail[]
   }
 > &
@@ -119,7 +122,31 @@ const alandServices = {
 const pohjoisPohjanmaa =
   "https://services3.arcgis.com/NqGokVvI0NQ6O9Jf/arcgis/rest/services/Pohjois_Pohjanmaan_maakuntakaava_maiskultymp/FeatureServer"
 
+const kymenlaakso =
+  "https://services-eu1.arcgis.com/b0Clqcq2fVZuSYp2/arcgis/rest/services/kaava2060_luonnos/FeatureServer"
+
+const kymenlaaksoThemes = new Set([
+  "Oppilaitokset",
+  "Kokoontumistilat ja hallintorakennukset",
+  "Kartanot",
+  "Liikenneympäristöt",
+  "Tanssilavat",
+  "Sotahistorialliset kohteet",
+  "Vesitornit",
+  "Uskonnolliset kohteet",
+  "Liikerakennukset",
+  "Asuinrakennukset",
+  "Teollisuusympäristöt",
+  "Muut kohteet"
+])
+
+export function isKymenlaaksoLayer(layer: Layer) {
+  return layer === Layer.KymenlaaksoSites || layer === Layer.KymenlaaksoAreas
+}
+
 export const arcgisServices = {
+  [Layer.KymenlaaksoSites]: kymenlaakso + "/1",
+  [Layer.KymenlaaksoAreas]: kymenlaakso + "/3",
   [Layer.PohjoisPohjanmaaAreas]: pohjoisPohjanmaa + "/36",
   [Layer.PohjoisPohjanmaaRoutes]: pohjoisPohjanmaa + "/37",
   ...alandServices,
@@ -228,6 +255,26 @@ function readArcGIS(
     fields
       .map((value) => (typeof value === "string" ? value.trim() : ""))
       .find((value) => value && value.toLowerCase() !== "null")
+  if (isKymenlaaksoLayer(inventoryLayer)) {
+    const name = text(p.kohteenNimi)?.replace(/\s+/g, " ")
+    if (!name || p.kaavaMerkL !== "ma/km") return []
+    const description = text(p.kuvaus)
+    // A description can be a theme alone, a theme followed by a colon,
+    // or free text. Preserve colons within the actual description.
+    const [prefix, ...rest] = description?.split(":") ?? []
+    const type = kymenlaaksoThemes.has(prefix) ? prefix : undefined
+    const summary = type ? text(rest.join(":")) : description
+    return [
+      {
+        type: "Feature",
+        id: `${inventoryLayer}.${feature.id}`,
+        geometry: feature.geometry,
+        models: [],
+        maisemanMuisti: [],
+        properties: { inventoryLayer, name, type, summary }
+      }
+    ]
+  }
   const isRoute = inventoryLayer === Layer.PohjoisPohjanmaaRoutes
   if (isRoute || inventoryLayer === Layer.PohjoisPohjanmaaAreas) {
     const name = text(isRoute ? p.NIMI : p.ALUENIMI)

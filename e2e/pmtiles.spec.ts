@@ -322,16 +322,16 @@ test("archaeological filters survive reload and respect the layer switch", async
 
 test("Built heritage regions follow the selected language's alphabetical order", async ({ page }) => {
   for (const [lang, heading, order] of [
-    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaPohjanmaa esku kantaHame kioski pirkanmaa pohjanmaa pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
-    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kioski pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
-    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski kantaHame pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
+    ["fi", /^Rakennusperintö ja kulttuuriympäristöt/, "alandHeritage etelaPohjanmaa esku kantaHame kioski kymenlaakso pirkanmaa pohjanmaa pohjoisPohjanmaa pohjoisSavo paijatHame heritage uusimaaHeritage mip"],
+    ["sv", /^Byggnadsarv och kulturmiljöer/, "pirkanmaa mip kantaHame kymenlaakso kioski pohjoisSavo pohjoisPohjanmaa uusimaaHeritage paijatHame heritage esku etelaPohjanmaa alandHeritage pohjanmaa"],
+    ["en", /^Built heritage and cultural environments/, "alandHeritage kioski kantaHame kymenlaakso pohjoisPohjanmaa pohjoisSavo pohjanmaa paijatHame pirkanmaa heritage etelaPohjanmaa esku mip uusimaaHeritage"]
   ] as const) {
     await page.goto(`/#lang=${lang}`)
     await page.reload()
     await page.locator("#map-button-settings button").click()
     await page.getByRole("button", { name: heading }).click()
     const switches = page.locator(".layer-panel-header input:visible")
-    await expect(switches).toHaveCount(13)
+    await expect(switches).toHaveCount(14)
     expect(await switches.evaluateAll(inputs => inputs.map(input => input.id)))
       .toEqual(order.split(" ").map(id => "switch-" + id))
   }
@@ -351,7 +351,7 @@ test("dataset headings expand independently of switches, one per topic", async (
   await heading.click()
   await expect(sites).toBeEnabled()
   await sites.uncheck()
-  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/13")
+  await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/14")
   await toggle.uncheck()
   await expect(sites).toBeDisabled()
   await satakunta.click()
@@ -683,5 +683,41 @@ test("North Ostrobothnia loads both layers on activation and links to the survey
   await expect(page.getByText("Agraarimaisema", { exact: true })).toBeVisible()
   await expect(page.getByText("Maakunnallisesti arvokas", { exact: true })).toBeVisible()
   await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /4053\.pdf#page=5$/)
+  expect(requests).toHaveLength(2)
+})
+
+test("Kymenlaakso loads only regional heritage and displays the PDF page", async ({ page }) => {
+  const requests: string[] = []
+  await page.route("**/kaava2060_luonnos/FeatureServer/*/query?*", async route => {
+    const url = new URL(route.request().url())
+    expect(url.searchParams.get("where")).toBe("kaavaMerkL='ma/km'")
+    const layer = url.pathname.split("/").at(-2) ?? ""
+    requests.push(layer)
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: layer === "1" ? [{
+        type: "Feature",
+        id: 34,
+        geometry: { type: "Point", coordinates: [494533,6711323] },
+        properties: { kaavaMerkL: "ma/km", kohteenNimi: "Korkeakosken kivi- ja puukoulu", kuvaus: "Oppilaitokset:Puukoulu vuodelta 1911." }
+      }] : []
+    } })
+  })
+  await page.goto("/#lang=fi&center=494533,6711323&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  const toggle = page.locator("#switch-kymenlaakso")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toEqual([])
+  await toggle.check()
+  await expect.poll(() => [...requests].sort()).toEqual(["1", "3"])
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("Oppilaitokset", { exact: true })).toBeVisible()
+  await expect(page.getByText("Puukoulu vuodelta 1911.")).toBeVisible()
+  const link = page.locator(".external-service-alert a")
+  await expect(link).toHaveText("Lataa selvitys (PDF, s. 50)")
+  await expect(link).toHaveAttribute("href", /2026#page=50$/)
   expect(requests).toHaveLength(2)
 })

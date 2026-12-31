@@ -187,9 +187,11 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
       )}
       {data.reports?.map((url, index, reports) => (
         <InventoryLink key={url} href={url}>
-          {t("settings.inventory.openReport", {
-            number: reports.length > 1 ? ` ${index + 1}` : ""
-          })}
+          {data.reportPage
+            ? t("settings.inventory.downloadReport", { page: data.reportPage })
+            : t("settings.inventory.openReport", {
+                number: reports.length > 1 ? ` ${index + 1}` : ""
+              })}
         </InventoryLink>
       ))}
       {isEtelaPohjanmaa && (

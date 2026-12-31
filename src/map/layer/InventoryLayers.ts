@@ -12,6 +12,7 @@ import {
   isInventoryFeature,
   arcgisServices,
   isArcGISLayer,
+  isKymenlaaksoLayer,
   inventoryColors,
   readInventoryFeature,
   type InventoryFeature
@@ -48,9 +49,10 @@ function inventoryUrl(layer: Layer, filter: Record<string, string>) {
     throw new Error("Pohjois-Savo uses a shared web map")
   if (isArcGISLayer(layer)) {
     const service = arcgisServices[layer]
+    const isKymenlaakso = isKymenlaaksoLayer(layer)
     const params = new URLSearchParams({
-      where: "1=1",
-      outFields: "*",
+      where: isKymenlaakso ? "kaavaMerkL='ma/km'" : "1=1",
+      outFields: isKymenlaakso ? "OBJECTID,kohteenNimi,kaavaMerkL,kuvaus" : "*",
       outSR: "3067",
       f: "geojson"
     })
@@ -175,6 +177,14 @@ export class InventoryLayers {
         })
       return (await this.webMap).get(layer) ?? []
     }
+    if (this.region === "kymenlaakso") {
+      const [records, { addKymenlaaksoReport }] = await Promise.all([
+        fetchInventory(layer, {}),
+        import("./kymenlaaksoReport")
+      ])
+      for (const record of records) addKymenlaaksoReport(record)
+      return records
+    }
     if (this.region === "pohjoisPohjanmaa") {
       const [records, { addPohjoisPohjanmaaReport }] = await Promise.all([
         fetchInventory(layer, {}),
@@ -278,6 +288,7 @@ export class InventoryLayers {
               item.properties.name.toLowerCase().includes(query) ||
               item.properties.siteId?.toLowerCase() === query ||
               ((this.region === "alandHeritage" ||
+                this.region === "kymenlaakso" ||
                 this.region === "pohjoisPohjanmaa") &&
                 [
                   item.properties.municipality,

@@ -344,6 +344,25 @@ export const fields = [
     opacity(LayerGroup.Pohjanmaa)
   ),
   field(
+    "kymenlaaksoLayer",
+    (s) => s.kymenlaakso.selectedLayers,
+    (layers) =>
+      actions.selectVisibleLayers({
+        layerGroup: LayerGroup.Kymenlaakso,
+        layers
+      })
+  ),
+  field(
+    "kymenlaaksoEnabled",
+    (s) => s.kymenlaakso.enabled,
+    enable(LayerGroup.Kymenlaakso)
+  ),
+  field(
+    "kymenlaaksoOpacity",
+    (s) => s.kymenlaakso.opacity,
+    opacity(LayerGroup.Kymenlaakso)
+  ),
+  field(
     "pohjoisPohjanmaaLayer",
     (s) => s.pohjoisPohjanmaa.selectedLayers,
     (layers) =>

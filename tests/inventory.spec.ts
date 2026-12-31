@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import { kantaHameReport } from "../src/map/layer/kantaHameReport"
 import { uusimaaReport } from "../src/map/layer/uusimaaReport"
+import { addKymenlaaksoReport } from "../src/map/layer/kymenlaaksoReport"
 import { addPohjoisPohjanmaaReport } from "../src/map/layer/pohjoisPohjanmaaReport"
 import { paijatHameCard } from "../src/common/paijatHameCard"
 import { readInventoryFeature } from "../src/common/inventory"
@@ -231,4 +232,57 @@ test("North Ostrobothnia road sections must match the surveyed stretch", () => {
       expect(route.properties.reports?.[0]).toMatch(/3524\.pdf#page=112$/)
     } else expect(route.properties.reports).toBeUndefined()
   }
+})
+
+test("Kymenlaakso separates themes from prose and identifies both parsonages", () => {
+  for (const [id, municipality, page] of [
+    [147, "Hamina", 106],
+    [152, "Kotka", 103]
+  ] as const) {
+    const [site] = readInventoryFeature(
+      {
+        type: "Feature",
+        id,
+        geometry: { type: "Point", coordinates: [0, 0] },
+        properties: {
+          kaavaMerkL: "ma/km",
+          kohteenNimi: "Kappalaisen pappila\n",
+          kuvaus: "Uskonnolliset kohteet: Pappila: päärakennus ja pihapiiri."
+        }
+      },
+      Layer.KymenlaaksoSites
+    )
+    addKymenlaaksoReport(site)
+    expect(site.properties).toMatchObject({
+      name: "Kappalaisen pappila",
+      type: "Uskonnolliset kohteet",
+      summary: "Pappila: päärakennus ja pihapiiri.",
+      municipality,
+      reportPage: page
+    })
+    expect(site.properties.reports?.[0]).toContain("#page=" + page)
+  }
+})
+
+test("Kymenlaakso excludes unrelated plan entries and avoids uncertain links", () => {
+  const feature: import("geojson").Feature = {
+    type: "Feature",
+    id: 1,
+    geometry: { type: "Polygon", coordinates: [] },
+    properties: {
+      kaavaMerkL: "ma/km",
+      kohteenNimi: "Paalasenmäki-Kotkantie",
+      kuvaus: "Kuvaus: vanha puukaupunki."
+    }
+  }
+  const [area] = readInventoryFeature(feature, Layer.KymenlaaksoAreas)
+  addKymenlaaksoReport(area)
+  expect(area.properties.summary).toBe("Kuvaus: vanha puukaupunki.")
+  expect(area.properties.type).toBeUndefined()
+  expect(area.properties.reports).toBeUndefined()
+  const other = {
+    ...feature,
+    properties: { ...feature.properties, kaavaMerkL: "ma/kv" }
+  }
+  expect(readInventoryFeature(other, Layer.KymenlaaksoAreas)).toEqual([])
 })

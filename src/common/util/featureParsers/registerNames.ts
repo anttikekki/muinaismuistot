@@ -86,6 +86,9 @@ export const getLayerRegisterName = (
       return t("settings.inventory.alandHeritage")
     case InventoryLayer.PohjanmaaAreas:
       return t("settings.inventory.pohjanmaa")
+    case InventoryLayer.KymenlaaksoSites:
+    case InventoryLayer.KymenlaaksoAreas:
+      return t("settings.inventory.kymenlaakso")
     case InventoryLayer.PohjoisPohjanmaaRoutes:
     case InventoryLayer.PohjoisPohjanmaaAreas:
       return t("settings.inventory.pohjoisPohjanmaa")

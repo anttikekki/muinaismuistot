@@ -206,6 +206,11 @@ export const initialSettings: Settings = {
     opacity: 1,
     enabled: false
   },
+  kymenlaakso: {
+    selectedLayers: Object.values(inventoryLayers.kymenlaakso),
+    opacity: 1,
+    enabled: false
+  },
   pohjoisPohjanmaa: {
     selectedLayers: Object.values(inventoryLayers.pohjoisPohjanmaa),
     opacity: 1,
