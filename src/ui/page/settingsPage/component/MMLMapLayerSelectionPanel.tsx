@@ -86,9 +86,6 @@ export function MMLMapLayerSelectionPanel() {
             />
           ))}
         </Form.Group>
-        <Form.Text>
-          <Trans i18nKey="settings.mml.licence" components={{ a: <a /> }} />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )
@@ -163,12 +160,6 @@ export function MMLHistoricalMapLayerSelectionPanel() {
           layerGroup={layerGroup}
           disabled={!enabled}
         />
-        <Form.Text>
-          <Trans
-            i18nKey="settings.mml.vanhatKartat.source"
-            components={{ a: <a target="_blank" rel="noreferrer" /> }}
-          />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )

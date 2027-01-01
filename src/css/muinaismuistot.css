@@ -53,18 +53,13 @@ body,
   left: 10px;
 }
 
-#map-button-info {
+#map-button-settings {
   top: 170px;
   left: 10px;
 }
 
-#map-button-settings {
-  top: 210px;
-  left: 10px;
-}
-
 #map-button-linked-feature {
-  top: 250px;
+  top: 210px;
   left: 10px;
 }
 
@@ -220,4 +215,43 @@ body,
 
 .layer-panel-header input:enabled {
   cursor: pointer;
+}
+
+.dataset-info, .settings-footer {
+  overflow-wrap: anywhere;
+}
+
+.dataset-info dt {
+  font-weight: 500;
+  color: var(--bs-body-color);
+}
+
+.settings-footer summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  color: var(--bs-link-color);
+  list-style: none;
+}
+
+.settings-footer summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-footer summary:hover {
+  text-decoration: underline;
+}
+
+.settings-footer summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
+.settings-footer details[open] summary::after {
+  transform: rotate(135deg);
 }

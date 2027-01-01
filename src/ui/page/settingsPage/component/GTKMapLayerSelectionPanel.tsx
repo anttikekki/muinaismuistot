@@ -110,7 +110,6 @@ export const GTKMapLayerSelectionPanel: React.FC = () => {
           disabled={!enabled}
         />
 
-        <Form.Text>{t(`settings.gtk.licence`)}</Form.Text>
       </Form>
     </LayerPanel>
   )

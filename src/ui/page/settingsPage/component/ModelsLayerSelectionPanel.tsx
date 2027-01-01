@@ -21,6 +21,7 @@ export const ModelsLayerSelectionPanel: React.FC = () => {
             components={{ a: <a /> }}
           />
         </h6>
+        <p>{t("settings.3Dmodels.description")}</p>
         <Form.Group className="mb-3">
           <div className="ms-3">
             <LayerIcon layer={ModelLayer.ModelLayer} />

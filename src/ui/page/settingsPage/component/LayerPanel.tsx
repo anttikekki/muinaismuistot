@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from "react"
+import { DatasetInfo } from "./DatasetInfo"
 import { Form } from "react-bootstrap"
 import { LayerGroup } from "../../../../common/layers.types"
 import { actions } from "../../../../store/settingsSlice"
@@ -84,7 +85,12 @@ export function LayerPanel({
         </button>
       </div>
       <div id={`options-${id}`} hidden={!open} className="p-3">
-        {open && children}
+        {open && (
+          <>
+            {children}
+            <DatasetInfo group={layerGroup} panelId={id} />
+          </>
+        )}
       </div>
     </section>
   )

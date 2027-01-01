@@ -42,15 +42,6 @@ export function UusimaaPanel() {
         opacity={opacity}
         disabled={!enabled}
       />
-      <Form.Text>
-        <a
-          href="https://uudenmaanliitto.fi/tietoa-uudestamaasta/kartat-ja-paikkatieto/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {t("settings.uusimaa.source")} · {t("settings.uusimaa.usage")}
-        </a>
-      </Form.Text>
     </LayerPanel>
   )
 }

@@ -1,3 +1,4 @@
+import { SettingsFooter } from "./component/SettingsFooter"
 import React, { useState } from "react"
 import type { AccordionEventKey } from "react-bootstrap/AccordionContext"
 import { Accordion, Badge, Form } from "react-bootstrap"
@@ -214,6 +215,7 @@ export const SettingsPage: React.FC = () => {
       <Accordion alwaysOpen activeKey={openSections} onSelect={selectSections}>
         {topics}
       </Accordion>
+      <SettingsFooter />
     </Page>
   )
 }

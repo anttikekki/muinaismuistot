@@ -1,5 +1,5 @@
 import { Form } from "react-bootstrap"
-import { Trans, useTranslation } from "react-i18next"
+import { useTranslation } from "react-i18next"
 import { LayerGroup, TurkuHistoricalMap } from "../../../../common/layers.types"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { actions } from "../../../../store/settingsSlice"
@@ -61,12 +61,6 @@ export function TurkuMapLayerSelectionPanel() {
           layerGroup={LayerGroup.Turku}
           disabled={!enabled}
         />
-        <Form.Text>
-          <Trans
-            i18nKey="mapAttribution.sources.turku"
-            components={{ a: <a target="_blank" rel="noreferrer" /> }}
-          />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )

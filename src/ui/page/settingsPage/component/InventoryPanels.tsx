@@ -1,5 +1,5 @@
 import { Form } from "react-bootstrap"
-import { useTranslation, Trans } from "react-i18next"
+import { useTranslation } from "react-i18next"
 import {
   inventoryLayers,
   LayerGroup,
@@ -199,12 +199,6 @@ export function InventorySelection({ group }: { group: InventoryGroup }) {
         opacity={opacity}
         disabled={!enabled}
       />
-      <Form.Text>
-        <Trans
-          i18nKey={`mapAttribution.sources.${group}`}
-          components={{ a: <a target="_blank" rel="noreferrer" /> }}
-        />
-      </Form.Text>
     </LayerPanel>
   )
 }

@@ -1,5 +1,5 @@
 import { Form } from "react-bootstrap"
-import { Trans, useTranslation } from "react-i18next"
+import { useTranslation } from "react-i18next"
 import { LayerGroup, EspooHistoricalMap } from "../../../../common/layers.types"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { actions } from "../../../../store/settingsSlice"
@@ -45,12 +45,6 @@ export function EspooMapLayerSelectionPanel() {
           layerGroup={LayerGroup.Espoo}
           disabled={!enabled}
         />
-        <Form.Text>
-          <Trans
-            i18nKey="mapAttribution.sources.espoo"
-            components={{ a: <a target="_blank" rel="noreferrer" /> }}
-          />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )

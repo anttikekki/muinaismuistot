@@ -151,12 +151,6 @@ export const ViabundusMapLayerSelectionPanel: React.FC = () => {
           disabled={!enabled}
         />
 
-        <Form.Text>
-          <Trans
-            i18nKey="settings.viabundus.licence"
-            components={{ a: <a /> }}
-          />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )

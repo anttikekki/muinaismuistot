@@ -34,7 +34,6 @@ interface InventorySettings<T extends Record<string,string>> {
 
 export enum PageId {
   Search = "searchPage",
-  Info = "infoPage",
   Settings = "settingsPage",
   Details = "detailsPage"
 }

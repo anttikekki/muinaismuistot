@@ -16,14 +16,12 @@ import { CenterToCurrentPositionButton } from "./component/mapButton/CenterToCur
 import { FullscreenButton } from "./component/mapButton/FullscreenButton"
 import { LinkedFeatureButton } from "./component/mapButton/LinkedFeatureButton"
 import { MaannnousuInfoYearConrols } from "./component/mapButton/MaannnousuInfoYearConrols"
-import { ShowInfoPageButton } from "./component/mapButton/OpenInfoPageButton"
 import { OpenSearchPageButton } from "./component/mapButton/OpenSearchPageButton"
 import { OpenSettingsPage } from "./component/mapButton/OpenSettingsPage"
 import { WebGLErrorMessage } from "./component/mapButton/WebGLErrorMessage"
 import { ZoomInButton } from "./component/mapButton/ZoomInButton"
 import { ZoomOutButton } from "./component/mapButton/ZoomOutButton"
 import { FeatureDetailsPage } from "./page/featureDetailsPage/FeatureDetailsPage"
-import { InfoPage } from "./page/infoPage/InfoPage"
 import { SearchPage } from "./page/searchPage/SearchPage"
 import { SettingsPage } from "./page/settingsPage/SettingsPage"
 
@@ -64,7 +62,6 @@ export const createUI = (store: AppStore) => {
       <ZoomOutButton />
       <CenterToCurrentPositionButton />
       <OpenSearchPageButton />
-      <ShowInfoPageButton />
       <OpenSettingsPage />
       <LinkedFeatureButton />
       <FullscreenButton
@@ -77,7 +74,6 @@ export const createUI = (store: AppStore) => {
 
       <FeatureDetailsPage />
       <SearchPage />
-      <InfoPage />
       <SettingsPage />
     </Provider>
   )

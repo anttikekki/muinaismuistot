@@ -170,12 +170,6 @@ export function HelsinkiFortificationsPanel({
         <Form.Text className="d-block mb-2">
           {t("settings.helsinki.transparencyInfo")}
         </Form.Text>
-        <Form.Text>
-          <Trans
-            i18nKey="settings.helsinki.licence"
-            components={{ a: <a /> }}
-          />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )
@@ -244,12 +238,6 @@ export function HelsinkiMapLayerSelectionPanel({
 
         <Form.Text className="d-block mb-2">
           {t("settings.helsinki.transparencyInfo")}
-        </Form.Text>
-        <Form.Text>
-          <Trans
-            i18nKey="settings.helsinki.licence"
-            components={{ a: <a /> }}
-          />
         </Form.Text>
       </Form>
     </LayerPanel>

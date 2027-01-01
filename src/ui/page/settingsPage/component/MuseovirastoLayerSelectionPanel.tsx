@@ -199,12 +199,6 @@ export const MuseovirastoLayerSelectionPanel: React.FC = () => {
           disabled={!enabled}
         />
 
-        <Form.Text>
-          <Trans
-            i18nKey="settings.museovirasto.licence"
-            components={{ a: <a /> }}
-          />
-        </Form.Text>
       </Form>
 
       <FeatureLayerFilterPanel />

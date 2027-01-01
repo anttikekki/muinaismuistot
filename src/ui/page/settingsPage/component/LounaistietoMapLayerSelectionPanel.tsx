@@ -23,27 +23,6 @@ import { LayerTransparencyInput } from "./LayerTransparencyInput"
 
 import type { SplitLayerProps } from "../useSplitLayers"
 
-function LounaistietoSource({
-  source
-}: {
-  source: "atlasSource" | "landscapeSource" | "satakuntaSource"
-}) {
-  const { t } = useTranslation()
-  return (
-    <Form.Text>
-      {t(`settings.lounaistieto.${source}`)}
-      {" · Lounaistieto · "}
-      <a
-        href="https://creativecommons.org/licenses/by/4.0/"
-        target="_blank"
-        rel="noreferrer"
-      >
-        CC BY 4.0
-      </a>
-    </Form.Text>
-  )
-}
-
 export function HistoricalAtlasesPanel() {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
@@ -82,7 +61,6 @@ export function HistoricalAtlasesPanel() {
         opacity={opacity}
         disabled={!enabled}
       />
-      <LounaistietoSource source="atlasSource" />
     </LayerPanel>
   )
 }
@@ -131,7 +109,6 @@ export function LandscapeHistoryPanel() {
         opacity={opacity}
         disabled={!enabled}
       />
-      <LounaistietoSource source="landscapeSource" />
     </LayerPanel>
   )
 }
@@ -207,7 +184,6 @@ export function SatakuntaHeritagePanel({
       <Form.Text className="d-block mb-2">
         {t("settings.lounaistieto.satakuntaTransparencyInfo")}
       </Form.Text>
-      <LounaistietoSource source="satakuntaSource" />
     </LayerPanel>
   )
 }

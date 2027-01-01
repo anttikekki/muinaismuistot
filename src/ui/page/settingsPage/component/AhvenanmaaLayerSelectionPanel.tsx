@@ -73,12 +73,6 @@ export const AhvenanmaaLayerSelectionPanel: React.FC = () => {
           disabled={!enabled}
         />
 
-        <Form.Text>
-          <Trans
-            i18nKey="settings.ahvenanmaa.licence"
-            components={{ a: <a /> }}
-          />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )

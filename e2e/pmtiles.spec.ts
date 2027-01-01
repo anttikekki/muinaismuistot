@@ -963,3 +963,42 @@ test("Lapland loads on demand and links to the corresponding area description", 
   const link = page.locator(".external-service-alert a")
   await expect(link).toHaveAttribute("href", /Tunturi-Lapin-.*\.pdf#page=186$/)
 })
+
+test("map attribution opens settings with contact details and version history", async ({ page }) => {
+  await page.goto("/#lang=fi")
+  await expect(page.locator("#map-button-info")).toHaveCount(0)
+  await page.locator("#map-attribution .dropdown-toggle").click()
+  await expect(page.locator(".map-attribution-sources").getByRole("link", { name: "Maanmittauslaitos" }))
+    .toHaveAttribute("href", /maanmittauslaitos.fi.*tuotekuvaukset/)
+  await page.getByText("Aineistot ja lisenssit asetuksissa").click()
+  const footer = page.locator(".settings-footer")
+  await expect(footer.locator("details[open]")).toHaveCount(0)
+  await footer.getByText("Palaute ja yhteystiedot").click()
+  await expect(footer.locator("a[href^='mailto:']")).toBeVisible()
+  await footer.getByText("Versiohistoria").click()
+  const december = footer.locator("section").filter({ hasText: "12/2026" })
+  await expect(december.getByRole("listitem").first()).toContainText("19 maakunnasta")
+  await expect(footer.getByText("10/2015")).toBeVisible()
+})
+
+test("dataset terms and publication dates appear on demand", async ({ page }) => {
+  let requests = 0
+  await page.route("**/api/museovirasto/meta", route => {
+    requests++
+    return route.fulfill({ json: { publishedAt: "2026-03-16T12:00:00Z" } })
+  })
+  await page.goto("/#lang=fi")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Maannousu,/ }).click()
+  await page.locator('[aria-controls="options-GTK"]').click()
+  const gtk = page.locator("#options-GTK .dataset-info")
+  await expect(gtk.getByRole("link", { name: "Geologian tutkimuskeskus" }))
+    .toHaveAttribute("href", /www\.gtk\.fi\/palvelut\/.*maapera/)
+  await expect(gtk.getByText("GTK:n peruslisenssi")).toHaveAttribute("href", "https://www.gtk.fi/peruslisenssi/")
+  await expect(gtk).toContainText("15.1.2021")
+  await expect(gtk.getByText("CC BY 4.0")).toHaveAttribute("href", /licenses\/by\/4.0/)
+  await page.getByRole("button", { name: /^Muinaisjäännökset ja/ }).click()
+  expect(requests).toBe(0)
+  await page.locator('[aria-controls="options-Museovirasto"]').click()
+  await expect(page.locator("#options-Museovirasto .dataset-info")).toContainText("16.3.2026")
+})

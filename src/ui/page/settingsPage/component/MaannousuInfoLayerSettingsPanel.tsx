@@ -72,17 +72,6 @@ export const MaannousuInfoLayerSettingsPanel: React.FC = () => {
           disabled={!enabled || !webGLSupported}
         />
 
-        <Form.Text>
-          <Trans
-            i18nKey="settings.maannousuInfo.source"
-            components={{ a: <a target="_blank" rel="noreferrer" /> }}
-          />
-          {" · "}
-          <Trans
-            i18nKey="settings.maannousuInfo.licence"
-            components={{ a: <a /> }}
-          />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )

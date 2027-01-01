@@ -1,5 +1,5 @@
 import { Form } from "react-bootstrap"
-import { Trans, useTranslation } from "react-i18next"
+import { useTranslation } from "react-i18next"
 import {
   LayerGroup,
   VantaaHistoricalMap
@@ -48,12 +48,6 @@ export function VantaaMapLayerSelectionPanel() {
           layerGroup={LayerGroup.Vantaa}
           disabled={!enabled}
         />
-        <Form.Text>
-          <Trans
-            i18nKey="mapAttribution.sources.vantaa"
-            components={{ a: <a target="_blank" rel="noreferrer" /> }}
-          />
-        </Form.Text>
       </Form>
     </LayerPanel>
   )

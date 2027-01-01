@@ -2,7 +2,8 @@ import { inventoryGroups } from "../../common/layers.types"
 import { hasVisibleHelsinkiLayers } from "../../common/util/helsinkiLayers"
 import React, { useCallback } from "react"
 import { Dropdown } from "react-bootstrap"
-import { Trans, useTranslation } from "react-i18next"
+import { SourceAttribution } from "./SourceAttribution"
+import { useTranslation } from "react-i18next"
 import { shallowEqual } from "react-redux"
 import { useAppDispatch, useAppSelector } from "../../store/hooks"
 import { actions } from "../../store/settingsSlice"
@@ -12,17 +13,18 @@ export const MapAttribution: React.FC = () => {
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
 
-  const showLicences = useCallback(() => {
-    dispatch(actions.showPage(PageId.Info))
+  const showSettings = useCallback(() => {
+    dispatch(actions.showPage(PageId.Settings))
   }, [dispatch])
 
   const sources = useAppSelector(
     (settings) =>
       [
-        settings.maanmittauslaitos.basemap.enabled ||
-        settings.maanmittauslaitos.vanhatKartat.enabled
+        settings.maanmittauslaitos.basemap.enabled
           ? "mml"
-          : undefined,
+          : settings.maanmittauslaitos.vanhatKartat.enabled
+            ? "oldMaps"
+            : undefined,
         settings.museovirasto.enabled &&
         settings.museovirasto.selectedLayers.length > 0
           ? "museovirasto"
@@ -46,7 +48,9 @@ export const MapAttribution: React.FC = () => {
         settings.espoo.enabled ? "espoo" : undefined,
         settings.vantaa.enabled ? "vantaa" : undefined,
         settings.turku.enabled ? "turku" : undefined,
-        hasVisibleHelsinkiLayers(settings.helsinki) ? "helsinki" : undefined,
+        hasVisibleHelsinkiLayers(settings.helsinki)
+          ? settings.helsinki.historicalMapEnabled ? "helsinki" : "fortifications"
+          : undefined,
         settings.maannousuInfo.enabled ? "maannousuInfo" : undefined,
         settings.viabundus.enabled ? "viabundus" : undefined,
         settings.models.enabled ? "models" : undefined,
@@ -70,15 +74,12 @@ export const MapAttribution: React.FC = () => {
         <div className="map-attribution-sources">
           {sources.map((source) => (
             <div key={source}>
-              <Trans
-                i18nKey={`mapAttribution.sources.${source}`}
-                components={{ a: <a target="_blank" rel="noreferrer" /> }}
-              />
+              <SourceAttribution source={source} />
             </div>
           ))}
         </div>
         <Dropdown.Divider />
-        <Dropdown.Item as="button" onClick={showLicences}>
+        <Dropdown.Item as="button" onClick={showSettings}>
           {t("mapAttribution.showAll")}
         </Dropdown.Item>
       </Dropdown.Menu>
