@@ -156,11 +156,12 @@ export function SatakuntaHeritagePanel({
       title={
         overlays
           ? t("settings.lounaistieto.satakuntaOverlaysTitle")
-          : t("settings.lounaistieto.satakuntaTitle")
+          : t("settings.regions.satakunta")
       }
     >
       {!overlays ? (
         <fieldset className="mb-3">
+          <legend className="fs-6">{t("settings.lounaistieto.satakuntaTitle")}</legend>
           {checkbox(satakuntaLayers.Areas)}
           {checkbox(satakuntaLayers.Settlements)}
           {checkbox(satakuntaLayers.Sites)}

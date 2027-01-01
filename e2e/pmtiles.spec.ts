@@ -349,9 +349,10 @@ test("regional coats of arms fit narrow settings and open the dataset without en
     image instanceof HTMLImageElement && image.naturalWidth > 0 && image.alt === ""
   ))).toBe(true)
   expect(new Set(await arms.evaluateAll(images => images.map(image => image.getAttribute("src")))).size).toBe(19)
-  const satakunta = page.getByRole("button", { name: "Satakunnan rakennusperintö", exact: true })
+  const satakunta = page.getByRole("button", { name: "Satakunta", exact: true })
   await expect(satakunta.locator("img")).toHaveAttribute("src", "images/regions/satakunta.svg")
   await satakunta.locator("img").click()
+  await expect(page.locator("#options-heritage legend")).toHaveText("Satakunnan rakennusperintö")
   await expect(satakunta).toHaveAttribute("aria-expanded", "true")
   await expect(page.locator("#switch-heritage")).not.toBeChecked()
   const body = page.locator(".offcanvas-body")
@@ -362,14 +363,15 @@ test("dataset headings expand independently of switches, one per topic", async (
   await page.goto("/#lang=fi")
   await page.locator("#map-button-settings button").click()
   await page.getByRole("button", { name: /Rakennusperintö/ }).click()
-  const heading = page.getByRole("button", { name: "Varsinais-Suomen rakennusperintö" })
-  const toggle = page.getByRole("checkbox", { name: "Varsinais-Suomen rakennusperintö" })
-  const satakunta = page.getByRole("button", { name: "Satakunnan rakennusperintö" })
+  const heading = page.getByRole("button", { name: "Varsinais-Suomi" })
+  const toggle = page.getByRole("checkbox", { name: "Varsinais-Suomi" })
+  const satakunta = page.getByRole("button", { name: "Satakunta" })
   const sites = page.getByLabel("Inventoidut kiinteistöt")
   await expect(heading).toHaveAttribute("aria-expanded", "false")
   await toggle.check()
   await expect(sites).toBeHidden()
   await heading.click()
+  await expect(page.locator("#options-mip legend")).toHaveText("Varsinais-Suomen rakennusperintö")
   await expect(sites).toBeEnabled()
   await sites.uncheck()
   await expect(page.getByRole("button", { name: /^Rakennusperintö/ }).locator(".badge")).toHaveText("1/19")
@@ -393,6 +395,20 @@ test("dataset headings expand independently of switches, one per topic", async (
   await page.getByRole("button", { name: /^Historiallinen asutus ja maankäyttö/ }).click()
   await page.getByRole("button", { name: "Uudenmaan maankäyttöanalyysi (Kuninkaan kartasto 1776–1805)" }).click()
   await expect(page.getByText(/Analyysi perustuu Kuninkaan kartastosta ja Kuninkaallisesta merikartastosta digitoituihin/)).toBeVisible()
+})
+
+test("historical map headings keep dates and sort cities by language", async ({ page }) => {
+  for (const [lang, heading, titles] of [
+    ["fi", /^Historialliset kartat/, ["Karttasarjat 1863–2020", "Lounais-Suomi 1856–1914", "Espoo 1950–1996", "Helsinki 1749–1999", "Turku 1939–1998", "Vantaa 1749–1980-luku"]],
+    ["sv", /^Historiska kartor/, ["Kartserier 1863–2020", "Sydvästra Finland 1856–1914", "Esbo 1950–1996", "Helsingfors 1749–1999", "Vanda 1749–1980-talet", "Åbo 1939–1998"]],
+    ["en", /^Historical maps/, ["Map series 1863–2020", "Southwest Finland 1856–1914", "Espoo 1950–1996", "Helsinki 1749–1999", "Turku 1939–1998", "Vantaa 1749–1980s"]]
+  ] as const) {
+    await page.goto(`/#lang=${lang}`)
+    await page.reload()
+    await page.locator("#map-button-settings button").click()
+    await page.getByRole("button", { name: heading }).click()
+    await expect(page.locator(".layer-panel-header button:visible")).toHaveText([...titles])
+  }
 })
 
 test("settings topic counts follow independent map switches", async ({ page }) => {
@@ -446,7 +462,7 @@ test("South Ostrobothnia loads on demand and links to the original sources", asy
   await page.goto("/#lang=fi&center=344158,6976831&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
   await page.locator("#map-button-settings button").click()
   await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
-  await page.getByRole("button", { name: "Etelä-Pohjanmaan rakennusperintö" }).click()
+  await page.getByRole("button", { name: "Etelä-Pohjanmaa" }).click()
   const toggle = page.locator("#switch-etelaPohjanmaa")
   await expect(toggle).not.toBeChecked()
   expect(requests).toEqual([])
@@ -585,7 +601,7 @@ test("Åland heritage only loads on activation and is independent of archaeology
   await page.goto("/#lang=fi&center=111735,6703535&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
   await page.locator("#map-button-settings button").click()
   await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
-  await page.getByRole("button", { name: "Ahvenanmaan rakennusperintö" }).click()
+  await page.getByRole("button", { name: "Ahvenanmaa" }).click()
   await expect(page.locator("#options-alandHeritage fieldset input:checked")).toHaveCount(4)
   const toggle = page.locator("#switch-alandHeritage")
   await expect(toggle).not.toBeChecked()
@@ -795,7 +811,7 @@ test("all building datasets can be toggled together without changing Satakunta o
   await overlays.check()
   await buildings.click()
   await page.locator("#switch-mip").check()
-  await page.getByRole("button", { name: "Varsinais-Suomen rakennusperintö" }).click()
+  await page.getByRole("button", { name: "Varsinais-Suomi" }).click()
   const sites = page.getByLabel("Inventoidut kiinteistöt")
   await sites.uncheck()
   await expect(all).not.toBeChecked()

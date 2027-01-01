@@ -120,7 +120,7 @@
         }
       },
       "vanhatKartat": {
-        "title": "Historical map series 1863–2020",
+        "title": "Map series 1863–2020",
         "coverage": {
           "intro": "Includes general, parish, economic, topographic, terrain and base maps. Coverage varies by area and year.",
           "mml_ven_topo_42k_1870_1944": "Parts of southern and southwestern Finland, including areas around Pori, Tampere and Lappeenranta.",
@@ -193,12 +193,33 @@
       "title": "Ancient monuments and shipwrecks in Åland"
     },
     "turku": {
-      "title": "Turku historical maps and aerial photos 1939–1998",
+      "title": "Turku 1939–1998",
       "address": "Street maps",
       "office": "Municipal maps",
       "master": "Master plans",
       "aerial": "Aerial photos",
       "coverage": "Coverage varies by year. The 1956 and 1967 photos do not cover the city centre."
+    },
+    "regions": {
+      "alandHeritage": "Åland",
+      "etelaKarjala": "South Karelia",
+      "etelaPohjanmaa": "South Ostrobothnia",
+      "esku": "South Savo",
+      "kainuu": "Kainuu",
+      "kantaHame": "Kanta-Häme",
+      "keskiPohjanmaa": "Central Ostrobothnia",
+      "kioski": "Central Finland",
+      "kymenlaakso": "Kymenlaakso",
+      "lappi": "Lapland",
+      "pirkanmaa": "Pirkanmaa",
+      "pohjanmaa": "Ostrobothnia",
+      "pohjoisKarjala": "North Karelia",
+      "pohjoisPohjanmaa": "North Ostrobothnia",
+      "pohjoisSavo": "North Savo",
+      "paijatHame": "Päijät-Häme",
+      "uusimaaHeritage": "Uusimaa",
+      "mip": "Southwest Finland",
+      "satakunta": "Satakunta"
     },
     "inventory": {
       "mip": "Southwest Finland built heritage",
@@ -303,7 +324,7 @@
       "digitization": "Digitisation"
     },
     "lounaistieto": {
-      "historicalMapsTitle": "Historical atlases of southwestern Finland 1856–1914",
+      "historicalMapsTitle": "Southwest Finland 1856–1914",
       "chooseHistoricalMap": "Choose one atlas.",
       "landscapeTitle": "Landscape history maps of Southwest Finland (c. 1800)",
       "satakuntaTransparencyInfo": "Transparency applies to Satakunta built heritage, roads and shoreline.",
@@ -470,7 +491,7 @@
       "overlaysSource": "Satakuntaliitto (<a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-maantiet-1900-luvun-alun-senaatinkartassa'>roads</a> and <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rantaviiva-1900-luvun-alun-senaatinkartassa'>coastline</a>)"
     },
     "espoo": {
-      "title": "Espoo historical maps and aerial photos 1950–1996",
+      "title": "Espoo 1950–1996",
       "historicalMap": "Historical maps and aerial photos",
       "layer": {
         "Kartta_1958": "Espoo map 1958",
@@ -483,7 +504,7 @@
       }
     },
     "vantaa": {
-      "title": "Vantaa historical maps and aerial photos 1749–1980s",
+      "title": "Vantaa 1749–1980s",
       "historicalMap": "Historical maps",
       "layer": {
         "pitajankartta_1749": "Parish map 1749",
@@ -503,7 +524,7 @@
       "historicalMap": "Historical maps and aerial photos",
       "transparencyInfo": "Transparency applies to Helsinki fortifications, maps and aerial photos.",
       "fortifications": "First World War land fortifications in Helsinki 1914–1918",
-      "title": "Historical maps and aerial photos of Helsinki 1749–1999",
+      "title": "Helsinki 1749–1999",
       "maps": "Historical maps",
       "plans": "Master plans and proposals",
       "guides": "Guide maps",

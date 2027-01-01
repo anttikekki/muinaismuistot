@@ -178,9 +178,10 @@ export function InventorySelection({ group }: { group: InventoryGroup }) {
       layerGroup={group}
       coatOfArms={coatsOfArms[group]}
       enabled={enabled}
-      title={t(`settings.inventory.${group}`)}
+      title={t(`settings.regions.${group}`)}
     >
       <fieldset disabled={!enabled} className="mb-3">
+        <legend className="fs-6">{t(`settings.inventory.${group}`)}</legend>
         {Object.values(inventoryLayers[group]).map((layer) => (
           <LayerCheckbox
             key={layer}

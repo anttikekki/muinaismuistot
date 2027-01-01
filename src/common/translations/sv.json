@@ -120,7 +120,7 @@
         }
       },
       "vanhatKartat": {
-        "title": "Historiska kartserier 1863–2020",
+        "title": "Kartserier 1863–2020",
         "coverage": {
           "intro": "Här finns översiktskartor, sockenkartor, ekonomiska och topografiska kartor samt terräng- och grundkartor. Täckningen varierar mellan områden och år.",
           "mml_ven_topo_42k_1870_1944": "Delar av södra och sydvästra Finland, även kring Björneborg, Tammerfors och Villmanstrand.",
@@ -193,12 +193,33 @@
       "title": "Fornlämningar och vrak på Åland"
     },
     "turku": {
-      "title": "Åbos historiska kartor och flygbilder 1939–1998",
+      "title": "Åbo 1939–1998",
       "address": "Adresskartor",
       "office": "Ämbetskartor",
       "master": "Generalplaner",
       "aerial": "Flygbilder",
       "coverage": "Täckningen varierar från år till år. Bilderna från 1956 och 1967 täcker inte centrum."
+    },
+    "regions": {
+      "alandHeritage": "Åland",
+      "etelaKarjala": "Södra Karelen",
+      "etelaPohjanmaa": "Södra Österbotten",
+      "esku": "Södra Savolax",
+      "kainuu": "Kajanaland",
+      "kantaHame": "Egentliga Tavastland",
+      "keskiPohjanmaa": "Mellersta Österbotten",
+      "kioski": "Mellersta Finland",
+      "kymenlaakso": "Kymmenedalen",
+      "lappi": "Lappland",
+      "pirkanmaa": "Birkaland",
+      "pohjanmaa": "Österbotten",
+      "pohjoisKarjala": "Norra Karelen",
+      "pohjoisPohjanmaa": "Norra Österbotten",
+      "pohjoisSavo": "Norra Savolax",
+      "paijatHame": "Päijänne-Tavastland",
+      "uusimaaHeritage": "Nyland",
+      "mip": "Egentliga Finland",
+      "satakunta": "Satakunta"
     },
     "inventory": {
       "mip": "Byggnadsarv i Egentliga Finland",
@@ -303,7 +324,7 @@
       "digitization": "Digitalisering"
     },
     "lounaistieto": {
-      "historicalMapsTitle": "Historiska kartverk över Sydvästra Finland 1856–1914",
+      "historicalMapsTitle": "Sydvästra Finland 1856–1914",
       "chooseHistoricalMap": "Välj ett kartverk.",
       "landscapeTitle": "Landskapshistoriska kartor över Egentliga Finland (ca 1800)",
       "satakuntaTransparencyInfo": "Samma genomskinlighet gäller för Satakuntas byggnadsarv, vägar och strandlinje.",
@@ -470,7 +491,7 @@
       "overlaysSource": "Satakuntaliitto (<a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-maantiet-1900-luvun-alun-senaatinkartassa'>landsvägar</a> och <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rantaviiva-1900-luvun-alun-senaatinkartassa'>strandlinje</a>)"
     },
     "espoo": {
-      "title": "Esbos historiska kartor och flygbilder 1950–1996",
+      "title": "Esbo 1950–1996",
       "historicalMap": "Historiska kartor och flygbilder",
       "layer": {
         "Kartta_1958": "Karta över Esbo 1958",
@@ -483,7 +504,7 @@
       }
     },
     "vantaa": {
-      "title": "Vandas historiska kartor och flygbilder 1749–1980-talet",
+      "title": "Vanda 1749–1980-talet",
       "historicalMap": "Historiska kartor",
       "layer": {
         "pitajankartta_1749": "Sockenkarta 1749",
@@ -503,7 +524,7 @@
       "historicalMap": "Historiska kartor och flygbilder",
       "transparencyInfo": "Samma genomskinlighet gäller för Helsingfors landbefästningar, kartor och flygbilder.",
       "fortifications": "Helsingfors landbefästningar från första världskriget 1914–1918",
-      "title": "Gamla kartor och flygbilder över Helsingfors 1749–1999",
+      "title": "Helsingfors 1749–1999",
       "maps": "Historiska kartor",
       "plans": "Generalplaner och förslag",
       "guides": "Guidekartor",

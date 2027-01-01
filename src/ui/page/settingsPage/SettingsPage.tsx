@@ -56,9 +56,6 @@ export const SettingsPage: React.FC = () => {
   function row(id: LayerGroup, panel: React.ReactNode) {
     return { id, panel, enabled: layers[id].enabled }
   }
-  // Swedish uses both "i" and "på" before the region name.
-  const regionName = (title: string) =>
-    title.replace(/^(?:Byggnadsarv|Kulturmiljöer) (i|på) /, "")
   const sections = [
     {
       key: "base",
@@ -85,16 +82,16 @@ export const SettingsPage: React.FC = () => {
           id: group,
           panel: <InventorySelection group={group} />,
           enabled: layers[group].enabled && layers[group].selectedLayers.length > 0,
-          title: t(`settings.inventory.${group}`)
+          title: t(`settings.regions.${group}`)
         })),
         {
           id: "heritage",
-          title: t("settings.lounaistieto.satakuntaTitle"),
+          title: t("settings.regions.satakunta"),
           enabled: heritage.enabled,
           panel: <SatakuntaHeritagePanel {...heritage} />
         }
       ].sort((a, b) =>
-        regionName(a.title).localeCompare(regionName(b.title), i18n.language)
+        a.title.localeCompare(b.title, i18n.language)
       )
     },
     {
@@ -105,14 +102,26 @@ export const SettingsPage: React.FC = () => {
           <MMLHistoricalMapLayerSelectionPanel />
         ),
         row(LayerGroup.HistoricalAtlases, <HistoricalAtlasesPanel />),
-        {
-          id: "helsinkiMaps",
-          enabled: maps.enabled,
-          panel: <HelsinkiMapLayerSelectionPanel {...maps} />
-        },
-        row(LayerGroup.Espoo, <EspooMapLayerSelectionPanel />),
-        row(LayerGroup.Vantaa, <VantaaMapLayerSelectionPanel />),
-        row(LayerGroup.Turku, <TurkuMapLayerSelectionPanel />)
+        ...[
+          {
+            id: "helsinkiMaps",
+            enabled: maps.enabled,
+            panel: <HelsinkiMapLayerSelectionPanel {...maps} />,
+            title: t("settings.helsinki.title")
+          },
+          {
+            ...row(LayerGroup.Espoo, <EspooMapLayerSelectionPanel />),
+            title: t("settings.espoo.title")
+          },
+          {
+            ...row(LayerGroup.Turku, <TurkuMapLayerSelectionPanel />),
+            title: t("settings.turku.title")
+          },
+          {
+            ...row(LayerGroup.Vantaa, <VantaaMapLayerSelectionPanel />),
+            title: t("settings.vantaa.title")
+          }
+        ].sort((a, b) => a.title.localeCompare(b.title, i18n.language))
       ]
     },
     {

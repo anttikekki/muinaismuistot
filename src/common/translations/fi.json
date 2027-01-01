@@ -120,7 +120,7 @@
         }
       },
       "vanhatKartat": {
-        "title": "Historialliset karttasarjat 1863–2020",
+        "title": "Karttasarjat 1863–2020",
         "coverage": {
           "intro": "Mukana on yleis-, pitäjän-, taloudellisia ja topografisia karttoja sekä maasto- ja peruskarttoja. Kattavuus vaihtelee alueittain ja vuosittain.",
           "mml_ven_topo_42k_1870_1944": "Etelä- ja Lounais-Suomea, myös Porin, Tampereen ja Lappeenrannan seutuja.",
@@ -193,12 +193,33 @@
       "title": "Ahvenanmaan muinaisjäännökset ja hylyt"
     },
     "turku": {
-      "title": "Turun vanhat kartat ja ilmakuvat 1939–1998",
+      "title": "Turku 1939–1998",
       "address": "Osoitekartat",
       "office": "Virastokartat",
       "master": "Yleiskaavat",
       "aerial": "Ilmakuvat",
       "coverage": "Kuvausalue vaihtelee vuosittain. Vuosien 1956 ja 1967 kuvat eivät kata keskustaa."
+    },
+    "regions": {
+      "alandHeritage": "Ahvenanmaa",
+      "etelaKarjala": "Etelä-Karjala",
+      "etelaPohjanmaa": "Etelä-Pohjanmaa",
+      "esku": "Etelä-Savo",
+      "kainuu": "Kainuu",
+      "kantaHame": "Kanta-Häme",
+      "keskiPohjanmaa": "Keski-Pohjanmaa",
+      "kioski": "Keski-Suomi",
+      "kymenlaakso": "Kymenlaakso",
+      "lappi": "Lappi",
+      "pirkanmaa": "Pirkanmaa",
+      "pohjanmaa": "Pohjanmaa",
+      "pohjoisKarjala": "Pohjois-Karjala",
+      "pohjoisPohjanmaa": "Pohjois-Pohjanmaa",
+      "pohjoisSavo": "Pohjois-Savo",
+      "paijatHame": "Päijät-Häme",
+      "uusimaaHeritage": "Uusimaa",
+      "mip": "Varsinais-Suomi",
+      "satakunta": "Satakunta"
     },
     "inventory": {
       "mip": "Varsinais-Suomen rakennusperintö",
@@ -303,7 +324,7 @@
       "digitization": "Digitointi"
     },
     "lounaistieto": {
-      "historicalMapsTitle": "Lounais-Suomen historialliset kartastot 1856–1914",
+      "historicalMapsTitle": "Lounais-Suomi 1856–1914",
       "chooseHistoricalMap": "Valitse yksi kartasto.",
       "landscapeTitle": "Varsinais-Suomen maisemahistoriakartat (n. 1800)",
       "satakuntaTransparencyInfo": "Sama läpinäkyvyys koskee Satakunnan rakennusperintöä, teitä ja rantaviivaa.",
@@ -470,7 +491,7 @@
       "overlaysSource": "Satakuntaliitto (<a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-maantiet-1900-luvun-alun-senaatinkartassa'>maantiet</a> ja <a href='https://avoindata.suomi.fi/data/fi/dataset/satakunnan-rantaviiva-1900-luvun-alun-senaatinkartassa'>rantaviiva</a>)"
     },
     "espoo": {
-      "title": "Espoon vanhat kartat ja ilmakuvat 1950–1996",
+      "title": "Espoo 1950–1996",
       "historicalMap": "Historialliset kartat ja ilmakuvat",
       "layer": {
         "Kartta_1958": "Espoon kartta 1958",
@@ -483,7 +504,7 @@
       }
     },
     "vantaa": {
-      "title": "Vantaan vanhat kartat ja ilmakuvat 1749–1980-luku",
+      "title": "Vantaa 1749–1980-luku",
       "historicalMap": "Historialliset kartat",
       "layer": {
         "pitajankartta_1749": "Pitäjänkartta 1749",
@@ -503,7 +524,7 @@
       "historicalMap": "Historialliset kartat ja ilmakuvat",
       "transparencyInfo": "Sama läpinäkyvyys koskee Helsingin maalinnoituksia, karttoja ja ilmakuvia.",
       "fortifications": "Helsingin ensimmäisen maailmansodan maalinnoitukset 1914–1918",
-      "title": "Helsingin vanhat kartat ja ilmakuvat 1749–1999",
+      "title": "Helsinki 1749–1999",
       "maps": "Historialliset kartat",
       "plans": "Yleiskaavat ja suunnitelmat",
       "guides": "Opaskartat",
