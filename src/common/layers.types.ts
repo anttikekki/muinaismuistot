@@ -287,10 +287,27 @@ export enum InventoryLayer {
   PohjoisPohjanmaaRoutes = "pohjoisPohjanmaaRoutes",
   PohjoisPohjanmaaAreas = "pohjoisPohjanmaaAreas",
   PaijatHameAreas = "paijatHameAreas",
+  HelsinkiLaajasalo = "helsinkiLaajasalo",
+  HelsinkiLauttasaari = "helsinkiLauttasaari",
+  HelsinkiMunkkiniemi = "helsinkiMunkkiniemi",
+  HelsinkiPohjoisHaaga = "helsinkiPohjoisHaaga",
   UusimaaHeritageAreas = "uusimaaHeritageAreas",
   KantaHameSites = "kantaHameSites",
   KantaHameRoutes = "kantaHameRoutes",
   KantaHameAreas = "kantaHameAreas"
+}
+
+export const helsinkiBuildingLayers = {
+  laajasalo: InventoryLayer.HelsinkiLaajasalo,
+  lauttasaari: InventoryLayer.HelsinkiLauttasaari,
+  munkkiniemi: InventoryLayer.HelsinkiMunkkiniemi,
+  pohjoisHaaga: InventoryLayer.HelsinkiPohjoisHaaga,
+} as const
+
+type HelsinkiBuildingLayer = (typeof helsinkiBuildingLayers)[keyof typeof helsinkiBuildingLayers]
+
+export function isHelsinkiBuildingLayer(layer: InventoryLayer): layer is HelsinkiBuildingLayer {
+  return Object.values(helsinkiBuildingLayers).some(value => value === layer)
 }
 
 export const inventoryLayers = {
@@ -350,7 +367,10 @@ export const inventoryLayers = {
     areas: InventoryLayer.PohjoisPohjanmaaAreas
   },
   paijatHame: { areas: InventoryLayer.PaijatHameAreas },
-  uusimaaHeritage: { areas: InventoryLayer.UusimaaHeritageAreas },
+  uusimaaHeritage: {
+    ...helsinkiBuildingLayers,
+    areas: InventoryLayer.UusimaaHeritageAreas
+  },
   kantaHame: {
     sites: InventoryLayer.KantaHameSites,
     routes: InventoryLayer.KantaHameRoutes,

@@ -90,7 +90,8 @@
       "maannousuInfo": "<publisher>Maannousu.info</publisher> (<a href='https://creativecommons.org/licenses/by/4.0/deed.sv'>CC BY 4.0</a>)",
       "viabundus": "© <publisher>Viabundus-projektet</publisher> (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.sv'>CC BY-SA 4.0</a>)",
       "models": "<publisher>3D-modeller av kulturarv</publisher> (modellspecifika licenser)",
-      "maisemanMuisti": "<publisher>Objekt från boken Maiseman muisti</publisher>"
+      "maisemanMuisti": "<publisher>Objekt från boken Maiseman muisti</publisher>",
+      "helsinkiBuildings": "<publisher>Helsingfors stadsmuseum</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
     }
   },
   "settings": {
@@ -288,7 +289,12 @@
       "project": "Inventeringsprojekt",
       "inventoryDate": "Inventeringsdatum",
       "card": "Öppna inventeringskortet",
-      "photo": "Inventeringsbild · Åbo stad · CC BY 4.0"
+      "photo": "Inventeringsbild · Åbo stad · CC BY 4.0",
+      "helsinkiBuildings": "Byggnadsinventeringar i Helsingfors",
+      "helsinkiLaajasalo": "Degerö (2008)",
+      "helsinkiLauttasaari": "Drumsö (2001–2002)",
+      "helsinkiMunkkiniemi": "Munksnäs (2003–2005)",
+      "helsinkiPohjoisHaaga": "Norra Haga (2006)"
     },
     "uusimaa": {
       "title": "Analys av markanvändningen i Nyland (Kungens kartverk 1776–1805)",
@@ -579,7 +585,30 @@
       "aerialPhotos": "Ortofoton",
       "pirkanmaaLandscapes": "Kulturlandskap på landsbygden i Birkaland 2016",
       "guideMaps": "Guidekartor",
-      "map1958": "Karta 1958"
+      "map1958": "Karta 1958",
+      "uusimaaSurveys": "Kulturmiljöerna i Nyland hämtas från förbundets tjänst (utredning 2022). Byggnadsuppgifterna för Helsingfors beskriver situationen vid inventeringarna 2001–2008."
+    },
+    "helsinkiBuilding": {
+      "address": "Adress",
+      "designYear": "Planeringsstart",
+      "firstUse": "Ibruktagande",
+      "designer": "Huvudplanerare",
+      "otherDesigners": "Övriga planerare",
+      "developer": "Byggherre",
+      "contractor": "Entreprenör",
+      "originalUse": "Ursprunglig användning",
+      "surveyUse": "Användning vid inventeringen",
+      "history": "Byggnadshistoria",
+      "assessment": "Motivering till värderingen",
+      "protection": "Skydd vid inventeringen",
+      "ensemble": "Områdeshelhet",
+      "surroundings": "Omgivning",
+      "foundation": "Grund",
+      "frame": "Stomme",
+      "floors": "Våningar",
+      "facades": "Fasader",
+      "features": "Särdrag",
+      "references": "Källor"
     }
   },
   "search": {

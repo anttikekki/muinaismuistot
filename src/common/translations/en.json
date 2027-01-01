@@ -90,7 +90,8 @@
       "maannousuInfo": "<publisher>Maannousu.info</publisher> (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)",
       "viabundus": "© <publisher>Viabundus project</publisher> (<a href='https://creativecommons.org/licenses/by-sa/4.0/'>CC BY-SA 4.0</a>)",
       "models": "<publisher>Cultural heritage 3D models</publisher> (model-specific licences)",
-      "maisemanMuisti": "<publisher>Sites from the book Memory of the Landscape</publisher>"
+      "maisemanMuisti": "<publisher>Sites from the book Memory of the Landscape</publisher>",
+      "helsinkiBuildings": "<publisher>Helsinki City Museum</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
     }
   },
   "settings": {
@@ -219,7 +220,7 @@
       "protectionDate": "Protected since",
       "protectionScope": "Scope of protection",
       "notes": "Additional information",
-      "uusimaaHeritage": "Uusimaa cultural environments",
+      "uusimaaHeritage": "Uusimaa cultural environments and built heritage",
       "uusimaaHeritageAreas": "Regionally valuable cultural environments (2022)",
       "areaHa": "Area",
       "paijatHame": "Päijät-Häme built heritage",
@@ -288,7 +289,12 @@
       "project": "Survey project",
       "inventoryDate": "Survey date",
       "card": "Open inventory record",
-      "photo": "Survey photo · City of Turku · CC BY 4.0"
+      "photo": "Survey photo · City of Turku · CC BY 4.0",
+      "helsinkiBuildings": "Helsinki building surveys",
+      "helsinkiLaajasalo": "Laajasalo (2008)",
+      "helsinkiLauttasaari": "Lauttasaari (2001–2002)",
+      "helsinkiMunkkiniemi": "Munkkiniemi (2003–2005)",
+      "helsinkiPohjoisHaaga": "Pohjois-Haaga (2006)"
     },
     "uusimaa": {
       "title": "Land use analysis of Uusimaa (King’s Atlas 1776–1805)",
@@ -579,7 +585,30 @@
       "aerialPhotos": "Orthophotos",
       "pirkanmaaLandscapes": "Rural cultural landscapes of Pirkanmaa 2016",
       "guideMaps": "Guide maps",
-      "map1958": "1958 map"
+      "map1958": "1958 map",
+      "uusimaaSurveys": "Uusimaa cultural environments are retrieved from the Regional Council’s service (2022 survey). Helsinki building records reflect conditions at the time of the 2001–2008 surveys."
+    },
+    "helsinkiBuilding": {
+      "address": "Address",
+      "designYear": "Design started",
+      "firstUse": "First use",
+      "designer": "Lead designer",
+      "otherDesigners": "Other designers",
+      "developer": "Client",
+      "contractor": "Contractor",
+      "originalUse": "Original use",
+      "surveyUse": "Use at time of survey",
+      "history": "Building history",
+      "assessment": "Basis for assessment",
+      "protection": "Protection at time of survey",
+      "ensemble": "Building group",
+      "surroundings": "Surroundings",
+      "foundation": "Foundation",
+      "frame": "Structure",
+      "floors": "Storeys",
+      "facades": "Facades",
+      "features": "Distinctive features",
+      "references": "Sources"
     }
   },
   "search": {

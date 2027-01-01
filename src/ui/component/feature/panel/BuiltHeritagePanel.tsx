@@ -142,6 +142,11 @@ export function BuiltHeritagePanel({ feature, ...props }: Props) {
           value={data[key]}
         />
       ))}
+      {data.building && Object.entries(data.building).map(([key, value]) => (
+        <Field key={key} label={t(`settings.helsinkiBuilding.${key}`)}>
+          <span lang="fi" className="text-break">{value}</span>
+        </Field>
+      ))}
       {data.aland &&
         (
           [

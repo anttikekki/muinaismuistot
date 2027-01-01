@@ -90,7 +90,8 @@
       "maannousuInfo": "<publisher>Maannousu.info</publisher> (<a href='https://creativecommons.org/licenses/by/4.0/deed.fi'>CC BY 4.0</a>)",
       "viabundus": "© <publisher>Viabundus-projekti</publisher> (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)",
       "models": "<publisher>Kulttuuriperinnön 3D-mallit</publisher> (mallikohtaiset lisenssit)",
-      "maisemanMuisti": "<publisher>Maiseman muisti -kirjan kohteet</publisher>"
+      "maisemanMuisti": "<publisher>Maiseman muisti -kirjan kohteet</publisher>",
+      "helsinkiBuildings": "<publisher>Helsingin kaupunginmuseo</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
     }
   },
   "settings": {
@@ -219,7 +220,7 @@
       "protectionDate": "Suojelupäivä",
       "protectionScope": "Suojelun laajuus",
       "notes": "Lisätiedot",
-      "uusimaaHeritage": "Uudenmaan kulttuuriympäristöt",
+      "uusimaaHeritage": "Uudenmaan kulttuuriympäristöt ja rakennusperintö",
       "uusimaaHeritageAreas": "Maakunnallisesti arvokkaat kulttuuriympäristöt (2022)",
       "areaHa": "Pinta-ala",
       "paijatHame": "Päijät-Hämeen rakennusperintö",
@@ -288,7 +289,12 @@
       "project": "Inventointihanke",
       "inventoryDate": "Inventointipäivä",
       "card": "Avaa inventointikortti",
-      "photo": "Inventointikuva · Turun kaupunki · CC BY 4.0"
+      "photo": "Inventointikuva · Turun kaupunki · CC BY 4.0",
+      "helsinkiBuildings": "Helsingin rakennusinventoinnit",
+      "helsinkiLaajasalo": "Laajasalo (2008)",
+      "helsinkiLauttasaari": "Lauttasaari (2001–2002)",
+      "helsinkiMunkkiniemi": "Munkkiniemi (2003–2005)",
+      "helsinkiPohjoisHaaga": "Pohjois-Haaga (2006)"
     },
     "uusimaa": {
       "title": "Uudenmaan maankäyttöanalyysi (Kuninkaan kartasto 1776–1805)",
@@ -579,7 +585,30 @@
       "aerialPhotos": "Ortoilmakuvat",
       "pirkanmaaLandscapes": "Pirkanmaan maaseudun kulttuurimaisemat 2016",
       "guideMaps": "Opaskartat",
-      "map1958": "Kartta 1958"
+      "map1958": "Kartta 1958",
+      "uusimaaSurveys": "Uudenmaan kulttuuriympäristöt haetaan liiton palvelusta (selvitys 2022). Helsingin rakennustiedot perustuvat vuosien 2001–2008 inventointeihin. Tiedot kuvaavat inventointiajan tilannetta."
+    },
+    "helsinkiBuilding": {
+      "address": "Osoite",
+      "designYear": "Suunnittelu alkoi",
+      "firstUse": "Käyttöönotto",
+      "designer": "Pääsuunnittelija",
+      "otherDesigners": "Muut suunnittelijat",
+      "developer": "Rakennuttaja",
+      "contractor": "Urakoitsija",
+      "originalUse": "Alkuperäinen käyttö",
+      "surveyUse": "Käyttö inventointiaikana",
+      "history": "Rakennushistoria",
+      "assessment": "Arvottamisen perustelut",
+      "protection": "Suojelu inventointiaikana",
+      "ensemble": "Aluekokonaisuus",
+      "surroundings": "Ympäristö",
+      "foundation": "Perustus",
+      "frame": "Runko",
+      "floors": "Kerrokset",
+      "facades": "Julkisivut",
+      "features": "Erityispiirteet",
+      "references": "Lähteet"
     }
   },
   "search": {

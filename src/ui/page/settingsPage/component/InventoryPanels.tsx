@@ -1,10 +1,11 @@
 import { Form } from "react-bootstrap"
 import { useTranslation } from "react-i18next"
 import {
+  helsinkiBuildingLayers,
   inventoryLayers,
+  InventoryLayer,
   LayerGroup,
-  type InventoryGroup,
-  type InventoryLayer
+  type InventoryGroup
 } from "../../../../common/layers.types"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { actions } from "../../../../store/settingsSlice"
@@ -173,6 +174,17 @@ export function InventorySelection({ group }: { group: InventoryGroup }) {
         )
     }
   }
+  function checkbox(layer: InventoryLayer) {
+    return (
+      <LayerCheckbox
+        key={layer}
+        layer={layer}
+        selectedLayers={selected}
+        onSelectLayer={toggle}
+        label={t(`settings.inventory.${layer}`)}
+      />
+    )
+  }
   return (
     <LayerPanel
       layerGroup={group}
@@ -181,15 +193,13 @@ export function InventorySelection({ group }: { group: InventoryGroup }) {
       title={t(`settings.inventory.${group}`)}
     >
       <fieldset disabled={!enabled} className="mb-3">
-        {Object.values(inventoryLayers[group]).map((layer) => (
-          <LayerCheckbox
-            key={layer}
-            layer={layer}
-            selectedLayers={selected}
-            onSelectLayer={toggle}
-            label={t(`settings.inventory.${layer}`)}
-          />
-        ))}
+        {group === LayerGroup.UusimaaHeritage ? (
+          <>
+            {checkbox(InventoryLayer.UusimaaHeritageAreas)}
+            <div className="mt-3 mb-1">{t("settings.inventory.helsinkiBuildings")}</div>
+            {Object.values(helsinkiBuildingLayers).map(checkbox)}
+          </>
+        ) : Object.values(inventoryLayers[group]).map(checkbox)}
         {group === LayerGroup.Mip && (
           <Form.Text>{t("settings.inventory.zoom")}</Form.Text>
         )}

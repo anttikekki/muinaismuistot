@@ -112,6 +112,11 @@ export const getLayerRegisterName = (
       return t("settings.inventory.pohjoisPohjanmaa")
     case InventoryLayer.PaijatHameAreas:
       return t("settings.inventory.paijatHame")
+    case InventoryLayer.HelsinkiLaajasalo:
+    case InventoryLayer.HelsinkiLauttasaari:
+    case InventoryLayer.HelsinkiMunkkiniemi:
+    case InventoryLayer.HelsinkiPohjoisHaaga:
+      return t("settings.inventory.helsinkiBuildings")
     case InventoryLayer.UusimaaHeritageAreas:
       return t("settings.inventory.uusimaaHeritage")
     case InventoryLayer.KantaHameSites:
