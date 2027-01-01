@@ -581,6 +581,8 @@ export function readInventoryFeature(
   const name = text(p.nimi ?? p.NIMI)
   const identifier = text(p.kiinteistotunnus)
   const image = text(p.kuva_url)
+  // TODO: Tarkista Varsinais-Suomen kohdelinkit uudelleen, kun Raati näyttää
+  // rakennusperintökohteet kartalla. Aiemmin niitä ei saatu näkyviin.
   const card = text(p.lue_lisaa)?.replace(/^http:/, "https:")
   return [
     {

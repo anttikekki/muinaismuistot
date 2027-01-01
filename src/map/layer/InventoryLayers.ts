@@ -273,6 +273,8 @@ export class InventoryLayers {
         import("./kantaHameReport")
       ])
       for (const { properties } of records) {
+        // TODO: Tarkista, saako Kanta-Hämeen kohteelle suoran linkin PDF:n rinnalle.
+        // Alkuperäinen kartta ei tarjonnut lisätietoja valitusta kohteesta.
         const report = kantaHameReport(properties.municipality, properties.name)
         if (report) properties.reports = [report]
       }

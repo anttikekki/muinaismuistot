@@ -87,18 +87,8 @@ docs/                             Kuvat ja muu dokumentaatio
 
 ## Aineistot ja lisenssit
 
-| Toimittaja | Aineisto | Käyttötapa | Lisenssi |
-| --- | --- | --- | --- |
-| [Museovirasto](https://www.museovirasto.fi/fi/palvelut-ja-ohjeet/tietojarjestelmat/kulttuuriympariston-tietojarjestelmat/kulttuuriympaeristoen-paikkatietoaineistot) | Kulttuuriympäristörekisterit | Päivittäinen GeoPackage-tuonti, PMTiles ja D1; WMS/WFS-varatoteutus | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi) |
-| [Maanmittauslaitos](https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/asiantuntevalle-kayttajalle/kartta-ja-paikkatietojen-rajapintapalvelut-17) | Tausta-, maasto- ja ilmakuvat | WMTS | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi) |
-| [Maanmittauslaitos / CSC Paituli](https://paituli.csc.fi/webservices.html) | Vanhat kartat | WMS | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi) |
-| [Ahvenanmaan maakuntahallinto](https://www.kartor.ax/datasets) | Muinaisjäännökset | ArcGIS REST | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi) |
-| [Geologian tutkimuskeskus](https://www.gtk.fi/palvelut/aineistot-ja-verkkopalvelut/rajapintapalvelut/maapera-karttatasot-wms-rajapinnassa/) | Muinaisrannat ja maaperä | ArcGIS REST | [GTK:n peruslisenssi](https://www.gtk.fi/peruslisenssi/) ja [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi); muinaisrantojen käyttölupa saatu 15.1.2021 |
-| [Maannousu.info](https://maannousu.info/integration) | Maannousua kuvaavat kartat | GeoTIFF API | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi) |
-| [Helsingin kaupunki](https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset) | Ensimmäisen maailmansodan maalinnoitukset | WMS | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi) |
-| [Viabundus](https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/info.php?lang=fin) | Keskiaikainen tieverkko ja asutus | Repositorioon tuotu GeoJSON | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fi) |
-| [Oma 3D-mallitietokanta](https://muinaismuistot.info/3d/) | Kohteisiin linkitetyt Sketchfab-mallit | [GeoJSON](https://muinaismuistot.info/3d/3d.json) | Mallikohtainen lisenssi |
-| [Maiseman muisti](https://muinaismuistot.info/maisemanmuisti/) | Museoviraston vuonna 2001 julkaiseman kirjan kohteet | [GeoJSON](https://muinaismuistot.info/maisemanmuisti/maisemanmuisti.json) | Museovirastolta on pyydetty lupa kohdeluettelon julkaisemiseen |
+- [Nykyinen aineistoluettelo](AINEISTOT.md) sisältää karttatasot, rajapintojen osoitteet ja käyttöehdot.
+- [Muistio mahdollisista ja hylätyistä aineistoista](AINEISTOEHDOKKAAT.md) kokoaa ehdokkaat, tekniset havainnot ja hylkäysten perustelut.
 
 ## Teknologiat
 

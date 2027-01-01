@@ -123,6 +123,8 @@ export async function fetchPohjoisSavo() {
             inventoryLayer,
             name: title.slice(comma + 1).trim(),
             municipality: comma < 0 ? undefined : title.slice(0, comma).trim(),
+            // TODO: Lisää Pohjois-Savon kohdelinkki, jos lähde tarjoaa myöhemmin
+            // lisätietoja. Alkuperäinen kartta näytti vain samat tiedot kuin tässä.
             details: popupDetails(point)
           }
         })
