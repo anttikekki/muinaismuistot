@@ -1,4 +1,4 @@
-import { inventoryGroups, InventoryLayer, isHelsinkiBuildingLayer } from "../../common/layers.types"
+import { inventoryGroups } from "../../common/layers.types"
 import { hasVisibleHelsinkiLayers } from "../../common/util/helsinkiLayers"
 import React, { useCallback } from "react"
 import { Dropdown } from "react-bootstrap"
@@ -41,15 +41,7 @@ export const MapAttribution: React.FC = () => {
         (settings.satakuntaHeritage.enabled && settings.satakuntaHeritage.selectedLayers.length > 0)
           ? "lounaistieto"
           : undefined,
-        ...inventoryGroups.filter(group =>
-          settings[group].enabled && (group === "uusimaaHeritage"
-            ? settings[group].selectedLayers.includes(InventoryLayer.UusimaaHeritageAreas)
-            : settings[group].selectedLayers.length > 0)
-        ),
-        settings.uusimaaHeritage.enabled &&
-        settings.uusimaaHeritage.selectedLayers.some(isHelsinkiBuildingLayer)
-          ? "helsinkiBuildings"
-          : undefined,
+        ...inventoryGroups.filter(group => settings[group].enabled && settings[group].selectedLayers.length > 0),
         settings.uusimaa.enabled && settings.uusimaa.selectedLayers.length > 0
           ? "uusimaa"
           : undefined,

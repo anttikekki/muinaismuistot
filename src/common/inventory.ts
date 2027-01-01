@@ -40,10 +40,6 @@ export const inventoryColors = {
   [Layer.PohjoisPohjanmaaAreas]: "#75518f",
   [Layer.PohjoisPohjanmaaRoutes]: "#b54814",
   [Layer.PaijatHameAreas]: "#87580d",
-  [Layer.HelsinkiLaajasalo]: "#006b82",
-  [Layer.HelsinkiLauttasaari]: "#a14c00",
-  [Layer.HelsinkiMunkkiniemi]: "#553e9c",
-  [Layer.HelsinkiPohjoisHaaga]: "#13744e",
   [Layer.UusimaaHeritageAreas]: "#a32e68",
   [Layer.KantaHameSites]: "#086ca0",
   [Layer.KantaHameRoutes]: "#433b89",
@@ -80,7 +76,6 @@ export type InventoryFeature = Feature<
     current?: string
     project?: string
     inventoryDate?: string
-    building?: Record<string, string>
     aland?: {
       inventoryYear?: string
       description?: string

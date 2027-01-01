@@ -1040,39 +1040,6 @@ test("Pirkanmaa core areas load on demand and open the landscape survey", async 
   await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /B_osa_Akaa_0\.pdf#page=13$/)
 })
 
-test("Helsinki building surveys load by district and support street address searches", async ({ page }) => {
-  const requests: string[] = []
-  page.on("request", request => {
-    const path = new URL(request.url()).pathname
-    if (path.startsWith("/helsinki/")) requests.push(path)
-  })
-  await page.route("https://**/*", route => route.abort())
-  await page.goto("/#lang=fi&center=382834,6671128&zoom=15&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
-  await page.locator("#map-button-settings button").click()
-  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
-  await page.locator('[aria-controls="options-uusimaaHeritage"]').click()
-  await expect(page.getByRole("link", { name: "Helsingin kaupunginmuseo" })).toHaveAttribute("href", /helsinkilaisten-rakennusten-historiatietoja/)
-  expect(requests).toEqual([])
-  await page.locator("#switch-uusimaaHeritage").check()
-  await expect.poll(() => requests).toEqual(["/helsinki/helsinkiLauttasaari.json"])
-  for (const id of ["uusimaaHeritageAreas", "helsinkiLaajasalo", "helsinkiMunkkiniemi", "helsinkiPohjoisHaaga"])
-    await page.locator("#layer-" + id).uncheck()
-  await expect(page).toHaveURL(/uusimaaHeritageLayer=helsinkiLauttasaari/)
-  await page.keyboard.press("Escape")
-  await expect(page.locator(".offcanvas")).toBeHidden()
-  await clickMapCenter(page)
-  await expect(page.getByText("Rudolf Lanste", { exact: true })).toBeVisible()
-  await expect(page.getByText("1955", { exact: true })).toBeVisible()
-  await page.keyboard.press("Escape")
-  await page.locator("#map-attribution .dropdown-toggle").click()
-  await expect(page.locator(".map-attribution-sources")).toContainText("Helsingin kaupunginmuseo")
-  await expect(page.locator(".map-attribution-sources")).not.toContainText("Uudenmaan liitto")
-  await page.keyboard.press("Escape")
-  await openSearch(page, "Meripuistotie 7")
-  await expect(page.getByText("Gården Sjöallen 7").first()).toBeVisible()
-  expect(requests).toHaveLength(1)
-})
-
 test("1938 parish boundaries load once on demand and retain display settings", async ({ page }) => {
   let requests = 0
   await page.route(/paituli\.csc\.fi\/geoserver\/.*kotus_pitajat/, route => {

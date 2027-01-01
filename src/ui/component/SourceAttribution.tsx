@@ -15,7 +15,6 @@ const sourcePages: Record<string, string> = {
   fortifications:
     "https://hri.fi/data/fi/dataset/helsingin-ensimmaisen-maailmansodan-aikaiset-maalinnoitukset",
   gtk: "https://www.gtk.fi/palvelut/aineistot-ja-verkkopalvelut/rajapintapalvelut/maapera-karttatasot-wms-rajapinnassa/",
-  helsinkiBuildings: "https://hri.fi/data/fi/dataset/helsinkilaisten-rakennusten-historiatietoja",
   helsinki: "https://hri.fi/data/fi/dataset/helsingin-historialliset-kartat",
   kainuu:
     "https://avoindata.suomi.fi/data/fi/dataset/kainuun-maakuntakaavayhdistelma-yhtenaisessa-tietomallissa-hame",

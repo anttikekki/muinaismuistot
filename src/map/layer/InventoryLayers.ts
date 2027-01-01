@@ -7,7 +7,6 @@ import LayerGroup from "ol/layer/Group"
 import VectorLayer from "ol/layer/Vector"
 import VectorSource from "ol/source/Vector"
 import { bbox } from "ol/loadingstrategy"
-import { intersects } from "ol/extent"
 import { Fill, Stroke, Style, RegularShape } from "ol/style"
 import {
   isInventoryFeature,
@@ -24,7 +23,6 @@ import {
 } from "../../common/inventory"
 import {
   inventoryLayers,
-  isHelsinkiBuildingLayer,
   InventoryLayer as Layer,
   type InventoryGroup
 } from "../../common/layers.types"
@@ -58,20 +56,11 @@ const wfsNames = {
   [Layer.EskuSites]: "RKY:Inventointipisteet_Etela_Savo_points",
   [Layer.EskuAreas]: "RKY:Inventointialueet_Etela_Savo"
 }
-// Limit requests for local surveys to districts intersecting the map.
-const inventoryExtents: Partial<Record<Layer, number[]>> = {
-  [Layer.MipSites]: [155000, 6600000, 345000, 6820000],
-  [Layer.HelsinkiLaajasalo]: [389600, 6670200, 394500, 6673900],
-  [Layer.HelsinkiLauttasaari]: [380500, 6669400, 383200, 6672400],
-  [Layer.HelsinkiMunkkiniemi]: [380600, 6673600, 383100, 6677400],
-  [Layer.HelsinkiPohjoisHaaga]: [382800, 6678100, 384100, 6679300]
-}
 const format = new GeoJSON()
 
 function inventoryUrl(layer: Layer, filter: Record<string, string>) {
   if (layer === Layer.PohjoisSavoModern || layer === Layer.PohjoisSavoOrthodox)
     throw new Error("Pohjois-Savo uses a shared web map")
-  if (isHelsinkiBuildingLayer(layer)) return `./helsinki/${layer}.json`
   if (isArcGISLayer(layer)) {
     const service = arcgisServices[layer]
     const isKymenlaakso = isKymenlaaksoLayer(layer)
@@ -132,11 +121,6 @@ async function fetchInventory(
   const data: FeatureCollection = await response.json()
   if (!Array.isArray(data.features))
     throw new Error(`Invalid inventory response for ${layer}`)
-  if (isHelsinkiBuildingLayer(layer)) {
-    return data.features.filter(isInventoryFeature).map(feature => ({
-      ...feature, models: [], maisemanMuisti: []
-    }))
-  }
   if (isLappiLayer(layer)) {
     const { readLappiFeatures } = await import("./lappiReport")
     return readLappiFeatures(data.features, layer)
@@ -182,13 +166,8 @@ export class InventoryLayers {
     // Draw the points above the area polygons.
     for (const layer of Object.values(inventoryLayers[region]).reverse()) {
       const loadByExtent = layer === Layer.MipSites
-      const coverage = inventoryExtents[layer]
       const source: VectorSource = new VectorSource({
-        strategy: loadByExtent
-          ? bbox
-          : coverage
-            ? (extent) => intersects(extent, coverage) ? [coverage] : []
-            : undefined,
+        strategy: loadByExtent ? bbox : undefined,
         loader: async (extent) => {
           try {
             const records = loadByExtent
@@ -213,7 +192,8 @@ export class InventoryLayers {
       const vector = new VectorLayer({
         source,
         style: inventoryStyle(layer),
-        extent: coverage,
+        extent:
+          region === "mip" ? [155000, 6600000, 345000, 6820000] : undefined,
         maxResolution: loadByExtent ? 12 : undefined
       })
       this.layers.set(layer, vector)
@@ -276,7 +256,7 @@ export class InventoryLayers {
       for (const record of records) addPohjoisPohjanmaaReport(record)
       return records
     }
-    if (layer === Layer.UusimaaHeritageAreas) {
+    if (this.region === "uusimaaHeritage") {
       const [records, { uusimaaReport }] = await Promise.all([
         fetchInventory(layer, {}),
         import("./uusimaaReport")
@@ -370,7 +350,6 @@ export class InventoryLayers {
             (item) =>
               item.properties.name.toLowerCase().includes(query) ||
               item.properties.siteId?.toLowerCase() === query ||
-              item.properties.building?.address?.toLowerCase().includes(query) ||
               ((this.region === "alandHeritage" ||
                 this.region === "keskiPohjanmaa" ||
                 this.region === "lappi" ||

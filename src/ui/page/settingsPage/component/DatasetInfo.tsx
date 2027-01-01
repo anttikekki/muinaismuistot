@@ -67,7 +67,7 @@ const datasets: Record<LayerGroup, Dataset> = {
     note: "settings.metadata.pohjoisPohjanmaa"
   },
   paijatHame: { terms: "unknown", note: "settings.metadata.paijatHame" },
-  uusimaaHeritage: { terms: "unknown" },
+  uusimaaHeritage: { terms: "unknown", survey: 2022 },
   alandHeritage: {},
   kantaHame: { terms: "unknown", survey: 2019 },
   Uusimaa: {
@@ -190,9 +190,6 @@ export function DatasetInfo({
             <Trans i18nKey={`settings.metadata.${terms}`} components={links} />
           </div>
         )}
-        {group === LayerGroup.UusimaaHeritage && (
-          <div className="mt-1"><SourceAttribution source="helsinkiBuildings" /></div>
-        )}
         {boundaries && (
           <div>
             <Trans i18nKey="settings.metadata.boundaries" components={links} />
@@ -218,8 +215,6 @@ export function DatasetInfo({
       <dd className="mb-0">
         {group === LayerGroup.Museovirasto ? (
           <MuseovirastoFreshness />
-        ) : group === LayerGroup.UusimaaHeritage ? (
-          t("settings.metadata.uusimaaSurveys")
         ) : (
           t(`settings.metadata.${freshness}`)
         )}
