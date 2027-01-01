@@ -88,6 +88,9 @@ const datasets: Record<LayerGroup, Dataset> = {
 }
 
 const additionalSources: Record<string, [string, string, string?][]> = {
+  pirkanmaa: [
+    ["pirkanmaaLandscapes", "https://avoindata.suomi.fi/data/fi/dataset/pirkanmaan-maaseudun-kulttuurimaisemat-2016"]
+  ],
   helsinkiMaps: [
     [
       "guideMaps",

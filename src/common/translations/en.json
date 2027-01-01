@@ -258,6 +258,7 @@
       "kantaHame": "Kanta-Häme built heritage",
       "pohjoisSavoModern": "Modern built cultural environments",
       "pohjoisSavoOrthodox": "Orthodox built heritage",
+      "pirkanmaaCoreAreas": "Core areas of built heritage in cultural landscapes (2016)",
       "pirkanmaaAreas": "Regionally valuable cultural environments (2016)",
       "pohjanmaaAreas": "Built cultural environments (regional plan 2040)",
       "kantaHameSites": "Sites",
@@ -576,6 +577,7 @@
       "keskiPohjanmaa": "Regional phase plan 2016 (1:200 000). $t(settings.metadata.approximate)",
       "pohjanmaa": "Regional plan 2040.",
       "aerialPhotos": "Orthophotos",
+      "pirkanmaaLandscapes": "Rural cultural landscapes of Pirkanmaa 2016",
       "guideMaps": "Guide maps",
       "map1958": "1958 map"
     }

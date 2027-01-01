@@ -16,6 +16,7 @@ export const inventoryColors = {
   [Layer.EtelaPohjanmaaRoads]: "#73301b",
   [Layer.PohjoisSavoModern]: "#a43756",
   [Layer.PohjoisSavoOrthodox]: "#3348a1",
+  [Layer.PirkanmaaCoreAreas]: "#006c78",
   [Layer.PirkanmaaAreas]: "#985110",
   [Layer.AlandMonuments]: "#8d313e",
   [Layer.AlandChurches]: "#6443ac",
@@ -203,6 +204,8 @@ export const arcgisServices = {
   [Layer.PohjoisPohjanmaaAreas]: pohjoisPohjanmaa + "/36",
   [Layer.PohjoisPohjanmaaRoutes]: pohjoisPohjanmaa + "/37",
   ...alandServices,
+  [Layer.PirkanmaaCoreAreas]:
+    "https://services-eu1.arcgis.com/Wd6XGXvnPuLuEzzr/arcgis/rest/services/Rakennuskulttuurin_ydinalueet_kulttuurimaisema_alueilla__Pirkanmaan_liitto_2016_/FeatureServer/7",
   [Layer.PirkanmaaAreas]:
     "https://services-eu1.arcgis.com/Wd6XGXvnPuLuEzzr/arcgis/rest/services/MKY__Maakunnallisesti_arvokkaat_rakennetut_kulttuuriympäristöt_PL_2016/FeatureServer/9",
   [Layer.UusimaaHeritageAreas]:
@@ -281,6 +284,16 @@ function readAlandProperties(
       notes: text(p.Ovrigt)
     }
   }
+}
+
+// These cross-municipal landscapes are in the Akaa volume. The seven
+// features on the Lempäälä and Urjala sides have no link in the service.
+function pirkanmaaReport(municipality?: string, landscape?: string) {
+  const volume = "https://maakuntakaava2040.pirkanmaa.fi/sites/default/files/B_osa_Akaa_0.pdf"
+  if (municipality === "Lempäälä" && landscape === "Perälän-Tanhuanpäänvainion kulttuurimaisema")
+    return volume + "#page=17"
+  if (municipality === "Urjala" && landscape === "Tarpianjoen kulttuurimaisema")
+    return volume + "#page=15"
 }
 
 // ArcGIS layers use different field names, including truncated names.
@@ -446,7 +459,13 @@ function readArcGIS(
       }
     ]
   }
-  const fi = text(p.kohteenNimi, p.kohteenNim, p.kohteenN_1, p.NIMI, p.Nimi)
+  const isCoreArea = inventoryLayer === Layer.PirkanmaaCoreAreas
+  const landscape = isCoreArea
+    ? text(p.Kulttuurimaiseman_nimi)?.replace(/ (km|kulttuurimaisem)$/, " kulttuurimaisema")
+    : undefined
+  const fi = isCoreArea
+    ? text(p.Ydinkohde, landscape)
+    : text(p.kohteenNimi, p.kohteenNim, p.kohteenN_1, p.NIMI, p.Nimi)
   const sv = text(p.objektsNamn)
   const name = fi && sv && fi !== sv ? fi + " / " + sv : fi || sv
   if (!name) return []
@@ -458,7 +477,8 @@ function readArcGIS(
     p.Linkki2_U,
     p.linkkiSelv,
     p.linkki,
-    inventoryLayer === Layer.PirkanmaaAreas ? p.Kuvaus : undefined
+    inventoryLayer === Layer.PirkanmaaAreas || isCoreArea ? p.Kuvaus : undefined,
+    isCoreArea && !text(p.Kuvaus) ? pirkanmaaReport(text(p.Kunta), landscape) : undefined
   ]
     .map((value) => text(value)?.replace(/\.pdf(?:f|\.pdf)(?=#|$)/i, ".pdf"))
     .filter(
@@ -491,8 +511,11 @@ function readArcGIS(
         inventoryLayer,
         name,
         municipality: text(p.KUNTA, p.Kunta, p.CONCATENAT),
+        landscape: landscape !== name ? landscape : undefined,
         areaHa:
-          isUusimaa && Number.isFinite(p.Pinta_ala_ha)
+          isCoreArea && p.Shape__Area > 0
+            ? p.Shape__Area / 10000
+            : isUusimaa && Number.isFinite(p.Pinta_ala_ha)
             ? p.Pinta_ala_ha
             : undefined,
         summary: isUusimaa ? text(p.Kuvaus) : undefined,
@@ -510,6 +533,7 @@ function readArcGIS(
             ? rationale + "…"
             : rationale,
         reports: [...new Set(reports)],
+        reportPage: isCoreArea ? Number(reports[0]?.split("#page=")[1]) || undefined : undefined,
         image:
           photo &&
           /^https:\/\/etelapohjanmaa\.maps\.arcgis\.com\/sharing\/rest\/content\/items\/[a-f0-9]{32}\/data$/i.test(

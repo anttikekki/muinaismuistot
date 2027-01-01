@@ -258,6 +258,7 @@
       "kantaHame": "Byggnadsarv i Egentliga Tavastland",
       "pohjoisSavoModern": "Modern byggd kulturmiljö",
       "pohjoisSavoOrthodox": "Ortodoxa byggnadsarv",
+      "pirkanmaaCoreAreas": "Byggnadskulturens kärnområden i kulturlandskap (2016)",
       "pirkanmaaAreas": "Regionalt värdefulla kulturmiljöer (2016)",
       "pohjanmaaAreas": "Byggda kulturmiljöer (landskapsplan 2040)",
       "kantaHameSites": "Objekt",
@@ -576,6 +577,7 @@
       "keskiPohjanmaa": "Etapplandskapsplan 2016 (1:200 000). $t(settings.metadata.approximate)",
       "pohjanmaa": "Landskapsplan 2040.",
       "aerialPhotos": "Ortofoton",
+      "pirkanmaaLandscapes": "Kulturlandskap på landsbygden i Birkaland 2016",
       "guideMaps": "Guidekartor",
       "map1958": "Karta 1958"
     }

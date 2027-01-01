@@ -77,6 +77,7 @@ export const getLayerRegisterName = (
     case InventoryLayer.PohjoisSavoModern:
     case InventoryLayer.PohjoisSavoOrthodox:
       return t("settings.inventory.pohjoisSavo")
+    case InventoryLayer.PirkanmaaCoreAreas:
     case InventoryLayer.PirkanmaaAreas:
       return t("settings.inventory.pirkanmaa")
     case InventoryLayer.AlandMonuments:

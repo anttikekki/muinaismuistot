@@ -534,3 +534,24 @@ test("Lapland collapses only repeated area geometries for the same designation",
     areaHa: 1.25
   })
 })
+
+test("Pirkanmaa core areas retain the landscape and verified survey pages", () => {
+  function read(Kunta: string, Kulttuurimaiseman_nimi: string, Kuvaus?: string) {
+    return readInventoryFeature({
+      type: "Feature",
+      id: 1,
+      geometry: { type: "Polygon", coordinates: [] },
+      properties: { Kunta, Kulttuurimaiseman_nimi, Kuvaus, Ydinkohde: " ", Shape__Area: 12500 }
+    }, Layer.PirkanmaaCoreAreas)[0].properties
+  }
+  expect(read("Urjala", "Tarpianjoen km")).toMatchObject({
+    name: "Tarpianjoen kulttuurimaisema",
+    areaHa: 1.25,
+    reports: ["https://maakuntakaava2040.pirkanmaa.fi/sites/default/files/B_osa_Akaa_0.pdf#page=15"],
+    reportPage: 15
+  })
+  expect(read("Lempäälä", "Perälän-Tanhuanpäänvainion km").reportPage).toBe(17)
+  expect(read("Urjala", "Kokon km", "https://maakuntakaava2040.pirkanmaa.fi/sites/default/files/Urjala_Valkeakoski_0.pdff#page=9").reports)
+    .toEqual(["https://maakuntakaava2040.pirkanmaa.fi/sites/default/files/Urjala_Valkeakoski_0.pdf#page=9"])
+  expect(read("Urjala", "Kokon km", "https://example.com/report.pdf").reports).toEqual([])
+})

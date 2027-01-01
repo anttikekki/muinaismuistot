@@ -263,6 +263,7 @@ export enum InventoryLayer {
   EtelaPohjanmaaRoads = "etelaPohjanmaaRoads",
   PohjoisSavoModern = "pohjoisSavoModern",
   PohjoisSavoOrthodox = "pohjoisSavoOrthodox",
+  PirkanmaaCoreAreas = "pirkanmaaCoreAreas",
   PirkanmaaAreas = "pirkanmaaAreas",
   AlandMonuments = "alandMonuments",
   AlandChurches = "alandChurches",
@@ -309,7 +310,10 @@ export const inventoryLayers = {
     modern: InventoryLayer.PohjoisSavoModern,
     orthodox: InventoryLayer.PohjoisSavoOrthodox
   },
-  pirkanmaa: { areas: InventoryLayer.PirkanmaaAreas },
+  pirkanmaa: {
+    coreAreas: InventoryLayer.PirkanmaaCoreAreas,
+    areas: InventoryLayer.PirkanmaaAreas
+  },
   alandHeritage: {
     monuments: InventoryLayer.AlandMonuments,
     churches: InventoryLayer.AlandChurches,

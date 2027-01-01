@@ -258,6 +258,7 @@
       "kantaHame": "Kanta-Hämeen rakennusperintö",
       "pohjoisSavoModern": "Moderni rakennettu kulttuuriympäristö",
       "pohjoisSavoOrthodox": "Ortodoksinen rakennusperintö",
+      "pirkanmaaCoreAreas": "Rakennuskulttuurin ydinalueet kulttuurimaisemissa (2016)",
       "pirkanmaaAreas": "Maakunnallisesti arvokkaat kulttuuriympäristöt (2016)",
       "pohjanmaaAreas": "Rakennetut kulttuuriympäristöt (maakuntakaava 2040)",
       "kantaHameSites": "Kohteet",
@@ -576,6 +577,7 @@
       "keskiPohjanmaa": "Vaihemaakuntakaava 2016 (1:200 000). $t(settings.metadata.approximate)",
       "pohjanmaa": "Maakuntakaava 2040.",
       "aerialPhotos": "Ortoilmakuvat",
+      "pirkanmaaLandscapes": "Pirkanmaan maaseudun kulttuurimaisemat 2016",
       "guideMaps": "Opaskartat",
       "map1958": "Kartta 1958"
     }

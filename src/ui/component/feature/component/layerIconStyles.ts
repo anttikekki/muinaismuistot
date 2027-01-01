@@ -111,6 +111,7 @@ export const layerIconStyles: Record<SvgLayer, IconStyle | null> = {
   [InventoryLayer.PohjoisPohjanmaaAreas]: square(inventoryColors[InventoryLayer.PohjoisPohjanmaaAreas]),
   [InventoryLayer.PaijatHameAreas]: square(inventoryColors[InventoryLayer.PaijatHameAreas]),
   [InventoryLayer.UusimaaHeritageAreas]: square(inventoryColors[InventoryLayer.UusimaaHeritageAreas]),
+  [InventoryLayer.PirkanmaaCoreAreas]: square(inventoryColors[InventoryLayer.PirkanmaaCoreAreas]),
   [InventoryLayer.PirkanmaaAreas]: square(inventoryColors[InventoryLayer.PirkanmaaAreas]),
   [InventoryLayer.EtelaPohjanmaaRoads]: { type: "line", strokeColor: inventoryColors[InventoryLayer.EtelaPohjanmaaRoads] },
   [InventoryLayer.KantaHameRoutes]: { type: "line", strokeColor: inventoryColors[InventoryLayer.KantaHameRoutes] },

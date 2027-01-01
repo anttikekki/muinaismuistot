@@ -1002,3 +1002,40 @@ test("dataset terms and publication dates appear on demand", async ({ page }) =>
   await page.locator('[aria-controls="options-Museovirasto"]').click()
   await expect(page.locator("#options-Museovirasto .dataset-info")).toContainText("16.3.2026")
 })
+
+test("Pirkanmaa core areas load on demand and open the landscape survey", async ({ page }) => {
+  const requests: string[] = []
+  await page.route("**/Wd6XGXvnPuLuEzzr/**/FeatureServer/*/query?*", async route => {
+    const layer = new URL(route.request().url()).pathname.split("/").at(-2) ?? ""
+    requests.push(layer)
+    await route.fulfill({ json: {
+      type: "FeatureCollection",
+      features: layer === "7" ? [{
+        type: "Feature",
+        id: 1,
+        geometry: { type: "Polygon", coordinates: [[[323000,6794160],[323120,6794160],[323120,6794260],[323000,6794260],[323000,6794160]]] },
+        properties: {
+          Kunta: "Akaa",
+          Ydinkohde: "Yli-Laurilan pihapiiri",
+          Kulttuurimaiseman_nimi: "Heinäsuon-Sarkkilan km",
+          Kuvaus: "https://maakuntakaava2040.pirkanmaa.fi/sites/default/files/B_osa_Akaa_0.pdf#page=13"
+        }
+      }] : []
+    } })
+  })
+  await page.goto("/#lang=fi&center=323060,6794210&zoom=13&museovirastoEnabled=0&ahvenanmaaEnabled=0&helsinkiEnabled=0")
+  await page.locator("#map-button-settings button").click()
+  await page.getByRole("button", { name: /^Rakennusperintö/ }).click()
+  await page.locator('[aria-controls="options-pirkanmaa"]').click()
+  await expect(page.locator("#layer-pirkanmaaCoreAreas")).toBeChecked()
+  await expect(page.locator("#layer-pirkanmaaAreas")).toBeChecked()
+  expect(requests).toEqual([])
+  await page.locator("#switch-pirkanmaa").check()
+  await expect.poll(() => requests.slice().sort()).toEqual(["7", "9"])
+  await page.locator("#layer-pirkanmaaAreas").uncheck()
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".offcanvas")).toBeHidden()
+  await clickMapCenter(page)
+  await expect(page.getByText("Heinäsuon-Sarkkilan kulttuurimaisema")).toBeVisible()
+  await expect(page.locator(".external-service-alert a")).toHaveAttribute("href", /B_osa_Akaa_0\.pdf#page=13$/)
+})
