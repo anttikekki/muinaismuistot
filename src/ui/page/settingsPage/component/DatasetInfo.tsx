@@ -19,6 +19,7 @@ interface Dataset {
 
 // Source names and inline licences are shared with the map attribution.
 const datasets: Record<LayerGroup, Dataset> = {
+  Parishes1938: { source: "parishes1938" },
   MMLPohjakartta: { source: "mml" },
   MMLVanhatKartat: { source: "oldMaps" },
   GTK: { source: "gtk", terms: "gtk" },

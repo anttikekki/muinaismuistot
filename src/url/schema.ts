@@ -203,6 +203,9 @@ export const urlSettingsSchema = z.object({
   helsinkiFortificationsEnabled: enabled, // Legacy links only
   helsinkiOpacity: opacity,
   helsinkiEnabled: enabled,
+  parishes1938Enabled: enabled,
+  parishes1938Opacity: opacity,
+  parishes1938Names: enabled,
   viabundusYear: optionalParam(
     numericParam(z.number().check(z.int(), z.gte(1350), z.lte(1650)))
   ),

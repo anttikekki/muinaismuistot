@@ -29,6 +29,7 @@ import { MuseovirastoLayerSelectionPanel } from "./component/MuseovirastoLayerSe
 import { EspooMapLayerSelectionPanel } from "./component/EspooMapLayerSelectionPanel"
 import { VantaaMapLayerSelectionPanel } from "./component/VantaaMapLayerSelectionPanel"
 import { TurkuMapLayerSelectionPanel } from "./component/TurkuMapLayerSelectionPanel"
+import { Parishes1938Panel } from "./component/Parishes1938Panel"
 import { ViabundusMapLayerSelectionPanel } from "./component/ViabundusMapLayerSelectionPanel"
 
 import { shallowEqual } from "react-redux"
@@ -117,15 +118,29 @@ export const SettingsPage: React.FC = () => {
     {
       key: "land",
       rows: [
-        row(LayerGroup.Viabundus, <ViabundusMapLayerSelectionPanel />),
-        row(LayerGroup.Uusimaa, <UusimaaPanel />),
-        row(LayerGroup.LandscapeHistory, <LandscapeHistoryPanel />),
+        {
+          ...row(LayerGroup.Parishes1938, <Parishes1938Panel />),
+          title: t("settings.parishes1938.title")
+        },
+        {
+          ...row(LayerGroup.Viabundus, <ViabundusMapLayerSelectionPanel />),
+          title: t("settings.viabundus.title")
+        },
+        {
+          ...row(LayerGroup.Uusimaa, <UusimaaPanel />),
+          title: t("settings.uusimaa.title")
+        },
+        {
+          ...row(LayerGroup.LandscapeHistory, <LandscapeHistoryPanel />),
+          title: t("settings.lounaistieto.landscapeTitle")
+        },
         {
           id: "overlays",
+          title: t("settings.lounaistieto.satakuntaOverlaysTitle"),
           enabled: overlays.enabled,
           panel: <SatakuntaHeritagePanel {...overlays} overlays />
         }
-      ]
+      ].sort((a, b) => a.title.localeCompare(b.title, i18n.language))
     },
     {
       key: "soil",

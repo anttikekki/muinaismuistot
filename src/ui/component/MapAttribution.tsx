@@ -60,6 +60,7 @@ export const MapAttribution: React.FC = () => {
           ? settings.helsinki.historicalMapEnabled ? "helsinki" : "fortifications"
           : undefined,
         settings.maannousuInfo.enabled ? "maannousuInfo" : undefined,
+        settings.parishes1938.enabled ? "parishes1938" : undefined,
         settings.viabundus.enabled ? "viabundus" : undefined,
         settings.models.enabled ? "models" : undefined,
         settings.maisemanMuisti.enabled ? "maisemanMuisti" : undefined

@@ -91,7 +91,8 @@
       "viabundus": "© <publisher>Viabundus project</publisher> (<a href='https://creativecommons.org/licenses/by-sa/4.0/'>CC BY-SA 4.0</a>)",
       "models": "<publisher>Cultural heritage 3D models</publisher> (model-specific licences)",
       "maisemanMuisti": "<publisher>Sites from the book Memory of the Landscape</publisher>",
-      "helsinkiBuildings": "<publisher>Helsinki City Museum</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
+      "helsinkiBuildings": "<publisher>Helsinki City Museum</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>",
+      "parishes1938": "<publisher>Institute for the Languages of Finland</publisher> · Paituli · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
     }
   },
   "settings": {
@@ -609,6 +610,11 @@
       "facades": "Facades",
       "features": "Distinctive features",
       "references": "Sources"
+    },
+    "parishes1938": {
+      "title": "Parish boundaries of Finland in 1938",
+      "names": "Show parish names",
+      "description": "The map covers Finland in 1938, including ceded Karelia. The areas used in dialect research roughly follow the municipal boundaries of the time. Boundaries are approximate (1:1,000,000). Some areas have no name."
     }
   },
   "search": {

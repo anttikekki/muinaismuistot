@@ -1072,3 +1072,54 @@ test("Helsinki building surveys load by district and support street address sear
   await expect(page.getByText("Gården Sjöallen 7").first()).toBeVisible()
   expect(requests).toHaveLength(1)
 })
+
+test("1938 parish boundaries load once on demand and retain display settings", async ({ page }) => {
+  let requests = 0
+  await page.route(/paituli\.csc\.fi\/geoserver\/.*kotus_pitajat/, route => {
+    requests++
+    return route.fulfill({ json: { type: "FeatureCollection", features: [] } })
+  })
+  await page.goto("/#lang=fi")
+  async function openPanel() {
+    await page.locator("#map-button-settings button").click()
+    await page.getByRole("button", { name: /^Historiallinen asutus/ }).click()
+    await page.getByRole("button", { name: "Suomen pitäjärajat 1938" }).click()
+  }
+  await openPanel()
+  const toggle = page.locator("#switch-Parishes1938")
+  const names = page.locator("#parishes1938Names")
+  const slider = page.locator("#options-Parishes1938 input[type=range]")
+  await expect(toggle).not.toBeChecked()
+  expect(requests).toBe(0)
+  await toggle.check()
+  await expect.poll(() => requests).toBe(1)
+  await names.uncheck()
+  await slider.press("ArrowRight")
+  await toggle.uncheck()
+  await toggle.check()
+  await expect(page).toHaveURL(/parishes1938Names=false/)
+  await expect(slider).toHaveValue("11")
+  expect(requests).toBe(1)
+  await page.reload()
+  await openPanel()
+  await expect(toggle).toBeChecked()
+  await expect(names).not.toBeChecked()
+  await expect(slider).toHaveValue("11")
+})
+
+test("historical settlement and land use follow the selected language's alphabetical order", async ({ page }) => {
+  for (const [lang, heading] of [
+    ["fi", /^Historiallinen asutus/],
+    ["sv", /^Historisk bebyggelse/],
+    ["en", /^Historical settlement/]
+  ] as const) {
+    await page.goto(`/#lang=${lang}`)
+    await page.reload()
+    await page.locator("#map-button-settings button").click()
+    await page.getByRole("button", { name: heading }).click()
+    const panels = page.locator(".layer-panel-header button:visible")
+    await expect(panels).toHaveCount(5)
+    const titles = await panels.allTextContents()
+    expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, lang)))
+  }
+})

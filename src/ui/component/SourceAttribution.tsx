@@ -40,6 +40,7 @@ const sourcePages: Record<string, string> = {
   oldMaps: "https://www.maanmittauslaitos.fi/suomenvanhatkartat",
   paijatHame:
     "https://storymaps.arcgis.com/stories/b59f4cb90f8149c08d1a103ff47a44b5",
+  parishes1938: "https://etsin.fairdata.fi/dataset/657cb245-38de-4296-99f4-109742b9b180",
   pirkanmaa:
     "https://avoindata.suomi.fi/data/fi/dataset/pirkanmaan-maakunnallisesti-arvokkaat-rakennetut-kulttuuriymparistot-2016",
   pohjanmaa:

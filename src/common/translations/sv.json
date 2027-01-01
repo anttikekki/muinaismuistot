@@ -91,7 +91,8 @@
       "viabundus": "© <publisher>Viabundus-projektet</publisher> (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.sv'>CC BY-SA 4.0</a>)",
       "models": "<publisher>3D-modeller av kulturarv</publisher> (modellspecifika licenser)",
       "maisemanMuisti": "<publisher>Objekt från boken Maiseman muisti</publisher>",
-      "helsinkiBuildings": "<publisher>Helsingfors stadsmuseum</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
+      "helsinkiBuildings": "<publisher>Helsingfors stadsmuseum</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>",
+      "parishes1938": "<publisher>Institutet för de inhemska språken</publisher> · Paituli · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
     }
   },
   "settings": {
@@ -609,6 +610,11 @@
       "facades": "Fasader",
       "features": "Särdrag",
       "references": "Källor"
+    },
+    "parishes1938": {
+      "title": "Finlands sockengränser 1938",
+      "names": "Visa sockennamn",
+      "description": "Kartan omfattar Finland 1938, även det avträdda Karelen. Områdesindelningen för dialektforskning motsvarar ungefär den dåvarande kommunindelningen. Gränserna är översiktliga (1:1 000 000). Vissa områden saknar namn."
     }
   },
   "search": {

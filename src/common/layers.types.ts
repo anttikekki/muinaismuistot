@@ -39,6 +39,7 @@ export enum LayerGroup {
   Turku = "Turku",
   Models = "Models",
   MaisemanMuisti = "MaisemanMuisti",
+  Parishes1938 = "Parishes1938",
   Viabundus = "Viabundus"
 }
 

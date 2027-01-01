@@ -17,6 +17,7 @@ export function registerURLListener(startListening: StartListening) {
       actions.selectTypes,
       actions.selectDatings,
       actions.moveMaannousuLayer,
+      actions.showParishNames,
       actions.selectViabundusYear,
       actions.setLinkedFeature,
       actions.zoomChanged,

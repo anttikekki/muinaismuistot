@@ -621,6 +621,9 @@ export const fields = [
     (s) => s.helsinki.enabled,
     enable(LayerGroup.Helsinki)
   ),
+  field("parishes1938Enabled", (s) => s.parishes1938.enabled, enable(LayerGroup.Parishes1938)),
+  field("parishes1938Opacity", (s) => s.parishes1938.opacity, opacity(LayerGroup.Parishes1938)),
+  field("parishes1938Names", (s) => s.parishes1938.showNames, actions.showParishNames),
   field(
     "viabundusYear",
     (s) => s.viabundus.selectedYear,

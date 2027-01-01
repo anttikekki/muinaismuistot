@@ -54,6 +54,7 @@ export function registerLayerListeners(
     [LayerGroup.Helsinki]: [helsinki],
     [LayerGroup.Models]: [layers.models],
     [LayerGroup.MaisemanMuisti]: [layers.maisemanMuisti],
+    [LayerGroup.Parishes1938]: [layers.parishes1938],
     [LayerGroup.Viabundus]: [viabundus]
   }
 
@@ -163,6 +164,10 @@ export function registerLayerListeners(
   startListening({
     actionCreator: actions.selectHelsinkiHistoricalMap,
     effect: (_, api) => helsinki.selectedFeatureLayersChanged(api.getState())
+  })
+  startListening({
+    actionCreator: actions.showParishNames,
+    effect: (_, api) => layers.parishes1938.updateLayerVisibility(api.getState())
   })
   startListening({
     actionCreator: actions.selectViabundusYear,

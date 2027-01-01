@@ -137,6 +137,7 @@ export interface Settings {
     }
     enabled: boolean
   }
+  parishes1938: { enabled: boolean; opacity: number; showNames: boolean }
   viabundus: {
     selectedYear: number
     url: {

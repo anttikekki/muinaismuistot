@@ -130,6 +130,7 @@ export const initialSettings: Settings = {
     },
     enabled: true
   },
+  parishes1938: { enabled: false, opacity: 0.9, showNames: true },
   viabundus: {
     selectedYear: 1650,
     url: {

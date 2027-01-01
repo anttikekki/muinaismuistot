@@ -91,7 +91,8 @@
       "viabundus": "© <publisher>Viabundus-projekti</publisher> (<a href='https://creativecommons.org/licenses/by-sa/4.0/deed.fi'>CC BY-SA 4.0</a>)",
       "models": "<publisher>Kulttuuriperinnön 3D-mallit</publisher> (mallikohtaiset lisenssit)",
       "maisemanMuisti": "<publisher>Maiseman muisti -kirjan kohteet</publisher>",
-      "helsinkiBuildings": "<publisher>Helsingin kaupunginmuseo</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
+      "helsinkiBuildings": "<publisher>Helsingin kaupunginmuseo</publisher> · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>",
+      "parishes1938": "<publisher>Kotimaisten kielten keskus</publisher> · Paituli · <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>"
     }
   },
   "settings": {
@@ -609,6 +610,11 @@
       "facades": "Julkisivut",
       "features": "Erityispiirteet",
       "references": "Lähteet"
+    },
+    "parishes1938": {
+      "title": "Suomen pitäjärajat 1938",
+      "names": "Näytä pitäjien nimet",
+      "description": "Kartta kattaa vuoden 1938 Suomen, myös luovutetun Karjalan. Kotuksen murretutkimuksessa käytetty aluejako vastaa suunnilleen silloista kuntajakoa. Rajat ovat yleispiirteisiä (1:1 000 000). Osalta alueista puuttuu nimi."
     }
   },
   "search": {

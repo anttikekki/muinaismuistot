@@ -16,6 +16,7 @@ import MuseovirastoVectorTileLayer from "./layer/MuseovirastoVectorTileLayer"
 import CityHistoricalMapLayer from "./layer/CityHistoricalMapLayer"
 import { InventoryLayers } from "./layer/InventoryLayers"
 import UusimaaAtlas from "./layer/UusimaaAtlas"
+import { Parishes1938Layer } from "./layer/Parishes1938Layer"
 import ViabundusLayer from "./layer/ViabundusLayer"
 
 export function createLayers(
@@ -161,6 +162,7 @@ export function createLayers(
     )
   }
   const uusimaa = new UusimaaAtlas(settings, updateTileLoadingStatus)
+  const parishes1938 = new Parishes1938Layer(settings, updateTileLoadingStatus)
   const viabundus = new ViabundusLayer(settings, updateTileLoadingStatus)
   const markers = new CurrentPositionAndSelectedLocationMarkerLayer(settings)
 
@@ -174,6 +176,7 @@ export function createLayers(
     vantaa,
     turku,
     uusimaa,
+    parishes1938,
     ...Object.values(inventories),
     ahvenanmaa,
     museovirasto,
@@ -203,6 +206,7 @@ export function createLayers(
     gtk,
     historical,
     ...lounaistieto,
+    parishes1938,
     ...inventories,
     espoo,
     vantaa,

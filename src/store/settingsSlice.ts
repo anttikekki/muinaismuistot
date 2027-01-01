@@ -54,6 +54,7 @@ export function layerSettings(state: Settings) {
     [LayerGroup.Vantaa]: state.vantaa,
     [LayerGroup.Turku]: state.turku,
     [LayerGroup.Helsinki]: state.helsinki,
+    [LayerGroup.Parishes1938]: state.parishes1938,
     [LayerGroup.Viabundus]: state.viabundus,
     [LayerGroup.Models]: state.models,
     [LayerGroup.MaisemanMuisti]: state.maisemanMuisti
@@ -215,6 +216,9 @@ const settingsSlice = createSlice({
       { payload }: PayloadAction<HelsinkiHistoricalMap>
     ) {
       state.helsinki.historicalMap = payload
+    },
+    showParishNames(state, { payload }: PayloadAction<boolean>) {
+      state.parishes1938.showNames = payload
     },
     selectViabundusYear(state, { payload }: PayloadAction<number>) {
       state.viabundus.selectedYear = payload
